@@ -1,0 +1,116 @@
+import { defineStore } from 'pinia'
+import { useApi } from '~/composables/useApi'
+
+export const useAuthStore = defineStore('auth', {
+  state: () => ({
+    user: null,
+    token: null,
+    isLoading: false,
+    error: null
+  }),
+
+  actions: {
+    setUser(user) {
+      this.user = user
+    },
+
+    setToken(token) {
+      this.token = token
+      if (process.client) {
+        localStorage.setItem('token', token)
+      }
+    },
+
+    setLoading(status) {
+      this.isLoading = status
+    },
+
+    setError(error) {
+      this.error = error
+    },
+
+    async login(credentials) {
+      this.setLoading(true)
+      this.setError(null)
+      const { post } = useApi()
+
+      try {
+        const { data, error } = await post('/api/auth/login', credentials)
+        if (error.value) throw error.value
+
+        if (data.value) {
+          this.setUser(data.value.user)
+          this.setToken(data.value.token)
+        }
+        return data.value
+      } catch (err) {
+        console.error('Login failed:', err)
+        this.setError('Login failed. Please check your credentials and try again.')
+        throw err
+      } finally {
+        this.setLoading(false)
+      }
+    },
+
+    async register(userData) {
+      this.setLoading(true)
+      this.setError(null)
+      const { post } = useApi()
+
+      try {
+        const { data, error } = await post('/api/auth/register', userData)
+        if (error.value) throw error.value
+
+        if (data.value) {
+          this.setUser(data.value.user)
+          this.setToken(data.value.token)
+        }
+        return data.value
+      } catch (err) {
+        console.error('Registration failed:', err)
+        this.setError('Registration failed. Please try again.')
+        throw err
+      } finally {
+        this.setLoading(false)
+      }
+    },
+
+    logout() {
+      this.user = null
+      this.token = null
+      if (process.client) {
+        localStorage.removeItem('token')
+      }
+    },
+
+    async fetchUser() {
+      if (!this.token) return
+
+      this.setLoading(true)
+      this.setError(null)
+      const { get } = useApi()
+
+      try {
+        const { data, error } = await get('/api/auth/user')
+        if (error.value) throw error.value
+
+        if (data.value) {
+          this.setUser(data.value)
+        }
+      } catch (err) {
+        console.error('Failed to fetch user:', err)
+        this.setError('Failed to fetch user data. Please try logging in again.')
+        this.logout()
+      } finally {
+        this.setLoading(false)
+      }
+    }
+  },
+
+  getters: {
+    isAuthenticated: (state) => !!state.token,
+    getCurrentUser: (state) => state.user,
+    isAuthLoading: (state) => state.isLoading,
+    getAuthError: (state) => state.error
+  }
+})
