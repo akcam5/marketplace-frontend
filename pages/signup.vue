@@ -28,12 +28,20 @@
                 placeholder="Password" v-model="password">
             </div>
             <div>
+                <label for="confirm-password" class="sr-only">Confirm Password</label>
+                <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required
+                    class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
+                    placeholder="Confirm Password" v-model="confirmPassword">
+                <div v-if="password !== confirmPassword" class="mt-2 text-red-600">
+                    Passwords do not match
+                </div>
+            </div>
+            <div>
                 <label for="town" class="sr-only">Town</label>
                 <input id="town" name="town" type="text" autocomplete="town" required
                     class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
                     placeholder="Town" v-model="town">
             </div>
-
             <div>
                 <label for="neighborhood" class="sr-only">Neighborhood</label>
                 <input id="neighborhood" name="neighborhood" type="text" autocomplete="neighborhood" required
@@ -43,6 +51,7 @@
           </div>
           <div>
             <button type="submit"
+            :disabled="!name || !email || !password || !town || !neighborhood || !confirmPassword || password !== confirmPassword"
               class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
               Sign up
             </button>
@@ -66,6 +75,7 @@
 const name = ref('')
 const email = ref('')
 const password = ref('')
+const confirmPassword = ref('')
 const town = ref('')
 const neighborhood = ref('')
 
