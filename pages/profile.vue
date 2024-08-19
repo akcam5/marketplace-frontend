@@ -14,9 +14,9 @@
                 </div>
 
                 <div class="space-y-4">
-                    <div v-for="(value, key) in userFields" :key="key" class="flex items-center justify-between">
+                    <div v-for="(label, key) in userFields" :key="key" class="flex items-center justify-between">
                         <div class="flex-grow mr-4">
-                            <p class="text-sm font-medium text-gray-500">{{ key }}</p>
+                            <p class="text-sm font-medium text-gray-500">{{ label }}</p>
                             <p v-if="!editingField[key]" class="mt-1 text-sm text-gray-900">{{ editedUser[key] }}</p>
                             <input v-else v-model="tempEditValue[key]"
                                 class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
@@ -76,10 +76,10 @@ const editedUser = ref({ ...user.value })
 const tempEditValue = ref({ ...user.value })
 
 const userFields = {
-    Name: 'name',
-    Email: 'email',
-    Town: 'town',
-    Neighborhood: 'neighborhood'
+    name: 'Name',
+    email: 'Email',
+    town: 'Town',
+    neighborhood: 'Neighborhood'
 }
 
 const editingField = reactive({
