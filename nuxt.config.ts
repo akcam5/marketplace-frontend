@@ -12,6 +12,9 @@ export default defineNuxtConfig({
     '@nuxtjs/tailwindcss',
     '@pinia/nuxt',
   ],
+  plugins: [
+    '~/plugins/auth.js'
+  ],
   compatibilityDate: '2024-04-03',
   runtimeConfig: {
     public: {
