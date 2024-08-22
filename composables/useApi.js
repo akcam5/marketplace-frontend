@@ -9,7 +9,7 @@ export const useApi = () => {
       ...options,
       headers: {
         ...options.headers,
-        Authorization: `Bearer ${localStorage.getItem('token')}`,
+        Authorization: `Bearer ${localStorage.getItem('authToken')}`,
       },
     });
   };

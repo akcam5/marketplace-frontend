@@ -17,7 +17,7 @@ export const useAuthStore = defineStore('auth', {
     setToken(token) {
       this.token = token
       if (process.client) {
-        localStorage.setItem('token', token)
+        localStorage.setItem('authToken', token)
       }
     },
 
@@ -35,7 +35,7 @@ export const useAuthStore = defineStore('auth', {
       const { post } = useApi()
 
       try {
-        const { data, error } = await post('/api/auth/login', credentials)
+        const { data, error } = await post('/auth/login', credentials)
         if (error.value) throw error.value
 
         if (data.value) {
@@ -58,7 +58,7 @@ export const useAuthStore = defineStore('auth', {
       const { post } = useApi()
 
       try {
-        const { data, error } = await post('/api/auth/register', userData)
+        const { data, error } = await post('/auth/register', userData)
         if (error.value) throw error.value
 
         if (data.value) {
@@ -79,7 +79,7 @@ export const useAuthStore = defineStore('auth', {
       this.user = null
       this.token = null
       if (process.client) {
-        localStorage.removeItem('token')
+        localStorage.removeItem('authToken')
       }
     },
 
@@ -91,7 +91,7 @@ export const useAuthStore = defineStore('auth', {
       const { get } = useApi()
 
       try {
-        const { data, error } = await get('/api/auth/user')
+        const { data, error } = await get('/auth/user')
         if (error.value) throw error.value
 
         if (data.value) {
@@ -104,7 +104,29 @@ export const useAuthStore = defineStore('auth', {
       } finally {
         this.setLoading(false)
       }
-    }
+    },
+
+    async updateProfile(userData) {
+        this.setLoading(true)
+        this.setError(null)
+        const { put } = useApi()
+      
+        try {
+          const { data, error } = await put('/auth/profile', userData)
+          if (error.value) throw error.value
+      
+          if (data.value) {
+            this.setUser(data.value)
+          }
+          return data.value
+        } catch (err) {
+          console.error('Failed to update profile:', err)
+          this.setError('Failed to update profile. Please try again.')
+          throw err
+        } finally {
+          this.setLoading(false)
+        }
+      }
   },
 
   getters: {

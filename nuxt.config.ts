@@ -1,8 +1,19 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  app: {
+    head: {
+      title: 'Marketplace app',
+      meta: [
+        { name: 'description', content: 'Guinean Marketplace app' }
+      ]
+    }
+  },
   modules: [
     '@nuxtjs/tailwindcss',
     '@pinia/nuxt',
+  ],
+  plugins: [
+    '~/plugins/auth.js'
   ],
   compatibilityDate: '2024-04-03',
   runtimeConfig: {
