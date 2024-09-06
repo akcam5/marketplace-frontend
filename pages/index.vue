@@ -2,9 +2,6 @@
   <div class="container mx-auto px-4 py-8">
     <h1 class="text-4xl font-bold mb-4">Welcome to our Marketplace</h1>
     <p class="text-xl mb-8">Find great deals on the items you love!</p>
-    <NuxtLink to="/search" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded">
-      Start Browsing
-    </NuxtLink>
     <div v-if="featuredListings.length > 0" class="mt-12">
       <h2 class="text-2xl font-semibold mb-4">Featured Listings</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
