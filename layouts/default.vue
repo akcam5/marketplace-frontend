@@ -9,7 +9,7 @@
             </NuxtLink>
             <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
               <NuxtLink to="/" class="border-indigo-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
-                Home
+                Accueil
               </NuxtLink>
             </div>
           </div>
@@ -26,18 +26,18 @@
           <div class="hidden sm:ml-6 sm:flex sm:items-center">
             <template v-if="authStore.user">
               <NuxtLink to="/profile" class="text-gray-500 hover:text-gray-700 px-3 py-2 rounded-md text-sm font-medium">
-                Profile
+                Profil
               </NuxtLink>
               <button @click="logout" class="text-gray-500 hover:text-gray-700 px-3 py-2 rounded-md text-sm font-medium">
-                Logout
+                Se déconnecter
               </button>
             </template>
             <template v-else>
               <NuxtLink to="/login" class="text-gray-500 hover:text-gray-700 px-3 py-2 rounded-md text-sm font-medium">
-                Login
+                Se connecter
               </NuxtLink>
               <NuxtLink to="/signup" class="ml-3 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700">
-                Sign up
+                S'inscrire
               </NuxtLink>
             </template>
           </div>
@@ -52,18 +52,18 @@
           </NuxtLink>
           <template v-if="authStore.user">
             <NuxtLink to="/profile" class="text-gray-500 hover:bg-gray-50 hover:text-gray-700 block pl-3 pr-4 py-2 border-l-4 text-base font-medium">
-              Profile
+              Profil
             </NuxtLink>
             <button @click="logout" class="text-gray-500 hover:bg-gray-50 hover:text-gray-700 block w-full text-left pl-3 pr-4 py-2 border-l-4 text-base font-medium">
-              Logout
+              Se déconnecter
             </button>
           </template>
           <template v-else>
             <NuxtLink to="/login" class="text-gray-500 hover:bg-gray-50 hover:text-gray-700 block pl-3 pr-4 py-2 border-l-4 text-base font-medium">
-              Login
+              Se connecter
             </NuxtLink>
             <NuxtLink to="/signup" class="text-gray-500 hover:bg-gray-50 hover:text-gray-700 block pl-3 pr-4 py-2 border-l-4 text-base font-medium">
-              Sign up
+              S'inscrire
             </NuxtLink>
           </template>
         </div>

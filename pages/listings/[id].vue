@@ -1,9 +1,16 @@
 <template>
     <div v-if="listing" class="container mx-auto px-4 py-8">
+      <button @click="goBack" class="mb-6 text-gray-600 hover:text-gray-900 transition-colors duration-200 flex items-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        Retour
+      </button>
+  
       <div class="flex flex-wrap -mx-4">
         <div class="w-full md:w-1/2 px-4 mb-8">
           <div class="relative" style="padding-bottom: 100%;">
-            <img :src="listing.images[currentImage] || '/placeholder-image.jpg'" 
+            <img :src="listing.images[currentImage] || 'placeholder-image.jpg'" 
                  :alt="listing.title"
                  class="absolute inset-0 w-full h-full object-cover rounded-lg shadow-md">
           </div>
@@ -32,22 +39,31 @@
   </template>
   
   <script setup>
-  import { ref, onMounted } from 'vue'
-  import { useRoute } from 'vue-router'
+  import { ref, onBeforeMount } from 'vue'
+  import { useRoute, useRouter } from 'vue-router'
   import { useApi } from '~/composables/useApi'
   
   const route = useRoute()
+  const router = useRouter()
   const { get } = useApi()
   
   const listing = ref(null)
   const currentImage = ref(0)
   
-  onMounted(async () => {
+  onBeforeMount(async () => {
     try {
-      const response = await get(`/api/listings/${route.params.id}`)
-      listing.value = response.data
+      const { data } = await get(`/listings/${route.params.id}`)
+      listing.value = data._rawValue
     } catch (error) {
       console.error('Erreur lors du chargement de l\'annonce:', error)
     }
   })
+  
+  const goBack = () => {
+    if (window.history.length > 2) {
+      router.go(-1)
+    } else {
+      router.push('/listings')
+    }
+  }
   </script>
