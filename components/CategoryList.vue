@@ -34,7 +34,7 @@ import * as LucideIcons from 'lucide-vue-next'
 
 const categoryData = [
   { name: 'Électronique', icon: 'ShoppingCart' },
-  { name: 'Équipement Industriel', icon: 'Tool' },
+  { name: 'Équipement Industriel', icon: 'Drill' },
   { name: 'Mode', icon: 'Shirt' },
   { name: 'Services', icon: 'Briefcase' },
   { name: 'Livres et Médias', icon: 'Book' },
@@ -44,7 +44,7 @@ const categoryData = [
   { name: 'Beauté', icon: 'Sparkles' },
   { name: 'Automobile', icon: 'Car' },
   { name: 'Alimentation', icon: 'Apple' },
-  { name: 'Sports et Loisirs', icon: 'Football' },
+  { name: 'Sports et Loisirs', icon: 'Dices' },
   { name: 'Maison et Jardin', icon: 'Home' },
   { name: 'Offres d\'emploi', icon: 'Briefcase' },
   { name: 'Demandes d\'emploi', icon: 'FileSearch' },
