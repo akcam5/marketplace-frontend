@@ -7,7 +7,7 @@
         <div class="p-4">
           <h3 class="text-xl font-semibold mb-2">{{ listing.title }}</h3>
           <p class="text-gray-600 mb-2">{{ listing.description.substring(0, 100) }}...</p>
-          <p class="text-lg font-bold text-blue-600">{{ listing.price }} $</p>
+          <p class="text-lg font-bold text-blue-600">{{ listing.price }} Francs guinéens</p>
         </div>
       </div>
     </div>

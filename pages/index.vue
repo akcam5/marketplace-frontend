@@ -3,6 +3,14 @@
     <h1 class="text-4xl font-bold mb-2">Bienvenue sur Guinea Marketplace</h1>
     <p class="text-xl text-gray-600 mb-8">Découvrez des trésors uniques de la Guinée, directement de vendeurs locaux.</p>
     
+
+    <!-- Bouton de création d'annonce -->
+    <div class="mb-8">
+      <button @click="navigateToCreateListing" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded">
+        Créer une annonce
+      </button>
+    </div>
+
     <!-- Carrousel d'images -->
     <div class="mb-12">
       <AutoCarousel :images="carouselImages" />
@@ -31,14 +39,12 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
 import SearchFilter from '~/components/SearchFilter.vue'
 import CategoryList from '~/components/CategoryList.vue'
 import ListingList from '~/components/ListingList.vue'
 import AutoCarousel from '~/components/AutoCarousel.vue'
 import { useApi } from '~/composables/useApi'
 
-const router = useRouter()
 const { get } = useApi()
 
 const listings = ref([])
@@ -102,6 +108,10 @@ const handleCategorySelect = async (category) => {
 }
 
 const handleListingSelect = (listingId) => {
-  router.push(`/listings/${listingId}`)
+  navigateTo(`/listings/${listingId}`)
+}
+
+const navigateToCreateListing = () => {
+  navigateTo('/create-listing')
 }
 </script>

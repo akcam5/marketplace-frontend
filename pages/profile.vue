@@ -109,9 +109,9 @@ const updateProfile = async () => {
         if (JSON.stringify(user.value) !== JSON.stringify(editedUser.value)) {
             await authStore.updateProfile(editedUser.value)
             user.value = { ...editedUser.value }
-            alert('Profile updated successfully')
+            console.log('Profile updated successfully')
         } else {
-            alert('No changes to update')
+            console.log('No changes to update')
         }
     } catch (error) {
         console.error('Failed to update profile', error)
