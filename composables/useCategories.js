@@ -1,11 +1,13 @@
+import { ref } from 'vue'
 import categoriesData from '~/assets/categories.json'
+import * as LucideIcons from 'lucide-vue-next'
 
-export const useCategories = () => {
-  const categories = ref(categoriesData.categories)
+const categories = ref(categoriesData.categories)
 
-  const getMainCategories = () => {
-    return categories.value.map(category => category.name)
-  }
+export function useCategories() {
+  const getCategories = () => categories.value
+
+  const getMainCategories = () => categories.value.map(cat => cat.name)
 
   const getSubCategories = (mainCategory) => {
     const category = categories.value.find(cat => cat.name === mainCategory)
@@ -21,10 +23,17 @@ export const useCategories = () => {
     return []
   }
 
+  const getCategoryIcon = (categoryName) => {
+    const category = categories.value.find(cat => cat.name === categoryName)
+    const iconName = category?.icon || 'HelpCircle'
+    return LucideIcons[iconName]
+  }
+
   return {
-    categories,
+    getCategories,
     getMainCategories,
     getSubCategories,
-    getSubSubCategories
+    getSubSubCategories,
+    getCategoryIcon
   }
 }

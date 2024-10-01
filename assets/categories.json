@@ -3,6 +3,7 @@
     "categories": [
       {
         "name": "Électronique",
+        "icon": "ShoppingCart",
         "subcategories": [
           {
             "name": "Téléphones",
@@ -40,6 +41,7 @@
       },
       {
         "name": "Équipement Industriel",
+        "icon": "Drill",
         "subcategories": [
           {
             "name": "Machines et outils",
@@ -77,6 +79,7 @@
       },
       {
         "name": "Mode",
+        "icon": "Shirt",
         "subcategories": [
           {
             "name": "Vêtements",
@@ -122,6 +125,7 @@
       },
       {
         "name": "Services",
+        "icon": "Briefcase",
         "subcategories": [
           {
             "name": "Services de ménage",
@@ -167,6 +171,7 @@
       },
       {
         "name": "Livres et Médias",
+        "icon": "Book",
         "subcategories": [
           {
             "name": "Livres",
@@ -204,6 +209,7 @@
       },
       {
         "name": "Événements et Billetterie",
+        "icon": "Ticket",
         "subcategories": [
           {
             "name": "Billets de concert",
@@ -241,6 +247,7 @@
       },
       {
         "name": "Animaux",
+        "icon": "PawPrint",
         "subcategories": [
           {
             "name": "Nourriture pour animaux",
@@ -278,6 +285,7 @@
       },
       {
         "name": "Bébé et Enfants",
+        "icon": "Baby",
         "subcategories": [
           {
             "name": "Vêtements pour bébés",
@@ -307,6 +315,7 @@
       },
       {
         "name": "Beauté",
+        "icon": "Sparkles",
         "subcategories": [
           {
             "name": "Soins de la Peau",
@@ -352,6 +361,7 @@
       },
       {
         "name": "Automobile",
+        "icon": "Car",
         "subcategories": [
           {
             "name": "Véhicules",
@@ -397,6 +407,7 @@
       },
       {
         "name": "Alimentation",
+        "icon": "Apple",
         "subcategories": [
           {
             "name": "Produits alimentaires",
@@ -418,6 +429,7 @@
       },
       {
         "name": "Sport et Loisirs",
+        "icon": "Dices",
         "subcategories": [
           {
             "name": "Équipements sportifs",
@@ -455,6 +467,7 @@
       },
       {
         "name": "Maison et Jardin",
+        "icon": "Home",
         "subcategories": [
           {
             "name": "Meubles",
@@ -484,6 +497,7 @@
       },
       {
         "name": "Offres d'emploi",
+        "icon": "Briefcase",
         "subcategories": [
           {
             "name": "Types d'offres",
@@ -497,6 +511,7 @@
       },
       {
         "name": "Demande d'emploi",
+        "icon": "FileSearch",
         "subcategories": [
           {
             "name": "Demande",
@@ -510,6 +525,7 @@
       },
       {
         "name": "Immobilier",
+        "icon": "Building",
         "subcategories": [
           {
             "name": "Vente de Propriétés",
@@ -547,6 +563,7 @@
       },
       {
         "name": "Promotions",
+        "icon": "Megaphone",
         "subcategories": [
           {
             "name": "Promotion",

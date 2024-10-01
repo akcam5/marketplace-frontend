@@ -2,26 +2,58 @@
   <div>
     <!-- Version mobile : liste défilante horizontale -->
     <div class="md:hidden overflow-x-auto whitespace-nowrap pb-4">
+      <!-- Bouton "Toutes les catégories" -->
+      <button
+        @click="$emit('select', '')"
+        :class="[
+          'inline-flex flex-col items-center justify-center p-3 mr-4 rounded-lg shadow-md transition-colors duration-200',
+          selectedCategory === '' ? 'bg-blue-100 text-blue-700' : 'bg-white hover:bg-blue-50'
+        ]"
+      >
+        <component :is="allCategoriesIcon" class="w-6 h-6 mb-2" :class="selectedCategory === '' ? 'text-blue-700' : 'text-blue-500'" />
+        <span class="text-xs font-medium">Toutes les catégories</span>
+      </button>
+      
+      <!-- Autres catégories -->
       <button
         v-for="category in categories"
         :key="category.name"
         @click="$emit('select', category.name)"
-        class="inline-flex flex-col items-center justify-center p-3 mr-4 bg-white rounded-lg shadow-md hover:bg-blue-50 transition-colors duration-200"
+        :class="[
+          'inline-flex flex-col items-center justify-center p-3 mr-4 rounded-lg shadow-md transition-colors duration-200',
+          selectedCategory === category.name ? 'bg-blue-100 text-blue-700' : 'bg-white hover:bg-blue-50'
+        ]"
       >
-        <component :is="category.icon" class="w-6 h-6 mb-2 text-blue-500" />
+        <component :is="getCategoryIcon(category.name)" class="w-6 h-6 mb-2" :class="selectedCategory === category.name ? 'text-blue-700' : 'text-blue-500'" />
         <span class="text-xs font-medium">{{ category.name }}</span>
       </button>
     </div>
 
     <!-- Version desktop : liste défilante verticale -->
     <div class="hidden md:block overflow-y-auto max-h-[calc(100vh-200px)]">
+      <!-- Bouton "Toutes les catégories" -->
+      <button
+        @click="$emit('select', '')"
+        :class="[
+          'flex items-center w-full p-3 mb-2 rounded-lg shadow-md transition-colors duration-200',
+          selectedCategory === '' ? 'bg-blue-100 text-blue-700' : 'bg-white hover:bg-blue-50'
+        ]"
+      >
+        <component :is="allCategoriesIcon" class="w-6 h-6 mr-3 flex-shrink-0" :class="selectedCategory === '' ? 'text-blue-700' : 'text-blue-500'" />
+        <span class="font-medium">Toutes les catégories</span>
+      </button>
+      
+      <!-- Autres catégories -->
       <button
         v-for="category in categories"
         :key="category.name"
         @click="$emit('select', category.name)"
-        class="flex items-center w-full p-3 mb-2 bg-white rounded-lg shadow-md hover:bg-blue-50 transition-colors duration-200"
+        :class="[
+          'flex items-center w-full p-3 mb-2 rounded-lg shadow-md transition-colors duration-200',
+          selectedCategory === category.name ? 'bg-blue-100 text-blue-700' : 'bg-white hover:bg-blue-50'
+        ]"
       >
-        <component :is="category.icon" class="w-6 h-6 mr-3 text-blue-500 flex-shrink-0" />
+        <component :is="getCategoryIcon(category.name)" class="w-6 h-6 mr-3 flex-shrink-0" :class="selectedCategory === category.name ? 'text-blue-700' : 'text-blue-500'" />
         <span class="font-medium">{{ category.name }}</span>
       </button>
     </div>
@@ -29,33 +61,23 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
-import * as LucideIcons from 'lucide-vue-next'
+import { computed } from 'vue'
+import { useCategories } from '~/composables/useCategories'
+import { Grid } from 'lucide-vue-next'
 
-const categoryData = [
-  { name: 'Électronique', icon: 'ShoppingCart' },
-  { name: 'Équipement Industriel', icon: 'Drill' },
-  { name: 'Mode', icon: 'Shirt' },
-  { name: 'Services', icon: 'Briefcase' },
-  { name: 'Livres et Médias', icon: 'Book' },
-  { name: 'Événements et Billetterie', icon: 'Ticket' },
-  { name: 'Animaux', icon: 'PawPrint' },
-  { name: 'Bébé et Enfants', icon: 'Baby' },
-  { name: 'Beauté', icon: 'Sparkles' },
-  { name: 'Automobile', icon: 'Car' },
-  { name: 'Alimentation', icon: 'Apple' },
-  { name: 'Sports et Loisirs', icon: 'Dices' },
-  { name: 'Maison et Jardin', icon: 'Home' },
-  { name: 'Offres d\'emploi', icon: 'Briefcase' },
-  { name: 'Demandes d\'emploi', icon: 'FileSearch' },
-  { name: 'Immobilier', icon: 'Building' },
-  { name: 'Promotions', icon: 'Megaphone' }
-]
+const props = defineProps({
+  selectedCategory: {
+    type: String,
+    default: ''
+  }
+})
 
-const categories = ref(categoryData.map(category => ({
-  ...category,
-  icon: LucideIcons[category.icon]
-})))
+const { getCategories, getCategoryIcon } = useCategories()
+
+const categories = computed(() => getCategories())
+
+// Icône pour "Toutes les catégories"
+const allCategoriesIcon = Grid
 
 defineEmits(['select'])
 </script>
