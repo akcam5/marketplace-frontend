@@ -1,0 +1,579 @@
+
+{
+    "categories": [
+      {
+        "name": "Électronique",
+        "icon": "ShoppingCart",
+        "subcategories": [
+          {
+            "name": "Téléphones",
+            "subsubcategories": [
+              "Téléphones",
+              "Téléphones fixes",
+              "Accessoires (coques, chargeurs, écouteurs)"
+            ]
+          },
+          {
+            "name": "Ordinateurs et accessoires",
+            "subsubcategories": [
+              "Ordinateurs portables",
+              "Ordinateurs de bureau",
+              "Périphériques (claviers, souris, écrans)"
+            ]
+          },
+          {
+            "name": "Accessoires",
+            "subsubcategories": [
+              "Casques audio",
+              "Enceintes",
+              "Batteries externes"
+            ]
+          },
+          {
+            "name": "Services de réparation",
+            "subsubcategories": [
+              "Réparation de téléphones",
+              "Réparation d'ordinateurs",
+              "Réparation d'accessoires électroniques"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Équipement Industriel",
+        "icon": "Drill",
+        "subcategories": [
+          {
+            "name": "Machines et outils",
+            "subsubcategories": [
+              "Machines-outils",
+              "Outils manuels",
+              "Outils électriques"
+            ]
+          },
+          {
+            "name": "Équipements de sécurité",
+            "subsubcategories": [
+              "Casques de sécurité",
+              "Gants de protection",
+              "Vêtements de sécurité"
+            ]
+          },
+          {
+            "name": "Fournitures industrielles",
+            "subsubcategories": [
+              "Matériaux de soudage",
+              "Produits chimiques industriels",
+              "Équipements de manutention"
+            ]
+          },
+          {
+            "name": "Matériaux de construction",
+            "subsubcategories": [
+              "Bois",
+              "Métaux",
+              "Matériaux composites"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Mode",
+        "icon": "Shirt",
+        "subcategories": [
+          {
+            "name": "Vêtements",
+            "subsubcategories": [
+              "Vêtements pour hommes",
+              "Vêtements pour femmes",
+              "Vêtements pour enfants"
+            ]
+          },
+          {
+            "name": "Chaussures",
+            "subsubcategories": [
+              "Chaussures de sport",
+              "Chaussures de ville",
+              "Sandales"
+            ]
+          },
+          {
+            "name": "Accessoires",
+            "subsubcategories": [
+              "Sacs à main",
+              "Bijoux",
+              "Ceintures"
+            ]
+          },
+          {
+            "name": "Vêtements de Sport",
+            "subsubcategories": [
+              "Tenues de sport",
+              "Chaussures de sport",
+              "Accessoires de sport"
+            ]
+          },
+          {
+            "name": "Lingerie et Sous-vêtements",
+            "subsubcategories": [
+              "Soutiens-gorge",
+              "Culottes",
+              "Pyjamas"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Services",
+        "icon": "Briefcase",
+        "subcategories": [
+          {
+            "name": "Services de ménage",
+            "subsubcategories": [
+              "Nettoyage résidentiel",
+              "Nettoyage commercial",
+              "Nettoyage spécialisé (vitres, tapis)"
+            ]
+          },
+          {
+            "name": "Réparations à domicile",
+            "subsubcategories": [
+              "Plomberie",
+              "Électricité",
+              "Menuiserie"
+            ]
+          },
+          {
+            "name": "Cours particuliers",
+            "subsubcategories": [
+              "Cours de langues",
+              "Cours de musique",
+              "Soutien scolaire"
+            ]
+          },
+          {
+            "name": "Services de livraison",
+            "subsubcategories": [
+              "Livraison de repas",
+              "Livraison de colis",
+              "Livraison de courses"
+            ]
+          },
+          {
+            "name": "Prestation de services",
+            "subsubcategories": [
+              "Services de conseil",
+              "Services de marketing",
+              "Services informatiques"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Livres et Médias",
+        "icon": "Book",
+        "subcategories": [
+          {
+            "name": "Livres",
+            "subsubcategories": [
+              "Romans",
+              "Manuels scolaires",
+              "Livres pour enfants"
+            ]
+          },
+          {
+            "name": "Films et séries",
+            "subsubcategories": [
+              "DVD",
+              "Blu-ray",
+              "Streaming"
+            ]
+          },
+          {
+            "name": "Musique",
+            "subsubcategories": [
+              "CD",
+              "Vinyles",
+              "Téléchargements numériques"
+            ]
+          },
+          {
+            "name": "Jeux vidéo",
+            "subsubcategories": [
+              "Consoles",
+              "Jeux pour PC",
+              "Accessoires de jeux"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Événements et Billetterie",
+        "icon": "Ticket",
+        "subcategories": [
+          {
+            "name": "Billets de concert",
+            "subsubcategories": [
+              "Concerts de musique classique",
+              "Concerts de rock",
+              "Concerts de pop"
+            ]
+          },
+          {
+            "name": "Billets de théâtre",
+            "subsubcategories": [
+              "Pièces de théâtre",
+              "Comédies musicales",
+              "Spectacles de danse"
+            ]
+          },
+          {
+            "name": "Événements sportifs",
+            "subsubcategories": [
+              "Matchs de football",
+              "Matchs de basketball",
+              "Compétitions de tennis"
+            ]
+          },
+          {
+            "name": "Festivals et foires",
+            "subsubcategories": [
+              "Festivals de musique",
+              "Foires artisanales",
+              "Festivals gastronomiques"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Animaux",
+        "icon": "PawPrint",
+        "subcategories": [
+          {
+            "name": "Nourriture pour animaux",
+            "subsubcategories": [
+              "Nourriture pour chiens",
+              "Nourriture pour chats",
+              "Nourriture pour oiseaux"
+            ]
+          },
+          {
+            "name": "Accessoires",
+            "subsubcategories": [
+              "Laisses",
+              "Colliers",
+              "Jouets"
+            ]
+          },
+          {
+            "name": "Produits de soin et hygiène",
+            "subsubcategories": [
+              "Shampoings",
+              "Brosses",
+              "Produits antiparasitaires"
+            ]
+          },
+          {
+            "name": "Vêtements pour animaux",
+            "subsubcategories": [
+              "Manteaux",
+              "Chaussures",
+              "Accessoires de mode"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Bébé et Enfants",
+        "icon": "Baby",
+        "subcategories": [
+          {
+            "name": "Vêtements pour bébés",
+            "subsubcategories": [
+              "Bodies",
+              "Pyjamas",
+              "Chaussons"
+            ]
+          },
+          {
+            "name": "Jouets et jeux éducatifs",
+            "subsubcategories": [
+              "Jouets en bois",
+              "Jeux de société",
+              "Puzzles"
+            ]
+          },
+          {
+            "name": "Poussettes et sièges auto",
+            "subsubcategories": [
+              "Poussettes",
+              "Sièges auto",
+              "Accessoires pour poussettes"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Beauté",
+        "icon": "Sparkles",
+        "subcategories": [
+          {
+            "name": "Soins de la Peau",
+            "subsubcategories": [
+              "Crèmes hydratantes",
+              "Sérums",
+              "Masques"
+            ]
+          },
+          {
+            "name": "Soins des Cheveux",
+            "subsubcategories": [
+              "Shampoings",
+              "Après-shampoings",
+              "Huiles capillaires"
+            ]
+          },
+          {
+            "name": "Maquillage",
+            "subsubcategories": [
+              "Fond de teint",
+              "Rouge à lèvres",
+              "Mascara"
+            ]
+          },
+          {
+            "name": "Parfums",
+            "subsubcategories": [
+              "Parfums pour femmes",
+              "Parfums pour hommes",
+              "Eaux de toilette"
+            ]
+          },
+          {
+            "name": "Soins des Ongles",
+            "subsubcategories": [
+              "Vernis à ongles",
+              "Limes à ongles",
+              "Soins des cuticules"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Automobile",
+        "icon": "Car",
+        "subcategories": [
+          {
+            "name": "Véhicules",
+            "subsubcategories": [
+              "Voitures neuves",
+              "Voitures d'occasion",
+              "Motos"
+            ]
+          },
+          {
+            "name": "Pièces et Accessoires",
+            "subsubcategories": [
+              "Pièces de rechange",
+              "Pneus",
+              "Accessoires de voiture"
+            ]
+          },
+          {
+            "name": "Équipements et Outils",
+            "subsubcategories": [
+              "Outils de diagnostic",
+              "Équipements de garage",
+              "Produits d'entretien"
+            ]
+          },
+          {
+            "name": "Services",
+            "subsubcategories": [
+              "Réparation automobile",
+              "Entretien automobile",
+              "Services de dépannage"
+            ]
+          },
+          {
+            "name": "Personnalisation",
+            "subsubcategories": [
+              "Peinture personnalisée",
+              "Accessoires de tuning",
+              "Systèmes audio"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Alimentation",
+        "icon": "Apple",
+        "subcategories": [
+          {
+            "name": "Produits alimentaires",
+            "subsubcategories": [
+              "Fruits et légumes",
+              "Viandes et poissons",
+              "Produits laitiers"
+            ]
+          },
+          {
+            "name": "Boissons",
+            "subsubcategories": [
+              "Boissons non alcoolisées",
+              "Vins",
+              "Spiritueux"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Sport et Loisirs",
+        "icon": "Dices",
+        "subcategories": [
+          {
+            "name": "Équipements sportifs",
+            "subsubcategories": [
+              "Équipements de fitness",
+              "Équipements de sport d'équipe",
+              "Équipements de plein air"
+            ]
+          },
+          {
+            "name": "Services",
+            "subsubcategories": [
+              "Coaching sportif",
+              "Location d'équipements",
+              "Organisation d'événements sportifs"
+            ]
+          },
+          {
+            "name": "Événements",
+            "subsubcategories": [
+              "Compétitions sportives",
+              "Tournois",
+              "Rencontres amicales"
+            ]
+          },
+          {
+            "name": "Tourisme et activités",
+            "subsubcategories": [
+              "Voyages organisés",
+              "Activités de plein air",
+              "Parcs d'attractions"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Maison et Jardin",
+        "icon": "Home",
+        "subcategories": [
+          {
+            "name": "Meubles",
+            "subsubcategories": [
+              "Meubles de salon",
+              "Meubles de chambre",
+              "Meubles de jardin"
+            ]
+          },
+          {
+            "name": "Décoration",
+            "subsubcategories": [
+              "Objets décoratifs",
+              "Luminaires",
+              "Textiles"
+            ]
+          },
+          {
+            "name": "Outils de jardinage",
+            "subsubcategories": [
+              "Tondeuses",
+              "Outils à main",
+              "Systèmes d'irrigation"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Offres d'emploi",
+        "icon": "Briefcase",
+        "subcategories": [
+          {
+            "name": "Types d'offres",
+            "subsubcategories": [
+              "Offres à temps plein",
+              "Offres à temps partiel",
+              "Offres de stage"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Demande d'emploi",
+        "icon": "FileSearch",
+        "subcategories": [
+          {
+            "name": "Demande",
+            "subsubcategories": [
+              "Demandes à temps plein",
+              "Demandes à temps partiel",
+              "Demandes de stage"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Immobilier",
+        "icon": "Building",
+        "subcategories": [
+          {
+            "name": "Vente de Propriétés",
+            "subsubcategories": [
+              "Maisons",
+              "Appartements",
+              "Terrains"
+            ]
+          },
+          {
+            "name": "Location de Propriétés",
+            "subsubcategories": [
+              "Locations résidentielles",
+              "Locations commerciales",
+              "Locations saisonnières"
+            ]
+          },
+          {
+            "name": "Services Immobiliers",
+            "subsubcategories": [
+              "Agences immobilières",
+              "Services de gestion",
+              "Services de courtage"
+            ]
+          },
+          {
+            "name": "Financement et Assurance",
+            "subsubcategories": [
+              "Prêts hypothécaires",
+              "Assurances habitation",
+              "Conseils financiers"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Promotions",
+        "icon": "Megaphone",
+        "subcategories": [
+          {
+            "name": "Promotion",
+            "subsubcategories": [
+              "Promotions saisonnières",
+              "Offres spéciales",
+              "Coupons de réduction"
+            ]
+          }
+        ]
+      }
+    ]
+  }
