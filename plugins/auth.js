@@ -4,7 +4,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
   const authStore = useAuthStore()
 
   // Vérifier si un token est présent dans le localStorage
-  if (process.client) {
+  if (import.meta.client) {
     const token = localStorage.getItem('authToken')
     if (token) {
       authStore.setToken(token)

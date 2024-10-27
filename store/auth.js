@@ -16,7 +16,7 @@ export const useAuthStore = defineStore('auth', {
 
     setToken(token) {
       this.token = token
-      if (process.client) {
+      if (import.meta.client) {
         localStorage.setItem('authToken', token)
       }
     },
@@ -78,7 +78,7 @@ export const useAuthStore = defineStore('auth', {
     logout() {
       this.user = null
       this.token = null
-      if (process.client) {
+      if (import.meta.client) {
         localStorage.removeItem('authToken')
       }
     },
