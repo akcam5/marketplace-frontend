@@ -45,13 +45,18 @@ import SearchFilter from '~/components/SearchFilter.vue'
 import CategoryList from '~/components/CategoryList.vue'
 import ListingList from '~/components/ListingList.vue'
 import AutoCarousel from '~/components/AutoCarousel.vue'
-import { useApi } from '~/composables/useApi'
+import { useListingsStore } from '~/store/listings'
+import { storeToRefs } from 'pinia'
 
-const { get } = useApi()
 
-const listings = ref([])
-const isLoading = ref(true)
-const error = ref(null)
+const listingsStore = useListingsStore()
+const { listings, isLoading, currentCategory } = storeToRefs(listingsStore)
+const { fetchListings, fetchListingsByCategory } = listingsStore
+
+onNuxtReady(async () => {
+  await useAsyncData('initialListings', () => fetchListings())
+})
+
 const selectedCategory = ref('')
 
 // TODO: Trouver un moyen d'automatiser l'ajout des images du carousel
@@ -64,57 +69,13 @@ const carouselImages = ref([
   '/images/placeholder-carousel-image6.jpg'
 ])
 
-const fetchListings = async () => {
-  isLoading.value = true
-  error.value = null
-  try {
-    const { data } = await get('/listings')
-    listings.value = data._rawValue
-  } catch (err) {
-    console.error('Error fetching listings:', err)
-    error.value = err.message || 'Une erreur est survenue lors du chargement des annonces'
-  } finally {
-    isLoading.value = false
-  }
-}
-
-onMounted(async () => {
-  await fetchListings()
-})
-
 const handleSearch = async (searchParams) => {
-  isLoading.value = true
-  error.value = null
-  try {
-    const { data } = await get('/listings/search', { params: searchParams })
-    listings.value = data._rawValue
-  } catch (err) {
-    console.error('Error searching listings:', err)
-    error.value = err.message || 'Erreur lors de la recherche'
-  } finally {
-    isLoading.value = false
-  }
+  await listingsStore.fetchListings(searchParams)
 }
 
 const handleCategorySelect = async (category) => {
   selectedCategory.value = category
-  isLoading.value = true
-  error.value = null
-  try {
-    if (category === '') {
-      // Si "Toutes les catégories" est sélectionné, récupérer toutes les annonces
-      await fetchListings()
-    } else {
-      // Sinon, filtrer par catégorie
-      const { data } = await get('/listings/search', { params: { mainCategory: category } })
-      listings.value = data._rawValue
-    }
-  } catch (err) {
-    console.error('Error filtering by category:', err)
-    error.value = err.message || 'Erreur lors du filtrage par catégorie'
-  } finally {
-    isLoading.value = false
-  }
+  await fetchListingsByCategory(category)
 }
 
 const handleListingSelect = (listingId) => {
@@ -124,4 +85,5 @@ const handleListingSelect = (listingId) => {
 const navigateToCreateListing = () => {
   navigateTo('/create-listing')
 }
+
 </script>
