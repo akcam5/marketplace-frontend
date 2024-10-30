@@ -62,7 +62,7 @@
         </select>
       </div>
       <div class="mb-4">
-        <label for="price" class="block text-gray-700 text-sm font-bold mb-2">Prix (en franc guinéen)</label>
+        <label for="price" class="block text-gray-700 text-sm font-bold mb-2">Prix (en francs guinéens)</label>
         <div class="relative">
           <input type="number" 
                 id="price" 
@@ -73,7 +73,7 @@
                 class="shadow appearance-none border rounded w-full py-2 pl-3 pr-12 text-gray-700 leading-tight focus:outline-none focus:shadow-outline no-spinner"
                 onkeypress="return event.charCode >= 48 && event.charCode <= 57"
           >
-          <span class="absolute right-3 top-2 text-gray-600">GNF</span>
+          <span class="absolute right-3 top-2 text-gray-600">FG</span>
         </div>
       </div>
       <div class="flex justify-between">
@@ -91,7 +91,7 @@
     <!-- Step 3: Images -->
     <div v-if="currentStep === 3" class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
       <div class="mb-4">
-        <label class="block text-gray-700 text-sm font-bold mb-2">Images (maximum 5)</label>
+        <label class="block text-gray-700 text-sm font-bold mb-2">Images (maximum 10)</label>
         <div class="border-dashed border-2 border-gray-300 rounded-lg p-4 text-center cursor-pointer hover:bg-gray-50"
              @click="$refs.fileInput.click()"
              @dragover.prevent
@@ -106,7 +106,7 @@
           <button @click="removeImage(index)" type="button" class="absolute top-0 right-0 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center">×</button>
         </div>
       </div>
-      <p v-if="listing.images.length >= 5" class="text-red-500 mt-2">Vous avez atteint la limite de 5 images.</p>
+      <p v-if="listing.images.length >= 10" class="text-red-500 mt-2">Vous avez atteint la limite de 10 images.</p>
       <div class="flex justify-between mt-6">
         <button @click="previousStep" type="button"
                 class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
@@ -185,7 +185,7 @@ const handleFileDrop = (event) => {
 }
 
 const addImages = (files) => {
-  for (let i = 0; i < files.length && listing.images.length < 5; i++) {
+  for (let i = 0; i < files.length && listing.images.length < 10; i++) {
     const file = files[i]
     if (file.type.startsWith('image/')) {
       const reader = new FileReader()

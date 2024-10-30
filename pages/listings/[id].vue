@@ -27,7 +27,7 @@
         </div>
         <div class="w-full md:w-1/2 px-4">
           <h1 class="text-3xl font-bold mb-4">{{ listing.title }}</h1>
-          <p class="text-2xl font-bold text-blue-600 mb-4">{{ listing.price }} Francs guinéens</p>
+          <p class="text-2xl font-bold text-blue-600 mb-4">{{ listing.price }} FG</p>
           <p class="text-gray-600 mb-4">{{ listing.description }}</p>
           <p class="mb-2"><strong>Catégorie:</strong> {{ listing.mainCategory }}</p>
           <p class="mb-2"><strong>Sous-catégorie:</strong> {{ listing.subCategory }}</p>
