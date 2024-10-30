@@ -50,7 +50,7 @@ import { storeToRefs } from 'pinia'
 
 
 const listingsStore = useListingsStore()
-const { listings, isLoading, currentCategory } = storeToRefs(listingsStore)
+const { listings, isLoading } = storeToRefs(listingsStore)
 const { fetchListings, fetchListingsByCategory } = listingsStore
 
 onNuxtReady(async () => {
