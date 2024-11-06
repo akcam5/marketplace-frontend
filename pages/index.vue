@@ -1,7 +1,7 @@
 <template>
   <div class="container mx-auto px-4 py-8">
-    <h1 class="text-4xl font-bold mb-2">Bienvenue sur Guinea Marketplace</h1>
-    <p class="text-xl text-gray-600 mb-8">Découvrez des trésors uniques de la Guinée, directement de vendeurs locaux.
+    <h1 class="text-4xl font-bold mb-2">Bienvenue sur Katchall</h1>
+    <p class="text-xl text-gray-600 mb-8">Tout ce que vous voulez en un seul endroit.
     </p>
 
 
@@ -66,7 +66,8 @@ const carouselImages = ref([
   '/images/placeholder-carousel-image3.jpg',
   '/images/placeholder-carousel-image4.jpg',
   '/images/placeholder-carousel-image5.jpg',
-  '/images/placeholder-carousel-image6.jpg'
+  '/images/placeholder-carousel-image6.jpg',
+  '/logos/KatchallLogoBlueBackgroundNoText.svg',
 ])
 
 const handleSearch = async (searchParams) => {

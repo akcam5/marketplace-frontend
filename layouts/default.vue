@@ -12,7 +12,7 @@
       :class="['fixed inset-y-0 left-0 z-40 w-64 bg-white transform transition-transform', mobileMenuOpen ? 'translate-x-0' : '-translate-x-full']"
     >
       <div class="flex justify-between items-center p-4 border-b border-gray-200">
-        <img class="h-8 w-auto" src="/logo.png" alt="Marketplace Logo" />
+        <img class="h-8 w-auto" src="/logo.svg" alt="Katchall Logo" />
         <button 
           @click="closeMobileMenu"
           class="text-gray-700 hover:text-gray-900 focus:outline-none"
@@ -88,14 +88,14 @@
               <X v-else class="h-6 w-6" />
             </button>
             <NuxtLink to="/" class="flex-shrink-0 flex items-center ml-4">
-              <img class="h-8 w-auto" src="/logo.png" alt="Marketplace Logo" />
+              <img class="h-8 w-auto" src="/logo.svg" alt="katchall Logo" />
             </NuxtLink>
           </div>
 
           <!-- Desktop Left section -->
           <div class="hidden sm:flex">
             <NuxtLink to="/" class="flex-shrink-0 flex items-center">
-              <img class="h-8 w-auto" src="/logo.png" alt="Marketplace Logo" />
+              <img class="h-8 w-auto" src="/logo.svg" alt="Katchall Logo" />
             </NuxtLink>
             <div class="hidden sm:ml-6 sm:flex sm:space-x-4">
               <NuxtLink 
