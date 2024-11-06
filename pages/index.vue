@@ -51,7 +51,7 @@ import { storeToRefs } from 'pinia'
 
 const listingsStore = useListingsStore()
 const { listings, isLoading } = storeToRefs(listingsStore)
-const { fetchListings, fetchListingsByCategory } = listingsStore
+const { fetchListings, fetchListingsByCategory, searchListings } = listingsStore
 
 onNuxtReady(async () => {
   await useAsyncData('initialListings', () => fetchListings())
@@ -70,7 +70,7 @@ const carouselImages = ref([
 ])
 
 const handleSearch = async (searchParams) => {
-  await listingsStore.fetchListings(searchParams)
+  await searchListings(searchParams)
 }
 
 const handleCategorySelect = async (category) => {
