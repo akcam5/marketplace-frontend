@@ -2,9 +2,9 @@
 export default defineNuxtConfig({
   app: {
     head: {
-      title: 'Marketplace app',
+      title: 'Katchall',
       meta: [
-        { name: 'description', content: 'Guinean Marketplace app' }
+        { name: 'description', content: 'Tout ce que vous voulez en un seul endroit' }
       ]
     }
   },

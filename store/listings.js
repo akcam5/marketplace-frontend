@@ -29,6 +29,22 @@ export const useListingsStore = defineStore('listings', () => {
     }
   }
 
+  const searchListings = async (searchParams) => {
+    isLoading.value = true
+    error.value = null
+    
+    try {
+      const { data, error: apiError } = await get('/listings/search', { params: searchParams})
+      if (apiError.value) throw apiError.value
+      listings.value = data.value
+    } catch (err) {
+      console.error('Failed to search listings:', err)
+      error.value = err.message || 'Une erreur est survenue lors de la recherche.'
+    } finally {
+      isLoading.value = false
+    }
+  }
+
   const fetchListingsByCategory = async (category) => {
     isLoading.value = true
     error.value = null
@@ -85,6 +101,7 @@ export const useListingsStore = defineStore('listings', () => {
     
     // Actions
     fetchListings,
+    searchListings,
     fetchListingsByCategory,
     createListing,
     
