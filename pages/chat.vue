@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-col h-screen">
     <div class="flex-1 flex">
-      <div v-if="isLoading" class="w-full flex items-center justify-center">
+      <div v-if="isLoadingConversations && conversations.length === 0" class="w-full flex items-center justify-center">
         <div class="text-center">
           <div class="spinner mb-4"></div>
           <p>Loading conversations...</p>
@@ -16,40 +16,72 @@
 </template>
 
 <script setup>
+import { ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useChatStore } from '~/store/chat'
-import { onNuxtReady, useAsyncData } from '#app'
+import { useAuthStore } from '~/store/auth'
 
 const chatStore = useChatStore()
-const { isLoading } = storeToRefs(chatStore)
+const authStore = useAuthStore()
+const router = useRouter()
+const { isLoadingConversations, conversations } = storeToRefs(chatStore)
 
-// Fetch conversations and unread count on Nuxt ready
-onNuxtReady(async () => {
-  await useAsyncData('initialConversations', () => chatStore.fetchConversations())
-  await useAsyncData('unreadCount', () => chatStore.fetchUnreadCount())
-})
-
-// Set up polling for new messages and unread count
 const pollInterval = ref(null)
+const isPageInitialized = ref(false)
 
-onNuxtReady(() => {
+// Fonction d'initialisation principale
+const initializePage = async () => {
+  if (isPageInitialized.value) return
+  
+  // Réinitialiser complètement l'état du chat
+  chatStore.resetState()
+  
+  // Attendre que l'authentification soit prête
+  if (!authStore.isAuthenticated) {
+    await authStore.fetchUser()
+  }
+  
+  // S'assurer que nous avons bien l'utilisateur
+  if (!authStore.user) {
+    console.error('User not loaded')
+    router.push('/login')
+    return
+  }
+
+  // Charger les conversations
+  await chatStore.fetchConversations()
+  await chatStore.fetchUnreadCount()
+  
+  isPageInitialized.value = true
+}
+
+// Initialisation au chargement de la page
+onNuxtReady(async () => {
+  await initializePage()
+  
+  // Configurer le polling une fois la page initialisée
   pollInterval.value = setInterval(async () => {
-    if (chatStore.currentConversation) {
-      await chatStore.fetchMessages(chatStore.currentConversation._id)
+    if (chatStore.currentConversation && authStore.user) {
+      await chatStore.checkNewMessages(chatStore.currentConversation._id)
     }
     await chatStore.fetchUnreadCount()
-  }, 10000) // Poll every 10 seconds
+  }, 10000)
 })
 
+// Nettoyage lors du démontage
 onUnmounted(() => {
   if (pollInterval.value) {
     clearInterval(pollInterval.value)
+    pollInterval.value = null
   }
+  // Réinitialiser l'état
+  chatStore.resetState()
 })
 
-definePageMeta({
-  middleware: ['auth']
-})
+// // Middleware de page
+// definePageMeta({
+//   middleware: ['auth']
+// })
 </script>
 
 <style scoped>
@@ -64,11 +96,7 @@ definePageMeta({
 }
 
 @keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 </style>
