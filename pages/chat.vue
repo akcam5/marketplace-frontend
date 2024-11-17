@@ -4,7 +4,7 @@
       <div v-if="isLoadingConversations && conversations.length === 0" class="w-full flex items-center justify-center">
         <div class="text-center">
           <div class="spinner mb-4"></div>
-          <p>Loading conversations...</p>
+          <p>Conversations en cours de chargement...</p>
         </div>
       </div>
       <template v-else>

@@ -3,7 +3,7 @@
       <!-- État de chargement -->
       <div v-if="isLoadingConversations && conversations.length === 0" class="p-4 text-center text-gray-500">
         <div class="spinner mb-2"></div>
-        Loading conversations...
+        Conversations en cours de chargement...
       </div>
       
       <!-- Aucune conversation -->
@@ -13,8 +13,8 @@
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
           </svg>
         </div>
-        <p class="text-sm">No conversations yet</p>
-        <p class="text-xs mt-1 text-gray-400">Start chatting by visiting a listing</p>
+        <p class="text-sm">Pas de conversation pour le moment</p>
+        <p class="text-xs mt-1 text-gray-400">Veuillez visiter une annonce pour commencer à chatter</p>
       </div>
   
       <!-- Liste des conversations -->
@@ -50,7 +50,7 @@
               </div>
   
               <div class="mt-2 text-xs text-gray-500">
-                Last activity: {{ formatLastActivity(conv.lastMessage) }}
+                Dernière activité: {{ formatLastActivity(conv.lastMessage) }}
               </div>
             </div>
   
@@ -120,11 +120,11 @@
     const diffHours = Math.floor(diffTime / (1000 * 60 * 60))
     const diffMinutes = Math.floor(diffTime / (1000 * 60))
   
-    if (diffMinutes < 1) return 'Just now'
-    if (diffMinutes < 60) return `${diffMinutes}m ago`
-    if (diffHours < 24) return `${diffHours}h ago`
-    if (diffDays === 1) return 'Yesterday'
-    if (diffDays < 7) return `${diffDays} days ago`
+    if (diffMinutes < 1) return 'Maintenant'
+    if (diffMinutes < 60) return `Il y a ${diffMinutes} minutes`
+    if (diffHours < 24) return `Il y a ${diffHours}h`
+    if (diffDays === 1) return 'Hier'
+    if (diffDays < 7) return `Il y a ${diffDays} jours`
     
     return messageDate.toLocaleDateString(undefined, {
       year: 'numeric',

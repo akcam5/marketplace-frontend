@@ -2,7 +2,7 @@
     <div class="flex-1 flex flex-col h-full">
       <div class="flex-1 overflow-y-auto p-4" ref="messagesContainer" @scroll="handleScroll">
         <div v-if="!currentConversation" class="h-full flex items-center justify-center text-gray-500">
-          Select a conversation to start chatting
+          Sélecionnez une conversation pour commencer à discuter
         </div>
         <template v-else>
           <div v-if="isLoadingMessages && messages.length === 0" class="text-center mb-4">
@@ -113,7 +113,7 @@
     }
     
     if (messageDate.toDateString() === yesterday.toDateString()) {
-      return `Yesterday ${messageDate.toLocaleTimeString(undefined, {
+      return `Hier ${messageDate.toLocaleTimeString(undefined, {
         hour: '2-digit',
         minute: '2-digit'
       })}`
