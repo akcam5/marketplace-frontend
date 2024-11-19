@@ -49,6 +49,25 @@ export const useChatStore = defineStore('chat', {
       }
     },
 
+    async createConversation(listingId, sellerId) {
+      const { post } = useApi()
+      
+      try {
+        const { data, error } = await post('/chat/conversations', {
+          listingId,
+          sellerId
+        })
+        if (error.value) throw error.value
+        
+        this.conversations.unshift(data.value)
+        return data.value
+      } catch (err) {
+        console.error('Failed to create conversation:', err)
+        this.error = 'Failed to start conversation'
+        throw err
+      }
+    },
+
     async fetchMessages(conversationId, page = 1) {
       if (page === 1) {
         this.isLoadingMessages = true
