@@ -9,7 +9,7 @@ export const useListingsStore = defineStore('listings', () => {
   const isLoading = ref(true)
   const error = ref(null)
 
-  const { get, post } = useApi()
+  const { get, post, put, delete:del } = useApi()
 
   // Actions
   const fetchListings = async () => {
@@ -89,6 +89,60 @@ export const useListingsStore = defineStore('listings', () => {
     }
   }
 
+  const updateListing = async (id, { title, description, price, mainCategory, subCategory, subSubCategory }) => {
+    isLoading.value = true
+    error.value = null
+    
+    try {
+      const { data, error: apiError } = await put(`/listings/${id}`, {
+        title,
+        description, 
+        price,
+        mainCategory,
+        subCategory,
+        subSubCategory
+      })
+      
+      if (apiError.value) throw apiError.value
+      return data.value
+    } catch (err) {
+      error.value = "Erreur lors de la mise à jour de l'annonce"
+      throw err
+    } finally {
+      isLoading.value = false
+    }
+  }
+  
+  const updateListingImages = async (id, { imagesToAdd, imagesToRemove }) => {
+    isLoading.value = true
+    error.value = null
+    
+    try {
+      const { data, error: apiError } = await put(`/listings/${id}/images`, {
+        imagesToAdd,
+        imagesToRemove
+      })
+      
+      if (apiError.value) throw apiError.value
+      return data.value
+    } catch (err) {
+      error.value = "Erreur lors de la mise à jour des images"
+      throw err
+    } finally {
+      isLoading.value = false
+    }
+  }
+  
+  const deleteListing = async (id) => {
+    try {
+      await del(`/listings/${id}`)
+      listings.value = listings.value.filter(listing => listing._id !== id)
+    } catch (err) {
+      error.value = "Erreur lors de la suppression de l'annonce"
+      throw err
+    }
+  }
+
   // Getters as computed properties
   const filteredListings = computed(() => listings.value)
   
@@ -104,6 +158,9 @@ export const useListingsStore = defineStore('listings', () => {
     searchListings,
     fetchListingsByCategory,
     createListing,
+    updateListing,
+    updateListingImages,
+    deleteListing,
     
     // Getters
     filteredListings,
