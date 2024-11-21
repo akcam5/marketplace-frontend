@@ -38,7 +38,7 @@
         to="/listings" 
         class="text-sm text-blue-600 hover:text-blue-800 font-medium"
       >
-        Browse Listings
+        Visitez les annonces
       </NuxtLink>
     </div>
 
