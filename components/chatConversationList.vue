@@ -42,7 +42,7 @@
               
               <div class="mt-1">
                 <p class="text-sm text-gray-700 truncate font-medium">
-                  {{ conv.listing?.title || 'Unnamed Listing' }}
+                  {{ conv.listing?.title || 'Annonce introuvable' }}
                 </p>
                 <p class="text-sm text-gray-500">
                   ${{ formatPrice(conv.listing?.price || 0) }}
