@@ -138,6 +138,7 @@
     <!-- Modals -->
     <ContactSellerModal 
       v-if="isContactModalOpen"
+      :is-open="isContactModalOpen"
       :listing-id="route.params.id"
       :seller-id="listing?.createdBy?._id" 
       @close="closeContactModal" 
@@ -214,6 +215,7 @@ const markAsSold = () => {
 };
 
 const openContactModal = () => {
+  console.log('Opening contact modal');
   isContactModalOpen.value = true;
 };
 
