@@ -45,7 +45,7 @@
                   {{ conv.listing?.title || 'Annonce introuvable' }}
                 </p>
                 <p class="text-sm text-gray-500">
-                  ${{ formatPrice(conv.listing?.price || 0) }}
+                  {{ formatPrice(conv.listing?.price || 0) }} FG
                 </p>
               </div>
   
