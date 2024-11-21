@@ -79,14 +79,16 @@ const userFields = {
     name: 'Nom',
     email: 'Email',
     town: 'Ville',
-    neighborhood: 'Quartier'
+    neighborhood: 'Quartier',
+    phoneNumber: 'Numéro de téléphone'
 }
 
 const editingField = reactive({
     name: false,
     email: false,
     town: false,
-    neighborhood: false
+    neighborhood: false,
+    phoneNumber: false
 })
 
 const startEdit = (field) => {

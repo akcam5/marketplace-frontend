@@ -29,6 +29,7 @@
         <p class="mb-2"><strong>Catégorie:</strong> {{ listing.mainCategory }}</p>
         <p class="mb-2"><strong>Sous-catégorie:</strong> {{ listing.subCategory }}</p>
         <p class="mb-4"><strong>Vendeur:</strong> {{ listing.createdBy.name }}</p>
+        <p v-if="isAuthenticated" class="mb-4"><strong>Contact:</strong> {{ listing.createdBy?.phoneNumber }}</p>
 
         <!-- Button Logic -->
         <button
@@ -41,7 +42,7 @@
           v-else
           @click="router.push('/login')"
           class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
-          Connectez-vous et contactez le vendeur
+          Connectez-vous afin de contacter le vendeur
         </button>
       </div>
     </div>

@@ -48,6 +48,12 @@
               class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
               placeholder="Quartier" v-model="neighborhood">
           </div>
+          <div>
+            <label for="phoneNumber" class="sr-only">Numéro de Téléphone</label>
+            <input id="phoneNumber" name="phoneNumber" type="text" autocomplete="phoneNumber"
+              class="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
+              placeholder="Numéro de téléphone" v-model="phoneNumber">
+          </div>
         </div>
         <div>
           <button type="submit"
@@ -78,6 +84,7 @@ const password = ref('')
 const confirmPassword = ref('')
 const town = ref('')
 const neighborhood = ref('')
+const phoneNumber = ref('')
 
 const handleSignup = async () => {
   try {
@@ -86,7 +93,8 @@ const handleSignup = async () => {
       email: email.value,
       password: password.value,
       town: town.value,
-      neighborhood: neighborhood.value
+      neighborhood: neighborhood.value,
+      phoneNumber: phoneNumber.value
     })
     router.push('/')
   } catch (error) {
