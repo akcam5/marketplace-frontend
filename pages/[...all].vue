@@ -60,7 +60,7 @@
   
   <script setup>
   definePageMeta({
-    layout: 'custom' // Optional: You can create a minimal layout for error pages
+    layout: 'custom' // Optional: Create a minimal layout for error pages
   })
   
   const goBack = () => {
