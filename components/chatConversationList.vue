@@ -35,7 +35,7 @@
       <h3 class="text-gray-900 font-medium mb-1">Pas encore de conversations</h3>
       <p class="text-sm text-gray-500 mb-4">Veuillez visiter une annonce pour parler aux vendeurs</p>
       <NuxtLink 
-        to="/listings" 
+        to="/" 
         class="text-sm text-blue-600 hover:text-blue-800 font-medium"
       >
         Visitez les annonces
