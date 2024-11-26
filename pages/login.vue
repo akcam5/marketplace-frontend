@@ -59,7 +59,13 @@ const password = ref('')
 const handleLogin = async () => {
     try {
         await authStore.login({ email: email.value, password: password.value })
-        router.push('/')
+        const redirectAfterLogin = localStorage.getItem('redirectAfterLogin')
+        if (redirectAfterLogin) {
+            localStorage.removeItem('redirectAfterLogin')
+            router.push(redirectAfterLogin)
+        } else {
+            router.push('/')
+        }
     } catch (error) {
         console.error('Login failed', error)
     }

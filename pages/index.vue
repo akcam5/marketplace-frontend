@@ -84,6 +84,7 @@ const handleListingSelect = (listingId) => {
 }
 
 const navigateToCreateListing = () => {
+  localStorage.setItem('redirectAfterLogin', '/create-listing')
   navigateTo('/create-listing')
 }
 

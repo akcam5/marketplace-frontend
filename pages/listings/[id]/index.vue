@@ -196,7 +196,7 @@
           <!-- Login Button -->
           <button
             v-else-if="!isAuthenticated"
-            @click="router.push('/login')"
+            @click="redirectToLogin"
             class="w-full bg-indigo-600 text-white px-4 py-3 rounded-lg hover:bg-indigo-700 transition-colors duration-200 font-medium"
           >
             Connectez-vous afin de contacter le vendeur
@@ -300,6 +300,11 @@ const goBack = () => {
   } else {
     router.push('/');
   }
+};
+
+const redirectToLogin = () => {
+  localStorage.setItem('redirectAfterLogin', `/listings/${route.params.id}`);
+  router.push('/login');
 };
 
 const handleEditListing = () => {
