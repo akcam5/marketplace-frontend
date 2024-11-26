@@ -27,7 +27,11 @@
         <textarea id="description" v-model="listing.description" required rows="4"
                   class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"></textarea>
       </div>
-      <div class="flex justify-end">
+      <div class="flex justify-between">
+        <button @click="goBack" type="button"
+                class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+          Annuler
+        </button>
         <button type="submit"
                 class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
           Suivant
@@ -123,6 +127,7 @@
 
 <script setup>
 import { ref, reactive, computed } from 'vue'
+import { useRouter } from 'vue-router'
 import { useApi } from '~/composables/useApi'
 import { useCategories } from '~/composables/useCategories'
 
@@ -132,6 +137,8 @@ definePageMeta({
 
 const { post } = useApi()
 const { getMainCategories, getSubCategories, getSubSubCategories } = useCategories()
+
+const router = useRouter()
 
 const steps = ['Informations de base', 'Catégorie et prix', 'Images']
 const currentStep = ref(1)
@@ -161,6 +168,14 @@ const updateSubSubCategories = () => {
   subSubCategories.value = getSubSubCategories(listing.mainCategory, listing.subCategory)
   listing.subSubCategory = ''
 }
+
+const goBack = () => {
+  if (window.history.length > 2) {
+    router.go(-1);
+  } else {
+    router.push('/');
+  }
+};
 
 const nextStep = () => {
   if (currentStep.value < steps.length) {
