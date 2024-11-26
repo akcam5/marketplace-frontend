@@ -7,7 +7,7 @@
         @click="$emit('select', '')"
         :class="[
           'inline-flex flex-col items-center justify-center p-3 mr-4 rounded-lg shadow-md transition-colors duration-200',
-          selectedCategory === '' ? 'bg-blue-100 text-blue-700' : 'bg-white hover:bg-blue-50'
+          selectedCategory === '' ? 'bg-indigo-100 text-blue-700' : 'bg-white hover:bg-indigo-50'
         ]"
       >
         <component :is="allCategoriesIcon" class="w-6 h-6 mb-2" :class="selectedCategory === '' ? 'text-blue-700' : 'text-blue-500'" />
@@ -21,7 +21,7 @@
         @click="$emit('select', category.name)"
         :class="[
           'inline-flex flex-col items-center justify-center p-3 mr-4 rounded-lg shadow-md transition-colors duration-200',
-          selectedCategory === category.name ? 'bg-blue-100 text-blue-700' : 'bg-white hover:bg-blue-50'
+          selectedCategory === category.name ? 'bg-indigo-100 text-blue-700' : 'bg-white hover:bg-indigo-50'
         ]"
       >
         <component :is="getCategoryIcon(category.name)" class="w-6 h-6 mb-2" :class="selectedCategory === category.name ? 'text-blue-700' : 'text-blue-500'" />
@@ -36,7 +36,7 @@
         @click="$emit('select', '')"
         :class="[
           'flex items-center w-full p-3 mb-2 rounded-lg shadow-md transition-colors duration-200',
-          selectedCategory === '' ? 'bg-blue-100 text-blue-700' : 'bg-white hover:bg-blue-50'
+          selectedCategory === '' ? 'bg-indigo-100 text-blue-700' : 'bg-white hover:bg-indigo-50'
         ]"
       >
         <component :is="allCategoriesIcon" class="w-6 h-6 mr-3 flex-shrink-0" :class="selectedCategory === '' ? 'text-blue-700' : 'text-blue-500'" />
@@ -50,7 +50,7 @@
         @click="$emit('select', category.name)"
         :class="[
           'flex items-center w-full p-3 mb-2 rounded-lg shadow-md transition-colors duration-200',
-          selectedCategory === category.name ? 'bg-blue-100 text-blue-700' : 'bg-white hover:bg-blue-50'
+          selectedCategory === category.name ? 'bg-indigo-100 text-blue-700' : 'bg-white hover:bg-indigo-50'
         ]"
       >
         <component :is="getCategoryIcon(category.name)" class="w-6 h-6 mr-3 flex-shrink-0" :class="selectedCategory === category.name ? 'text-blue-700' : 'text-blue-500'" />

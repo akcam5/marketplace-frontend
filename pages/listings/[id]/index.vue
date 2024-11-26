@@ -10,49 +10,12 @@
     <div class="flex flex-wrap -mx-4">
       <!-- Image Section -->
       <div class="w-full md:w-1/2 px-4 mb-8">
-        <div class="relative" style="padding-bottom: 100%;">
-          <!-- Main Image -->
-          <div class="absolute inset-0">
-            <img 
-              :src="listing.images[currentImage] || 'placeholder-image.jpg'" 
-              :alt="listing.title"
-              @click="openCarousel(currentImage)"
-              class="w-full h-full object-cover rounded-lg shadow-md cursor-pointer"
-              :class="{ 'opacity-75': listingState !== 'active' }"
-            >
-            <!-- State Overlay -->
-            <div 
-              v-if="listingState !== 'active'"
-              class="absolute inset-0 flex items-center justify-center pointer-events-none"
-            >
-              <span 
-                class="px-6 py-2 text-xl font-bold rounded-full transform rotate-45"
-                :class="{
-                  'bg-yellow-500 text-white': listingState === 'onhold',
-                  'bg-red-500 text-white': listingState === 'sold'
-                }"
-              >
-                {{ listingState === 'onhold' ? 'En attente' : 'Vendu' }}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Thumbnail Images -->
-        <div class="flex mt-4 space-x-2 overflow-x-auto">
-          <img 
-            v-for="(image, index) in listing.images" 
-            :key="index" 
-            :src="image" 
-            @click="currentImage = index"
-            class="w-20 h-20 object-cover rounded cursor-pointer"
-            :class="{ 
-              'border-2 border-indigo-500': currentImage === index,
-              'opacity-75': listingState !== 'active'
-            }"
-          >
-        </div>
-      </div>
+  <ListingImageCarousel
+    :images="listing.images"
+    :listing-state="listingState"
+    @click-image="openCarousel"
+  />
+</div>
 
       <!-- Details Section -->
       <div class="w-full md:w-1/2 px-4">
@@ -243,7 +206,6 @@ const authStore = useAuthStore();
 const isAuthenticated = computed(() => authStore.isAuthenticated);
 const user = ref(authStore.getCurrentUser);
 const listing = ref(null);
-const currentImage = ref(0);
 const isCarouselOpen = ref(false);
 const carouselIndex = ref(0);
 const isContactModalOpen = ref(false);

@@ -11,7 +11,7 @@
         </span>
       </div>
       <div class="w-full bg-gray-200 rounded-full h-2.5">
-        <div class="bg-blue-600 h-2.5 rounded-full transition-all duration-500 ease-in-out" :style="{ width: `${(currentStep / steps.length) * 100}%` }"></div>
+        <div class="bg-indigo-600 h-2.5 rounded-full transition-all duration-500 ease-in-out" :style="{ width: `${(currentStep / steps.length) * 100}%` }"></div>
       </div>
     </div>
 
@@ -33,7 +33,7 @@
           Annuler
         </button>
         <button type="submit"
-                class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                class="bg-indigo-500 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
           Suivant
         </button>
       </div>
@@ -86,7 +86,7 @@
           Précédent
         </button>
         <button type="submit"
-                class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                class="bg-indigo-500 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
           Suivant
         </button>
       </div>

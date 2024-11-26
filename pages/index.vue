@@ -8,7 +8,7 @@
     <!-- Bouton de création d'annonce -->
     <div class="mb-8">
       <button @click="navigateToCreateListing"
-        class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded">
+        class="bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-2 px-4 rounded">
         Créer une annonce
       </button>
     </div>

@@ -11,7 +11,7 @@
         <input v-model.number="searchParams.minPrice" type="number" placeholder="Prix min" class="w-1/3 p-2 border rounded">
         <input v-model.number="searchParams.maxPrice" type="number" placeholder="Prix max" class="w-1/3 p-2 border rounded">
       </div>
-      <button type="submit" class="w-full bg-blue-500 text-white p-2 rounded hover:bg-blue-600">Rechercher</button>
+      <button type="submit" class="w-full bg-indigo-600 text-white p-2 rounded hover:bg-indigo-600">Rechercher</button>
     </form>
   </div>
 </template>
