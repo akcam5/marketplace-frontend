@@ -161,7 +161,7 @@
     </div>
 
     <!-- Main content -->
-    <main class="flex-grow overflow-hidden">
+    <main class="flex-grow overflow-hidden bg-gradient-to-r from-red-50 to-indigo-200">
       <slot />
     </main>
 
