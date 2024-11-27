@@ -74,7 +74,7 @@
 
             <div 
               v-if="conv.unreadCount > 0"
-              class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-medium"
+              class="px-2 py-1 bg-indigo-100 text-blue-800 rounded-full text-xs font-medium"
             >
               {{ conv.unreadCount }}
             </div>

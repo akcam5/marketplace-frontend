@@ -5,6 +5,7 @@ import { useApi } from '~/composables/useApi'
 export const useListingsStore = defineStore('listings', () => {
   // State as refs for better reactivity
   const listings = ref([])
+  const sellerInfo = ref(null)
   const featuredListings = ref([])
   const isLoading = ref(true)
   const error = ref(null)
@@ -62,8 +63,26 @@ export const useListingsStore = defineStore('listings', () => {
       
       listings.value = data.value
     } catch (err) {
-      console.error('Failed to fetch listings by category:', err)
+      console.error('Erreur lors du chargement des annonces par catégorie:', err)
       error.value = err.message || 'Une erreur est survenue lors du filtrage par catégorie.'
+    } finally {
+      isLoading.value = false
+    }
+  }
+
+  const fetchSellerListings = async (sellerId) => {
+    isLoading.value = true
+    error.value = null
+    
+    try {
+      const { data, error: apiError } = await get(`/listings/seller/${sellerId}`)
+      if (apiError.value) throw apiError.value
+      
+      listings.value = data.value.listings
+      sellerInfo.value = data.value.seller
+    } catch (err) {
+      console.error('Erreur lors du chargement des annonces du vendeur', err)
+      error.value = err.message || 'Une erreur est survenue lors du chargement des annonces du vendeur.'
     } finally {
       isLoading.value = false
     }
@@ -149,6 +168,7 @@ export const useListingsStore = defineStore('listings', () => {
   return {
     // State
     listings,
+    sellerInfo,
     featuredListings,
     isLoading,
     error,
@@ -157,6 +177,7 @@ export const useListingsStore = defineStore('listings', () => {
     fetchListings,
     searchListings,
     fetchListingsByCategory,
+    fetchSellerListings,
     createListing,
     updateListing,
     updateListingImages,
