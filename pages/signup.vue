@@ -1,14 +1,14 @@
 <template>
-  <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 py-12 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-md w-full bg-white rounded-xl shadow-lg p-8">
-      <div class="mb-10">
+  <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full bg-white rounded-xl shadow-lg p-6">
+      <div class="mb-6">
         <h2 class="text-center text-3xl font-extrabold text-gray-900">
           Créer votre compte
         </h2>
       </div>
 
-      <form class="space-y-6" @submit.prevent="handleSignup">
-        <div class="space-y-5">
+      <form class="space-y-4" @submit.prevent="handleSignup">
+        <div class="space-y-4">
           <!-- Nom complet -->
           <div class="form-group">
             <label for="name" class="form-label">
@@ -140,10 +140,10 @@
           </div>
         </div>
 
-        <div class="mt-8">
+        <div class="mt-6">
           <button type="submit"
             :disabled="!isFormValid"
-            class="w-full flex justify-center py-3 px-4 rounded-lg text-sm font-semibold text-white transition-all duration-200 ease-in-out transform hover:scale-[1.02]"
+            class="w-full flex justify-center py-2 px-4 rounded-lg text-sm font-semibold text-white transition-all duration-200 ease-in-out transform hover:scale-[1.02]"
             :class="[
               isFormValid ? 'bg-indigo-600 hover:bg-indigo-700 shadow-lg hover:shadow-indigo-500/30' : 
                           'bg-gray-400 cursor-not-allowed'
@@ -154,7 +154,7 @@
       </form>
 
       <div v-if="authStore.error" 
-        class="mt-4 p-3 rounded-lg bg-red-50 text-center text-red-600 text-sm">
+        class="mt-3 p-3 rounded-lg bg-red-50 text-center text-red-600 text-sm">
         {{ authStore.error }}
       </div>
     </div>

@@ -1,10 +1,10 @@
 <template>
-  <div class="mb-8 bg-white rounded-lg shadow-sm p-4">
+  <div class="bg-white rounded-xl shadow-sm p-4">
     <!-- Mobile Search Trigger -->
     <div class="md:hidden">
       <button 
         @click="isSearchVisible = !isSearchVisible"
-        class="w-full flex items-center justify-between px-4 py-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+        class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
       >
         <div class="flex items-center text-gray-600">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -27,7 +27,7 @@
 
     <!-- Search Form -->
     <div :class="{ 'hidden md:block': !isSearchVisible }">
-      <div class="flex items-center justify-between mb-6">
+      <div class="flex items-center justify-between mb-2 md:mb-4">
         <h2 class="text-2xl font-semibold hidden md:block">Recherche</h2>
         <button 
           v-if="hasActiveFilters"
@@ -41,7 +41,7 @@
         </button>
       </div>
 
-      <form @submit.prevent="handleSubmit" class="space-y-4">
+      <form @submit.prevent="handleSubmit" class="space-y-2 md:space-y-3">
         <!-- Keyword Search -->
         <div class="relative">
           <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -53,12 +53,12 @@
             v-model="searchParams.keyword" 
             type="text" 
             placeholder="Rechercher un article..." 
-            class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
           >
         </div>
 
         <!-- Category and Price Filters -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-4">
           <!-- Category Select -->
           <div class="relative">
             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -113,7 +113,7 @@
         <!-- Search Button -->
         <button 
           type="submit" 
-          class="w-full bg-indigo-600 text-white px-4 py-2.5 rounded-lg hover:bg-indigo-700 focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors flex items-center justify-center"
+          class="w-full bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors flex items-center justify-center"
         >
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
