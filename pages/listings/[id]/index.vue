@@ -1,5 +1,8 @@
 <template>
-  <div v-if="listing" class="container mx-auto px-4 py-8">
+  <div v-if="isLoading" class="text-center py-8">
+    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
+  </div>
+  <div v-else-if="listing" class="container mx-auto px-4 py-8">
     <button @click="goBack" class="mb-6 text-gray-600 hover:text-gray-900 flex items-center">
       <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -209,6 +212,7 @@ const listing = ref(null);
 const isCarouselOpen = ref(false);
 const carouselIndex = ref(0);
 const isContactModalOpen = ref(false);
+const isLoading = ref(true);
 
 const listingState = computed(() => {
   return listing.value?.state || 'active';
@@ -225,6 +229,8 @@ const fetchListing = async () => {
   } catch (error) {
     console.error('Error loading listing:', error);
     router.push('/404');
+  } finally {
+    isLoading.value = false;
   }
 };
 
