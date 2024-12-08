@@ -7,7 +7,7 @@
       <div class="p-2 sm:p-4">
         <h3 class="text-sm sm:text-xl font-semibold mb-1 sm:mb-2 line-clamp-1">{{ listing.title }}</h3>
         <p class="text-gray-600 mb-1 sm:mb-2 text-xs sm:text-base line-clamp-2">{{ listing.description }}</p>
-        <p class="text-base sm:text-lg font-bold text-blue-600">{{ listing.price }} FG</p>
+        <p class="text-base sm:text-lg font-bold text-blue-600">{{ listing.price.toLocaleString() }} FG</p>
       </div>
     </div>
   </div>
