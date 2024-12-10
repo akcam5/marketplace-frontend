@@ -130,7 +130,7 @@
             class="w-full bg-indigo-600 text-white px-4 py-3 rounded-lg hover:bg-indigo-700 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed font-medium"
             :disabled="!isOwner && listingState === 'sold'"
           >
-            {{ isOwner ? 'Éditer l\'annonce' : 'Contacter le vendeur' }}
+            {{ isOwner ? 'Éditer/Supprimer l\'annonce' : 'Contacter le vendeur' }}
           </button>
 
           <!-- Owner Actions -->
