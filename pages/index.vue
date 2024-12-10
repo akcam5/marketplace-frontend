@@ -1,7 +1,7 @@
 <template>
-  <div class="container mx-auto px-4 py-8">
+  <div class="container mx-auto px-4 py-4">
     <!-- Hero Section -->
-    <div class="relative mb-8 max-w-4xl mx-auto">
+    <div class="relative mb-4 max-w-4xl mx-auto">
       <div class="absolute inset-0 bg-gradient-to-r from-indigo-50 to-red-50 rounded-xl"></div>
       
       <div class="relative px-6 py-8">
@@ -42,33 +42,33 @@
     </div>
 
     <!-- Carousel Section -->
-    <div class="mb-12 rounded-2xl overflow-hidden shadow-sm">
+    <div class="mb-6 rounded-2xl overflow-hidden shadow-sm">
       <AutoCarousel :images="carouselImages" />
     </div>
 
     <!-- Search Section -->
-    <SearchFilter @search="handleSearch" class="mb-12" />
+    <SearchFilter @search="handleSearch" class="mb-6" />
 
     <!-- Main Content -->
     <div class="flex flex-col md:flex-row md:space-x-8">
       <!-- Categories Section -->
-      <div class="w-full md:w-1/4 mb-8 md:mb-0">
-        <div class="bg-white rounded-xl shadow-sm p-6">
-          <h2 class="text-2xl font-semibold mb-4">Catégories</h2>
+      <div class="w-full md:w-1/4 mb-4 md:mb-0">
+        <div class="bg-white rounded-xl shadow-sm p-4">
+          <h2 class="text-2xl font-semibold mb-3">Catégories</h2>
           <CategoryList @select="handleCategorySelect" :selectedCategory="selectedCategory" />
         </div>
       </div>
 
       <!-- Listings Section -->
       <div ref="listingsSection" class="w-full md:w-3/4">
-        <div class="bg-white rounded-xl shadow-sm p-6">
-          <h2 class="text-2xl font-semibold mb-6">Annonces</h2>
-          <div v-if="isLoading" class="text-center py-8">
+        <div class="bg-white rounded-xl shadow-sm p-4">
+          <h2 class="text-2xl font-semibold mb-4">Annonces</h2>
+          <div v-if="isLoading" class="text-center py-4">
             <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
           </div>
           <ListingList v-else-if="listings.length" :listings="listings" @select="handleListingSelect" />
-          <div v-else class="text-center py-8">
-            <div class="mb-6">
+          <div v-else class="text-center py-4">
+            <div class="mb-4">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 mx-auto text-gray-300" fill="none"
                 viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"

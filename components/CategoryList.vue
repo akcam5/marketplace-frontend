@@ -1,16 +1,16 @@
 <template>
-  <div>
+  <div class="space-y-2">
     <!-- Version mobile : liste défilante horizontale -->
-    <div class="md:hidden overflow-x-auto whitespace-nowrap pb-4">
+    <div class="md:hidden overflow-x-auto whitespace-nowrap pb-2">
       <!-- Bouton "Toutes les catégories" -->
       <button
         @click="$emit('select', '')"
         :class="[
-          'inline-flex flex-col items-center justify-center p-3 mr-4 rounded-lg shadow-md transition-colors duration-200',
+          'inline-flex flex-col items-center justify-center p-2 mr-3 rounded-lg shadow-md transition-colors duration-200',
           selectedCategory === '' ? 'bg-indigo-100 text-blue-700' : 'bg-white hover:bg-indigo-50'
         ]"
       >
-        <component :is="allCategoriesIcon" class="w-6 h-6 mb-2" :class="selectedCategory === '' ? 'text-blue-700' : 'text-blue-500'" />
+        <component :is="allCategoriesIcon" class="w-5 h-5 mb-1" :class="selectedCategory === '' ? 'text-blue-700' : 'text-blue-500'" />
         <span class="text-xs font-medium">Toutes les catégories</span>
       </button>
       
@@ -20,11 +20,11 @@
         :key="category.name"
         @click="$emit('select', category.name)"
         :class="[
-          'inline-flex flex-col items-center justify-center p-3 mr-4 rounded-lg shadow-md transition-colors duration-200',
+          'inline-flex flex-col items-center justify-center p-2 mr-3 rounded-lg shadow-md transition-colors duration-200',
           selectedCategory === category.name ? 'bg-indigo-100 text-blue-700' : 'bg-white hover:bg-indigo-50'
         ]"
       >
-        <component :is="getCategoryIcon(category.name)" class="w-6 h-6 mb-2" :class="selectedCategory === category.name ? 'text-blue-700' : 'text-blue-500'" />
+        <component :is="getCategoryIcon(category.name)" class="w-5 h-5 mb-1" :class="selectedCategory === category.name ? 'text-blue-700' : 'text-blue-500'" />
         <span class="text-xs font-medium">{{ category.name }}</span>
       </button>
     </div>

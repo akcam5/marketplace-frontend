@@ -29,6 +29,13 @@
             >
           </div>
           <h1 class="text-center text-2xl font-bold text-gray-900">{{ sellerInfo?.name || 'Vendeur' }}</h1>
+          <p class="text-center text-sm text-gray-500 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            {{ sellerInfo?.neighborhood || 'Quartier non spécifié' }}, {{ sellerInfo?.town || 'Ville non spécifiée' }}
+          </p>
         </div>
       </div>
 
@@ -112,6 +119,7 @@ const router = useRouter()
 const authStore = useAuthStore()
 const listingsStore = useListingsStore()
 const {listings, sellerInfo, isLoading} = storeToRefs(listingsStore)
+console.log(sellerInfo.value)
 const {fetchSellerListings} = listingsStore
 
 const user = ref(authStore.getCurrentUser)
