@@ -126,6 +126,40 @@ export const useAuthStore = defineStore('auth', {
         } finally {
           this.setLoading(false)
         }
+      },
+
+      async forgotPassword(email) {
+        this.setLoading(true)
+        this.setError(null)
+        const { post } = useApi()
+
+        try {
+          const { data, error } = await post('/auth/forgot-password', { email })
+          if (error.value) throw error.value
+        } catch (err) {
+          console.error('Failed to send forgot password email:', err)
+          this.setError('Failed to send forgot password email. Please try again.')
+          throw err
+        } finally {
+          this.setLoading(false)
+        }
+      },
+
+      async resetPassword(token, newPassword) {
+        this.setLoading(true)
+        this.setError(null)
+        const { post } = useApi()
+
+        try {
+          const { data, error } = await post('/auth/reset-password', { token, newPassword })
+          if (error.value) throw error.value
+        } catch (err) {
+          console.error('Failed to reset password:', err)
+          this.setError('Failed to reset password. Please try again.')
+          throw err
+        } finally {
+          this.setLoading(false)
+        }
       }
   },
 
