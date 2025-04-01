@@ -1,6 +1,6 @@
 <template>
-  <div class="min-h-screen flex flex-col md:flex-row bg-v2-background">
-    <!-- Login Form (Now Full Width) -->
+  <div class="flex flex-col md:flex-row bg-v2-background">
+    <!-- Login Form -->
     <div class="flex-1 p-8 md:p-12 flex flex-col justify-center">
       <div class="max-w-md mx-auto w-full">
         <div class="mt-8 md:mt-14">
@@ -49,18 +49,7 @@
             </div>
 
             <!-- Remember Me and Forgot Password -->
-            <div class="flex items-center justify-between">
-              <div class="flex items-center">
-                <input
-                  id="remember-me"
-                  type="checkbox"
-                  v-model="rememberMe"
-                  class="h-4 w-4 text-v2-teal focus:ring-v2-teal border-gray-300 rounded"
-                />
-                <label for="remember-me" class="ml-2 block text-sm text-gray-700">
-                  Se souvenir de moi
-                </label>
-              </div>
+            <div class="flex items-center justify-end">
               <div>
                 <NuxtLink 
                   :to="'/forgot-password' + (email ? `?email=${encodeURIComponent(email)}` : '')" 
@@ -75,9 +64,11 @@
             <div>
               <button
                 type="submit"
-                class="w-full flex justify-center py-3 px-4 border border-v2-teal rounded-[10px] text-sm font-medium text-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-v2-teal relative"
+                class="w-full flex justify-center py-3 px-4 border-0 rounded-md text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-v2-teal relative overflow-hidden"
                 :disabled="authStore.isLoading"
-                style="background: white; transition: background-color 0.2s;"
+                style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); transform: translateY(-2px); transition: transform 0.2s, box-shadow 0.2s;"
+                onmouseover="this.style.transform='translateY(-1px)'; this.style.boxShadow='0 1px 2px rgba(0, 0, 0, 0.1)';"
+                onmouseout="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 2px 4px rgba(0, 0, 0, 0.1)';"
               >
                 <span v-if="authStore.isLoading">Connexion en cours...</span>
                 <span v-else>Connexion</span>
@@ -93,7 +84,7 @@
           <!-- Sign Up Link -->
           <div class="mt-8 text-center">
             <p class="text-sm text-gray-600">
-              Nouveau sur Kashall ?
+              Nouveau sur Kadeel ?
               <NuxtLink to="/v2/signup" class="font-medium text-v2-teal hover:text-v2-teal-dark">
                 Créer un compte
               </NuxtLink>
@@ -120,17 +111,11 @@ const router = useRouter()
 
 const email = ref('')
 const password = ref('')
-const rememberMe = ref(false)
 const showPassword = ref(false)
 
 const handleLogin = async () => {
   try {
     await authStore.login({ email: email.value, password: password.value })
-    if (rememberMe.value) {
-      localStorage.setItem('rememberedEmail', email.value)
-    } else {
-      localStorage.removeItem('rememberedEmail')
-    }
     
     const redirectAfterLogin = localStorage.getItem('redirectAfterLogin')
     if (redirectAfterLogin) {
@@ -142,15 +127,6 @@ const handleLogin = async () => {
   } catch (error) {
     console.error('Login failed', error)
     // Error message will be handled by the store and displayed in the UI
-  }
-}
-
-// Check for remembered email
-if (process.client) {
-  const rememberedEmail = localStorage.getItem('rememberedEmail')
-  if (rememberedEmail) {
-    email.value = rememberedEmail
-    rememberMe.value = true
   }
 }
 </script>

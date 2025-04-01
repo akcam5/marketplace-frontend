@@ -13,6 +13,7 @@ module.exports = {
           'v2-teal': '#71A1A4',
           'v2-teal-dark': '#5e8a8d',
           'v2-teal-shadow': '#568991',
+          'v2-footer-bg': '#F0EDE9',
         },
         fontFamily: {
           sans: ['Plus Jakarta Sans', 'sans-serif'],

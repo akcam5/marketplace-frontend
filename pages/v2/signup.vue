@@ -1,6 +1,6 @@
 <template>
-  <div class="min-h-screen flex flex-col md:flex-row bg-v2-background">
-    <!-- Signup Form (Now Full Width) -->
+  <div class="flex flex-col md:flex-row bg-v2-background">
+    <!-- Signup Form -->
     <div class="flex-1 p-8 md:p-12 flex flex-col justify-center">
       <div class="max-w-md mx-auto w-full">
         <div class="mt-8 md:mt-14">
