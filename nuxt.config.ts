@@ -5,9 +5,16 @@ export default defineNuxtConfig({
       title: 'Katchall',
       meta: [
         { name: 'description', content: 'Tout ce que vous voulez en un seul endroit' }
+      ],
+      link: [
+        { 
+          rel: 'stylesheet', 
+          href: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap'
+        }
       ]
     }
   },
+  css: ['~/assets/css/main.css'],
   modules: [
     '@nuxtjs/tailwindcss',
     '@pinia/nuxt',

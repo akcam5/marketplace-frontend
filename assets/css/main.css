@@ -1,0 +1,26 @@
+/* Import Plus Jakarta Sans from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+/* Apply font globally */
+html, body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Custom colors for v2 theme (moved from Header.vue to be global) */
+:root {
+  --color-v2-background: #F3F3F1;
+  --color-v2-teal: #71A1A4;
+  --color-v2-teal-dark: #5e8a8d;
+  --color-v2-teal-shadow: #568991;
+}
+
+/* Override focus outline color for the entire application */
+*:focus-visible {
+  outline-color: var(--color-v2-teal-shadow) !important;
+}
+
+/* Override Tailwind's default ring color */
+.focus\:ring-indigo-500:focus, .focus\:ring-blue-500:focus, .focus\:ring:focus {
+  --tw-ring-color: var(--color-v2-teal-shadow) !important;
+  --tw-ring-opacity: 1 !important;
+} 

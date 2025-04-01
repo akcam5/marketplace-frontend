@@ -7,7 +7,37 @@ module.exports = {
       './app.vue',
     ],
     theme: {
-      extend: {},
+      extend: {
+        colors: {
+          'v2-background': '#F3F3F1',
+          'v2-teal': '#71A1A4',
+          'v2-teal-dark': '#5e8a8d',
+          'v2-teal-shadow': '#568991',
+        },
+        fontFamily: {
+          sans: ['Plus Jakarta Sans', 'sans-serif'],
+        },
+        ringColor: {
+          DEFAULT: '#568991',
+        },
+        ringOpacity: {
+          DEFAULT: '1',
+        },
+        outline: {
+          teal: ['2px solid #568991', '1px'],
+        },
+      },
     },
-    plugins: [],
+    plugins: [
+      function({ addBase }) {
+        addBase({
+          ':focus-visible': {
+            'outline-color': '#568991',
+          },
+          '*, ::before, ::after': {
+            '--tw-ring-color': '#568991',
+          }
+        })
+      }
+    ],
   }

@@ -1,0 +1,204 @@
+<template>
+  <div class="min-h-screen flex flex-col md:flex-row bg-v2-background">
+    <!-- Signup Form (Now Full Width) -->
+    <div class="flex-1 p-8 md:p-12 flex flex-col justify-center">
+      <div class="max-w-md mx-auto w-full">
+        <div class="mt-8 md:mt-14">
+          <h1 class="text-2xl font-medium text-gray-900 mb-1">Créer un compte</h1>
+          <h2 class="text-3xl text-v2-teal font-medium mb-6">Kadeel</h2>
+          <p class="text-gray-600 mb-6">Rejoignez notre communauté pour acheter et vendre des produits uniques.</p>
+
+          <form @submit.prevent="handleSignup" class="space-y-6">
+            <!-- Name Inputs -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="firstName" class="block text-sm font-medium text-gray-700 mb-1">Prénom</label>
+                <input
+                  id="firstName"
+                  type="text"
+                  v-model="firstName"
+                  required
+                  placeholder="Votre prénom"
+                  class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-v2-teal focus:border-v2-teal"
+                />
+              </div>
+              <div>
+                <label for="lastName" class="block text-sm font-medium text-gray-700 mb-1">Nom</label>
+                <input
+                  id="lastName"
+                  type="text"
+                  v-model="lastName"
+                  required
+                  placeholder="Votre nom"
+                  class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-v2-teal focus:border-v2-teal"
+                />
+              </div>
+            </div>
+
+            <!-- Email Input -->
+            <div>
+              <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+              <input
+                id="email"
+                type="email"
+                v-model="email"
+                required
+                placeholder="Entrez votre mail..."
+                class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-v2-teal focus:border-v2-teal"
+              />
+            </div>
+
+            <!-- Password Input -->
+            <div>
+              <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Mot de passe</label>
+              <div class="relative">
+                <input
+                  id="password"
+                  :type="showPassword ? 'text' : 'password'"
+                  v-model="password"
+                  required
+                  placeholder="●●●●●●"
+                  class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-v2-teal focus:border-v2-teal pr-10"
+                />
+                <button 
+                  type="button" 
+                  @click="showPassword = !showPassword"
+                  class="absolute inset-y-0 right-0 pr-3 flex items-center"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path v-if="showPassword" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7A9.97 9.97 0 014.02 8.971m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                    <path v-else stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path v-else stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Password Confirmation Input -->
+            <div>
+              <label for="passwordConfirmation" class="block text-sm font-medium text-gray-700 mb-1">Confirmer le mot de passe</label>
+              <div class="relative">
+                <input
+                  id="passwordConfirmation"
+                  :type="showPasswordConfirmation ? 'text' : 'password'"
+                  v-model="passwordConfirmation"
+                  required
+                  placeholder="●●●●●●"
+                  class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-v2-teal focus:border-v2-teal pr-10"
+                />
+                <button 
+                  type="button" 
+                  @click="showPasswordConfirmation = !showPasswordConfirmation"
+                  class="absolute inset-y-0 right-0 pr-3 flex items-center"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path v-if="showPasswordConfirmation" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7A9.97 9.97 0 014.02 8.971m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                    <path v-else stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path v-else stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Terms Agreement -->
+            <div class="flex items-start">
+              <div class="flex items-center h-5">
+                <input
+                  id="terms"
+                  type="checkbox"
+                  v-model="termsAgreed"
+                  required
+                  class="h-4 w-4 text-v2-teal focus:ring-v2-teal border-gray-300 rounded"
+                />
+              </div>
+              <div class="ml-3 text-sm">
+                <label for="terms" class="text-gray-600">
+                  En vous inscrivant, vous acceptez nos <a href="#" class="text-v2-teal hover:text-v2-teal-dark">Conditions d'utilisation</a> et notre <a href="#" class="text-v2-teal hover:text-v2-teal-dark">Politique de confidentialité</a>.
+                </label>
+              </div>
+            </div>
+
+            <!-- Signup Button -->
+            <div>
+              <button
+                type="submit"
+                class="w-full flex justify-center py-3 px-4 border-0 rounded-md text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-v2-teal relative overflow-hidden"
+                :disabled="authStore.isLoading"
+                style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); transform: translateY(-2px); transition: transform 0.2s, box-shadow 0.2s;"
+                onmouseover="this.style.transform='translateY(-1px)'; this.style.boxShadow='0 1px 2px rgba(0, 0, 0, 0.1)';"
+                onmouseout="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 2px 4px rgba(0, 0, 0, 0.1)';"
+              >
+                <span v-if="authStore.isLoading">Inscription en cours...</span>
+                <span v-else>S'inscrire</span>
+              </button>
+            </div>
+
+            <!-- Error Message -->
+            <div v-if="authStore.error" class="mt-4 text-center text-red-600">
+              {{ authStore.error }}
+            </div>
+          </form>
+
+          <!-- Login Link -->
+          <div class="mt-8 text-center">
+            <p class="text-sm text-gray-600">
+              Vous avez déjà un compte ?
+              <NuxtLink to="/v2/login" class="font-medium text-v2-teal hover:text-v2-teal-dark">
+                Se connecter
+              </NuxtLink>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import { useAuthStore } from '~/store/auth'
+import { useRouter } from 'vue-router'
+
+// Define that this page should use the v2 layout
+definePageMeta({
+  layout: 'v2'
+})
+
+const authStore = useAuthStore()
+const router = useRouter()
+
+const firstName = ref('')
+const lastName = ref('')
+const email = ref('')
+const password = ref('')
+const passwordConfirmation = ref('')
+const termsAgreed = ref(false)
+const showPassword = ref(false)
+const showPasswordConfirmation = ref(false)
+
+const handleSignup = async () => {
+  // Password confirmation validation
+  if (password.value !== passwordConfirmation.value) {
+    authStore.setError('Les mots de passe ne correspondent pas')
+    return
+  }
+
+  try {
+    await authStore.register({
+      firstName: firstName.value,
+      lastName: lastName.value,
+      email: email.value,
+      password: password.value
+    })
+    
+    router.push('/')
+  } catch (error) {
+    console.error('Signup failed', error)
+    // Error message will be handled by the store and displayed in the UI
+  }
+}
+</script>
+
+<style scoped>
+/* Add any component-specific styles here */
+</style> 
