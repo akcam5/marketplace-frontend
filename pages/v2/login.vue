@@ -52,7 +52,7 @@
             <div class="flex items-center justify-end">
               <div>
                 <NuxtLink 
-                  :to="'/forgot-password' + (email ? `?email=${encodeURIComponent(email)}` : '')" 
+                  :to="'/v2/forgot-password' + (email ? `?email=${encodeURIComponent(email)}` : '')" 
                   class="text-sm font-medium text-v2-teal hover:text-v2-teal-dark"
                 >
                   Mot de passe oublié ?
