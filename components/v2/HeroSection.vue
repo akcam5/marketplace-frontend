@@ -51,7 +51,7 @@
             </div>
           </div>
 
-          <!-- Image Slider -->
+          <!-- Image Slider - Desktop -->
           <div class="relative hidden md:block h-full max-h-[450px] overflow-hidden">
             <TransitionGroup 
               name="slide" 
@@ -65,6 +65,26 @@
                 :alt="slide.title"
                 v-show="currentSlideIndex === index"
                 class="absolute inset-0 w-full h-full object-cover"
+                style="box-shadow: 10px 0px 30px 0px #0000004D;"
+              />
+            </TransitionGroup>
+          </div>
+          
+          <!-- Image for Mobile -->
+          <div class="md:hidden absolute bottom-4 right-4 z-10 w-[130px]">
+            <TransitionGroup 
+              name="slide" 
+              tag="div"
+              class="relative"
+            >
+              <img 
+                v-for="(slide, index) in slides"
+                :key="slide.image"
+                :src="slide.image"
+                :alt="slide.title"
+                v-show="currentSlideIndex === index"
+                class="w-full h-[100px] object-cover rounded-lg"
+                style="box-shadow: 10px 0px 30px 0px #0000004D;"
               />
             </TransitionGroup>
           </div>
