@@ -3,6 +3,7 @@
     <div class="w-[85%] mx-auto">
       <HeroSection />
       <WhyKadeelSection />
+      <CategorySection />
     </div>
   </div>
 </template>
@@ -10,6 +11,7 @@
 <script setup>
 import HeroSection from '~/components/v2/HeroSection.vue'
 import WhyKadeelSection from '~/components/v2/WhyKadeelSection.vue'
+import CategorySection from '~/components/v2/CategorySection.vue'
 
 definePageMeta({
   layout: 'v2'
