@@ -2,7 +2,7 @@
 export default defineNuxtConfig({
   app: {
     head: {
-      title: 'Katchall',
+      title: 'Kadeel',
       meta: [
         { name: 'description', content: 'Tout ce que vous voulez en un seul endroit' }
       ],
