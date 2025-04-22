@@ -45,7 +45,7 @@ export const useAuthStore = defineStore('auth', {
         return data.value
       } catch (err) {
         console.error('Login failed:', err)
-        this.setError('Login failed. Please check your credentials and try again.')
+        this.setError('Problème lors de la connexion. Veuillez vérifier vos identifiants et réessayer.')
         throw err
       } finally {
         this.setLoading(false)
@@ -67,8 +67,8 @@ export const useAuthStore = defineStore('auth', {
         }
         return data.value
       } catch (err) {
-        console.error('Registration failed:', err)
-        this.setError('Registration failed. Please try again.')
+        console.error('Erreur lors de l\'inscription:', err)
+        this.setError('Erreur lors de l\'inscription. Veuillez réessayer.')
         throw err
       } finally {
         this.setLoading(false)

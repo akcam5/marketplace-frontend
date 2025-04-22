@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col min-h-screen bg-white">
+  <div class="flex flex-col min-h-screen bg-v2-background">
     <!-- Header -->
     <HeaderV2 />
     

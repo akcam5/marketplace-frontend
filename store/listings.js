@@ -5,6 +5,7 @@ import { useApi } from '~/composables/useApi'
 export const useListingsStore = defineStore('listings', () => {
   // State as refs for better reactivity
   const listings = ref([])
+  const recentListings = ref([])
   const sellerInfo = ref(null)
   const featuredListings = ref([])
   const isLoading = ref(true)
@@ -162,12 +163,30 @@ export const useListingsStore = defineStore('listings', () => {
     }
   }
 
+  const fetchRecentListings = async () => {
+    isLoading.value = true
+    error.value = null
+    
+    try {
+      const { data, error: apiError } = await get('/listings/recent')
+      if (apiError.value) throw apiError.value
+      
+      recentListings.value = data.value
+    } catch (err) {
+      console.error('Failed to fetch recent listings:', err)
+      error.value = err.message || 'Une erreur est survenue lors du chargement des annonces récentes.'
+    } finally {
+      isLoading.value = false
+    }
+  }
+
   // Getters as computed properties
   const filteredListings = computed(() => listings.value)
   
   return {
     // State
     listings,
+    recentListings,
     sellerInfo,
     featuredListings,
     isLoading,
@@ -178,6 +197,7 @@ export const useListingsStore = defineStore('listings', () => {
     searchListings,
     fetchListingsByCategory,
     fetchSellerListings,
+    fetchRecentListings,
     createListing,
     updateListing,
     updateListingImages,
