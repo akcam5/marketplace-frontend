@@ -85,15 +85,17 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-import { useListingsStore } from '~/store/listings'
-import { storeToRefs } from 'pinia'
 
-const listingsStore = useListingsStore()
-const { recentListings, isLoading } = storeToRefs(listingsStore)
-const { fetchRecentListings } = listingsStore
-
-onNuxtReady(async () => {
-  await useAsyncData('recentListings', () => fetchRecentListings())
+// Accept recent listings and loading state as props
+const props = defineProps({
+  recentListings: {
+    type: Array,
+    required: true
+  },
+  isLoading: {
+    type: Boolean,
+    default: false
+  }
 })
 
 // Function to navigate to the listing detail page
@@ -316,6 +318,7 @@ onUnmounted(() => {
 .section-link {
   color: #94B0B3;
   font-size: 16px;
+  text-decoration: underline;
 }
 
 /* Product card styling */
