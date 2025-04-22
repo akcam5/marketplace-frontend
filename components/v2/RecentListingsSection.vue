@@ -40,7 +40,10 @@
                 </div>
                 
                 <div class="contact-button-container">
-                  <div class="contact-button flex items-center justify-center text-white my-4">
+                  <div 
+                    class="contact-button flex items-center justify-center text-white my-4"
+                    @click="navigateToListing(listing._id)"
+                  >
                     Contactez le vendeur
                   </div>
                 </div>
