@@ -1,10 +1,10 @@
 <template>
-  <section class="py-4 md:py-6">
-    <div class="flex flex-col">
+  <section class="py-4 md:py-6 full-width-container">
+    <div class="content-wrapper">
       <!-- Section title -->
       <div class="flex items-center justify-between mb-6">
         <h2 class="text-2xl font-bold">Achetez par <span class="text-[#94B0B3]">catégorie</span></h2>
-        <NuxtLink to="/categories" class="text-[#94B0B3] text-base hover:underline">
+        <NuxtLink to="/categories" class="text-[#94B0B3] text-base underline">
           Voir tout
         </NuxtLink>
       </div>
@@ -15,7 +15,7 @@
         <div class="flex flex-col">
           <div 
             ref="sliderContainer" 
-            class="overflow-x-auto pb-1 hide-scrollbar-mobile cursor-grab active:cursor-grabbing overflow-visible" 
+            class="overflow-x-auto pb-1 hide-scrollbar-mobile cursor-grab active:cursor-grabbing overflow-visible full-width-slider" 
             @scroll="checkScrollPosition"
             @mousedown="startDrag"
             @mousemove="onDrag"
@@ -25,7 +25,7 @@
             @touchmove.passive="onDrag"
             @touchend.passive="stopDrag"
           >
-            <div class="relative flex gap-6 min-w-max pt-2 pb-4">
+            <div class="relative flex gap-6 min-w-max pt-2 pb-4 slider-inner">
               <div v-for="category in categories" :key="category.name" class="category-card" :class="{ 'last-card': isLastCard(category) }">
                 <NuxtLink :to="'/listings?category=' + category.name" class="flex flex-col items-center justify-center tap-highlight-transparent">
                   <div class="category-icon-container w-[120px] h-[120px] mb-3 flex items-center justify-center">
@@ -40,7 +40,7 @@
           </div>
           
           <!-- Scrollbar indicator (desktop only) - draggable -->
-          <div class="hidden md:block relative h-[3px] mx-auto w-2/5 mt-1 bg-gray-200 rounded-full overflow-hidden cursor-pointer"
+          <div class="hidden md:block relative h-[2px] mx-auto w-full mt-1 bg-gray-200 rounded-full overflow-hidden cursor-pointer"
                ref="scrollTrack"
                @mousedown="startScrollbarDrag">
             <div 
@@ -251,14 +251,60 @@ onMounted(() => {
 </script>
 
 <style scoped>
-/* Hide scrollbar on mobile */
+/* Prevent text selection during dragging in the slider */
 .hide-scrollbar-mobile {
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;  /* Firefox */
+  user-select: none;
 }
 
 .hide-scrollbar-mobile::-webkit-scrollbar {
   display: none;  /* Chrome, Safari, Opera */
+}
+
+/* Allow text selection and pointer interaction for category links */
+.category-card a {
+  cursor: pointer;
+  user-select: text;
+}
+
+/* Full width container that extends to the edge of the screen */
+.full-width-container {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+/* Content wrapper to maintain consistent spacing */
+.content-wrapper {
+  width: 85%;
+  margin: 0 auto;
+}
+
+/* Full-width slider that extends to the edges */
+.full-width-slider {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  padding-left: calc(50vw - 42.5%); /* Aligns first item with the content-wrapper */
+}
+
+/* Add padding to the slider inner div for spacing */
+.slider-inner {
+  padding-left: 0;
+}
+
+/* Adjust for mobile */
+@media (max-width: 768px) {
+  .full-width-slider {
+    padding-left: 15px; /* Smaller padding on mobile */
+  }
 }
 
 /* Show a subtle scrollbar on desktop */

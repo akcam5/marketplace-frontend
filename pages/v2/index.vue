@@ -4,6 +4,7 @@
       <HeroSection />
       <WhyKadeelSection />
       <CategorySection />
+      <RecentListingsSection />
     </div>
   </div>
 </template>
@@ -12,6 +13,7 @@
 import HeroSection from '~/components/v2/HeroSection.vue'
 import WhyKadeelSection from '~/components/v2/WhyKadeelSection.vue'
 import CategorySection from '~/components/v2/CategorySection.vue'
+import RecentListingsSection from '~/components/v2/RecentListingsSection.vue'
 
 definePageMeta({
   layout: 'v2'
