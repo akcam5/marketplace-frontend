@@ -4,7 +4,7 @@
       <HeroSection />
       <WhyKadeelSection />
       <CategorySection />
-      <RecentListingsSection />
+      <RecentListingsSection :recentListings="recentListings" :isLoading="isLoading" />
     </div>
   </div>
 </template>
@@ -14,6 +14,18 @@ import HeroSection from '~/components/v2/HeroSection.vue'
 import WhyKadeelSection from '~/components/v2/WhyKadeelSection.vue'
 import CategorySection from '~/components/v2/CategorySection.vue'
 import RecentListingsSection from '~/components/v2/RecentListingsSection.vue'
+import { useListingsStore } from '~/store/listings'
+import { storeToRefs } from 'pinia'
+
+// Get listings store and references
+const listingsStore = useListingsStore()
+const { recentListings, isLoading } = storeToRefs(listingsStore)
+const { fetchRecentListings } = listingsStore
+
+// Fetch recent listings on page load
+onNuxtReady(async () => {
+  await useAsyncData('recentListings', () => fetchRecentListings())
+})
 
 definePageMeta({
   layout: 'v2'
