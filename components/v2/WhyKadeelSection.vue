@@ -25,7 +25,7 @@
             <NuxtLink to="/about" class="px-5 py-2.5 border border-v2-teal rounded-md text-base font-medium text-gray-700 transition-all duration-200 hover-connexion" style="background: white;">
               Savoir plus
             </NuxtLink>
-            <NuxtLink to="/vendre" class="px-5 py-2.5 border-0 rounded-md text-base font-medium text-white relative transition-all duration-200 hover-inscription" style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px);">
+            <NuxtLink to="/create-listing" class="px-5 py-2.5 border-0 rounded-md text-base font-medium text-white relative transition-all duration-200 hover-inscription" style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px);">
               Vendre sur Kadeel
             </NuxtLink>
           </div>
@@ -172,7 +172,7 @@
         <NuxtLink to="/about" class="w-[181px] h-[39px] border border-v2-teal rounded-[10px] text-base font-medium text-gray-700 transition-all duration-200 hover-connexion flex items-center justify-center" style="background: white;">
           Savoir plus
         </NuxtLink>
-        <NuxtLink to="/vendre" class="w-[181px] h-[39px] border-0 rounded-[10px] text-base font-medium text-white relative transition-all duration-200 hover-inscription flex items-center justify-center" style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px);">
+        <NuxtLink to="/create-listing" class="w-[181px] h-[39px] border-0 rounded-[10px] text-base font-medium text-white relative transition-all duration-200 hover-inscription flex items-center justify-center" style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px);">
           Vendre sur Kadeel
         </NuxtLink>
       </div>

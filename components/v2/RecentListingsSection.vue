@@ -3,7 +3,7 @@
     <div class="content-wrapper">
       <div class="flex items-center justify-between mb-6">
         <h2 class="section-title">Les tendances <span class="section-title-highlight">du moment !</span></h2>
-        <a href="#" class="section-link hover:underline">Voir tout</a>
+        <a href="#" class="section-link text-[#94B0B3] text-base underline">Voir tout</a>
       </div>
 
       <div v-if="isLoading" class="text-center py-8">
@@ -95,6 +95,11 @@ const { fetchRecentListings } = listingsStore
 onNuxtReady(async () => {
   await useAsyncData('recentListings', () => fetchRecentListings())
 })
+
+// Function to navigate to the listing detail page
+const navigateToListing = (listingId) => {
+  navigateTo(`/listings/${listingId}`)
+}
 
 // Function to format price with commas for thousands and add FG
 const formatPrice = (price) => {
