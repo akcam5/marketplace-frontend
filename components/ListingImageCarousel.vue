@@ -2,7 +2,7 @@
 <template>
     <div class="relative w-full">
       <!-- Main Image Container -->
-      <div class="relative" style="padding-bottom: 100%;">
+      <div class="relative custom-image-container">
         <div 
           class="absolute inset-0 overflow-hidden rounded-lg"
           @touchstart="handleTouchStart"
@@ -79,9 +79,9 @@
           :key="index" 
           :src="image" 
           @click.stop="currentSlide = index"
-          class="w-16 h-16 object-cover rounded cursor-pointer transition-all duration-200"
+          class="w-28 h-28 object-cover rounded cursor-pointer transition-all duration-200"
           :class="{ 
-            'ring-2 ring-indigo-500 ring-offset-2': currentSlide === index,
+            'ring-2 ring-v2-teal ring-offset-2': currentSlide === index,
             'opacity-75 hover:opacity-100': currentSlide !== index,
             'opacity-75': listingState !== 'active'
           }"
@@ -161,5 +161,19 @@
   <style scoped>
   .transition-transform {
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .custom-image-container {
+    width: 361px;
+    height: 346px;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 768px) {
+    .custom-image-container {
+      width: 610px;
+      height: 567px;
+    }
   }
   </style>
