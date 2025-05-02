@@ -103,7 +103,13 @@
                                 </p>
                                 <div class="flex items-center text-sm text-gray-600 mt-1">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none"
-                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        viewBox="0 0 24 24" stroke="url(#gradient-stroke)">
+                                        <defs>
+                                          <linearGradient id="gradient-stroke" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="#71A1A4" />
+                                            <stop offset="100%" stop-color="#568991" />
+                                          </linearGradient>
+                                        </defs>
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -114,7 +120,13 @@
                                 </div>
                                 <div v-if="isAuthenticated" class="flex items-center text-sm text-gray-600 mt-1">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" 
-                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        viewBox="0 0 24 24" stroke="url(#gradient-stroke)">
+                                        <defs>
+                                          <linearGradient id="gradient-stroke" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="#71A1A4" />
+                                            <stop offset="100%" stop-color="#568991" />
+                                          </linearGradient>
+                                        </defs>
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                                     </svg>
@@ -122,9 +134,9 @@
                                 </div>
                             </NuxtLink>
 
-                            <div v-if="isAuthenticated" class="mt-3 pt-3 border-t border-gray-100 flex justify-end">
+                            <div class="mt-3 pt-3 border-t border-gray-100 flex justify-end">
                                 <div class="relative inline-block">
-                                    <button @click="router.push(`/seller/${listing.createdBy._id}`)" class="bg-white text-gray-800 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors relative z-10">
+                                    <button @click="router.push(`/seller/${listing.createdBy._id}`)" class="text-gray-800 px-4 py-2 rounded-[0.4rem] text-sm font-medium hover:bg-gray-50 transition-colors relative z-10 w-[123px]">
                                         Voir plus
                                     </button>
                                     <div class="absolute inset-0 rounded-lg bg-gradient-to-b from-[#71A1A4] to-[#568991]"></div>
