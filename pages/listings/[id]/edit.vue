@@ -1,7 +1,7 @@
 <!-- pages/listings/[id]/edit.vue -->
 <template>
     <div class="container mx-auto px-4 py-8 max-w-3xl">
-      <h1 class="text-3xl font-bold mb-8 text-center">Modifier l'annonce</h1>
+      <h1 class="font-['Plus_Jakarta_Sans'] font-bold text-[24px] md:text-[32px] leading-none mb-8 text-center">Modifier l'annonce</h1>
   
       <!-- Alert message -->
       <div v-if="alert.show" 
@@ -9,7 +9,7 @@
         {{ alert.message }}
       </div>
   
-      <div class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
+      <div class="bg-[#DDCDBA33] shadow-md rounded-[0.5rem] px-8 pt-6 pb-8 mb-4">
         <!-- Basic Information -->
         <div class="mb-4">
           <label for="title" class="block text-gray-700 text-sm font-bold mb-2">Titre de l'annonce*</label>
@@ -18,7 +18,7 @@
             id="title" 
             v-model="formData.title" 
             required
-            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-v2-teal focus:border-v2-teal">
         </div>
         
         <div class="mb-4">
@@ -28,7 +28,7 @@
             v-model="formData.description" 
             required 
             rows="4"
-            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-v2-teal focus:border-v2-teal">
           </textarea>
         </div>
   
@@ -42,7 +42,7 @@
             v-model="formData.mainCategory" 
             required
             @change="updateSubCategories"
-            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-v2-teal focus:border-v2-teal"
             :class="{ 'border-red-500': !formData.mainCategory }">
             <option value="">Sélectionnez une catégorie</option>
             <option v-for="category in mainCategories" :key="category" :value="category">
@@ -60,7 +60,7 @@
             v-model="formData.subCategory" 
             required
             @change="updateSubSubCategories"
-            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-v2-teal focus:border-v2-teal"
             :class="{ 'border-red-500': formData.mainCategory && !formData.subCategory }">
             <option value="">Sélectionnez une sous-catégorie</option>
             <option v-for="category in subCategories" :key="category" :value="category">
@@ -77,7 +77,7 @@
             id="subSubCategory" 
             v-model="formData.subSubCategory" 
             :required="subSubCategories.length > 0"
-            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-v2-teal focus:border-v2-teal"
             :class="{ 'border-red-500': subSubCategories.length && !formData.subSubCategory }">
             <option value="">Sélectionnez une sous-sous-catégorie</option>
             <option v-for="category in subSubCategories" :key="category" :value="category">
@@ -97,7 +97,7 @@
               required 
               min="0" 
               step="1"
-              class="shadow appearance-none border rounded w-full py-2 pl-3 pr-12 text-gray-700 leading-tight focus:outline-none focus:shadow-outline no-spinner"
+              class="shadow appearance-none border rounded w-full py-2 pl-3 pr-12 text-gray-700 leading-tight focus:outline-none focus:ring-v2-teal focus:border-v2-teal no-spinner"
               onkeypress="return event.charCode >= 48 && event.charCode <= 57">
             <span class="absolute right-3 top-2 text-gray-600">FG</span>
           </div>
@@ -131,7 +131,7 @@
             class="grid grid-cols-3 gap-4 mt-4">
             <!-- Existing images -->
             <div v-for="(image, index) in formData.images" :key="`existing-${index}`" class="relative">
-              <img :src="image" alt="Image inexistante" class="w-full h-32 object-cover rounded">
+              <img :src="image" alt="Image inexistante" class="w-full h-32 object-cover rounded image-preview">
               <button 
                 @click="removeExistingImage(image)" 
                 type="button" 
@@ -142,7 +142,7 @@
             
             <!-- New image previews -->
             <div v-for="(preview, index) in imagePreviews" :key="`preview-${index}`" class="relative">
-              <img :src="preview" alt="Nouvelle image" class="w-full h-32 object-cover rounded">
+              <img :src="preview" alt="Nouvelle image" class="w-full h-32 object-cover rounded image-preview">
               <button 
                 @click="removeNewImage(index)" 
                 type="button" 
@@ -159,15 +159,17 @@
             type="button"
             @click="confirmDelete"
             :disabled="isSubmitting"
-            class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline disabled:opacity-50">
-            Supprimer l'annonce
+            class="relative rounded-lg px-4 py-2 text-sm font-medium hover:opacity-90 transition-opacity duration-200 focus-visible focus:outline-none focus:ring-2 focus:ring-v2-teal disabled:opacity-50">
+            <span class="relative z-10 text-white">Supprimer l'annonce</span>
+            <div class="absolute inset-0 rounded-lg bg-red-600"></div>
           </button>
           <button 
             type="button"
             @click="handleSubmit"
             :disabled="isSubmitting || !validateCategories"
-            class="bg-indigo-500 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline disabled:opacity-50">
-            {{ isSubmitting ? 'Enregistrement...' : 'Enregistrer' }}
+            class="relative rounded-lg px-4 py-2 text-sm font-medium hover:opacity-90 transition-opacity duration-200 focus-visible focus:outline-none focus:ring-2 focus:ring-v2-teal disabled:opacity-50">
+            <span class="relative z-10 text-white">{{ isSubmitting ? 'Enregistrement...' : 'Enregistrer' }}</span>
+            <div class="absolute inset-0 rounded-lg" style="background: linear-gradient(180deg, #71A1A4 0%, #568991 100%);"></div>
           </button>
         </div>
       </div>
@@ -185,8 +187,9 @@
             </button>
             <button 
               @click="deleteListing"
-              class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600">
-              Confirmer la suppression
+              class="relative rounded-lg px-4 py-2 text-sm font-medium hover:opacity-90 transition-opacity duration-200">
+              <span class="relative z-10 text-white">Confirmer la suppression</span>
+              <div class="absolute inset-0 rounded-lg bg-red-500"></div>
             </button>
           </div>
         </div>
@@ -423,7 +426,8 @@ const deleteListing = async () => {
 }
 
 definePageMeta({
-  middleware: ['auth']
+  middleware: ['auth'],
+  layout: 'v2'
 })
 </script>
 
@@ -441,7 +445,7 @@ definePageMeta({
 
 /* Drag and drop zone styles */
 .drag-over {
-  border-color: #3B82F6;
+  border-color: #71A1A4;
   background-color: #EFF6FF;
 }
 
@@ -534,7 +538,7 @@ button:disabled {
 
 /* Focus styles for better accessibility */
 .focus-visible:focus {
-  outline: 2px solid #3B82F6;
+  outline: 2px solid #71A1A4;
   outline-offset: 2px;
 }
 
