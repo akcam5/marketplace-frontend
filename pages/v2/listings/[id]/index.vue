@@ -17,7 +17,7 @@
             </div>
 
             <!-- Details Section -->
-            <div class="w-full md:flex-1 px-4 md:ml-[3vw] flex flex-col min-h-[600px]">
+            <div class="w-full md:flex-1 px-4 md:ml-[3vw] flex flex-col md:min-h-[600px]">
                 <!-- Product Details -->
                 <div class="mb-6 md:w-[85%]">
                     <h1 class="font-['Plus_Jakarta_Sans'] font-bold text-[24px] md:text-[32px] leading-none mb-6">{{
@@ -41,7 +41,7 @@
                     </div>
                 </div>
 
-                <div class="flex-grow"></div>
+                <!-- <div class="md:flex-grow"></div> -->
 
                 <!-- Action Buttons -->
                 <div class="space-y-3 mb-5 w-[85%] mx-auto md:w-full md:mx-0">
