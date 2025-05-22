@@ -1,15 +1,15 @@
 <template>
-  <div class="w-full bg-[#DDCDBA33] rounded-[20px] p-6 mb-0">
+  <div class="w-full bg-[#DDCDBA33] rounded-[20px] p-6 md:p-6 p-2 mb-0">
     <!-- Seller info and create ad button -->
-    <div class="flex justify-between items-center mb-6">
-      <div class="flex items-center gap-4">
+    <div class="flex justify-between items-center md:mb-6 mb-0">
+      <div class="flex items-center gap-4 md:gap-4 gap-3">
         <!-- Avatar placeholder instead of image -->
-        <img v-if="profileImage" :src="profileImage" alt="Profile Image" class="w-16 h-16 rounded-full">
-        <div v-else class="w-16 h-16 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-xl">
+        <img v-if="profileImage" :src="profileImage" alt="Profile Image" class="md:w-16 md:h-16 w-12 h-12 rounded-full">
+        <div v-else class="md:w-16 md:h-16 w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold md:text-xl text-lg">
           {{ sellerInitials }}
         </div>
         <div>
-          <h2 class="text-2xl text-teal-700 font-medium">{{ sellerName }}</h2>
+          <h2 class="md:text-2xl text-lg text-teal-700 font-medium">{{ sellerName }}</h2>
           <div class="flex items-center gap-2 mt-1">
             <span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full text-xs flex items-center">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-3 h-3 mr-1">
@@ -21,39 +21,51 @@
         </div>
       </div>
       
-      <div class="text-gray-500 flex items-center">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 mr-1">
+      <div class="text-gray-500 flex items-center md:text-base text-xs">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="md:w-5 md:h-5 w-4 h-4 mr-1">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
           </svg>
-          {{ location }}
+          <span class="md:inline block max-w-[80px] md:max-w-none truncate">{{ location }}</span>
         </div>
         
-        <button 
-        style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
-        class="text-white py-2 px-4 rounded-[10px] flex items-center gap-2 transition-colors">
+        <!-- Desktop button with text -->
+        <NuxtLink 
+          to="/create-listing"
+          style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
+          class="hidden md:flex text-white py-2 px-4 rounded-[10px] items-center gap-2 transition-colors">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
           </svg>
           Créer une annonce
-        </button>
+        </NuxtLink>
+        
+        <!-- Mobile button with + icon only -->
+        <NuxtLink 
+          to="/create-listing"
+          style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
+          class="md:hidden flex text-white p-2 rounded-full items-center justify-center transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+        </NuxtLink>
     </div>
     
     <!-- Separator -->
-    <div class="border-t border-gray-200 my-4"></div>
+    <div class="border-t border-gray-200 md:my-4 my-2"></div>
     
     <!-- Statistics -->
-    <div class="grid grid-cols-2 gap-6 relative">
+    <div class="grid grid-cols-2 md:gap-6 gap-3 relative">
       <!-- Seller since -->
-      <div class="flex items-center justify-center gap-3">
+      <div class="flex items-center justify-center md:gap-3 gap-2">
         <div class="flex items-center justify-center w-10 h-10 rounded-md">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#71A1A4" class="w-6 h-6 text-blue-600">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#71A1A4" class="md:w-6 md:h-6 w-5 h-5 text-blue-600">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349M3.75 21V9.349m0 0a3.001 3.001 0 0 0 3.75-.615A2.993 2.993 0 0 0 9.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 0 0 2.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 0 0 3.75.614m-16.5 0a3.004 3.004 0 0 1-.621-4.72l1.189-1.19A1.5 1.5 0 0 1 5.378 3h13.243a1.5 1.5 0 0 1 1.06.44l1.19 1.189a3 3 0 0 1-.621 4.72M6.75 18h3.75a.75.75 0 0 0 .75-.75V13.5a.75.75 0 0 0-.75-.75H6.75a.75.75 0 0 0-.75.75v3.75c0 .414.336.75.75.75Z" />
           </svg>
         </div>
         <div>
-          <div class="text-sm text-gray-500">Vendeur depuis</div>
-          <div class="text-xl font-medium">{{ sellerSince }}</div>
+          <div class="text-sm text-gray-500 md:text-sm text-xs">Vendeur depuis</div>
+          <div class="md:text-xl text-base font-medium">{{ sellerSince }}</div>
         </div>
       </div>
       
@@ -63,15 +75,15 @@
       </div>
       
       <!-- Total listings -->
-      <div class="flex items-center justify-center gap-3">
+      <div class="flex items-center justify-center md:gap-3 gap-2">
         <div class="flex items-center justify-center w-10 h-10 rounded-md">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#71A1A4" class="w-6 h-6 text-blue-600">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#71A1A4" class="md:w-6 md:h-6 w-5 h-5 text-blue-600">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 0 1 0 3.75H5.625a1.875 1.875 0 0 1 0-3.75Z" />
           </svg>
         </div>
         <div>
-          <div class="text-sm text-gray-500">Total annonces</div>
-          <div class="text-xl font-medium">{{ totalListings }}</div>
+          <div class="text-sm text-gray-500 md:text-sm text-xs">Total annonces</div>
+          <div class="md:text-xl text-base font-medium">{{ totalListings }}</div>
         </div>
       </div>
     </div>
@@ -112,4 +124,14 @@ const sellerInitials = computed(() => {
     .join('')
     .toUpperCase()
 })
-</script> 
+</script>
+
+<style scoped>
+@media (max-width: 768px) {
+  .truncate {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+</style> 
