@@ -17,7 +17,7 @@
         <!-- Settings link - only show if owner -->
         <NuxtLink 
           v-if="isOwner"
-          to="/v2/profile" 
+          to="/profile" 
           class="flex items-center gap-3 text-[#6C6C6C] hover:text-v2-teal transition-colors"
           :class="{ 'justify-center': iconsOnly }"
         >
