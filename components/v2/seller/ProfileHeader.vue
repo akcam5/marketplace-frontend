@@ -1,0 +1,115 @@
+<template>
+  <div class="w-full bg-[#DDCDBA33] rounded-[20px] p-6 mb-0">
+    <!-- Seller info and create ad button -->
+    <div class="flex justify-between items-center mb-6">
+      <div class="flex items-center gap-4">
+        <!-- Avatar placeholder instead of image -->
+        <img v-if="profileImage" :src="profileImage" alt="Profile Image" class="w-16 h-16 rounded-full">
+        <div v-else class="w-16 h-16 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-xl">
+          {{ sellerInitials }}
+        </div>
+        <div>
+          <h2 class="text-2xl text-teal-700 font-medium">{{ sellerName }}</h2>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full text-xs flex items-center">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-3 h-3 mr-1">
+                <path fill-rule="evenodd" d="M8.603 3.799A4.49 4.49 0 0 1 12 2.25c1.357 0 2.573.6 3.397 1.549a4.49 4.49 0 0 1 3.498 1.307 4.491 4.491 0 0 1 1.307 3.497A4.49 4.49 0 0 1 21.75 12a4.49 4.49 0 0 1-1.549 3.397 4.491 4.491 0 0 1-1.307 3.497 4.491 4.491 0 0 1-3.497 1.307A4.49 4.49 0 0 1 12 21.75a4.49 4.49 0 0 1-3.397-1.549 4.49 4.49 0 0 1-3.498-1.306 4.491 4.491 0 0 1-1.307-3.498A4.49 4.49 0 0 1 2.25 12c0-1.357.6-2.573 1.549-3.397a4.49 4.49 0 0 1 1.307-3.497 4.49 4.49 0 0 1 3.497-1.307Zm7.007 6.387a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+              </svg>
+              Vendeur vérifié
+            </span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-gray-500 flex items-center">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 mr-1">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+          </svg>
+          {{ location }}
+        </div>
+        
+        <button 
+        style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
+        class="text-white py-2 px-4 rounded-[10px] flex items-center gap-2 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          Créer une annonce
+        </button>
+    </div>
+    
+    <!-- Separator -->
+    <div class="border-t border-gray-200 my-4"></div>
+    
+    <!-- Statistics -->
+    <div class="grid grid-cols-2 gap-6 relative">
+      <!-- Seller since -->
+      <div class="flex items-center justify-center gap-3">
+        <div class="flex items-center justify-center w-10 h-10 rounded-md">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#71A1A4" class="w-6 h-6 text-blue-600">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349M3.75 21V9.349m0 0a3.001 3.001 0 0 0 3.75-.615A2.993 2.993 0 0 0 9.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 0 0 2.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 0 0 3.75.614m-16.5 0a3.004 3.004 0 0 1-.621-4.72l1.189-1.19A1.5 1.5 0 0 1 5.378 3h13.243a1.5 1.5 0 0 1 1.06.44l1.19 1.189a3 3 0 0 1-.621 4.72M6.75 18h3.75a.75.75 0 0 0 .75-.75V13.5a.75.75 0 0 0-.75-.75H6.75a.75.75 0 0 0-.75.75v3.75c0 .414.336.75.75.75Z" />
+          </svg>
+        </div>
+        <div>
+          <div class="text-sm text-gray-500">Vendeur depuis</div>
+          <div class="text-xl font-medium">{{ sellerSince }}</div>
+        </div>
+      </div>
+      
+      <!-- Vertical separator -->
+      <div class="absolute left-1/2 transform -translate-x-1/2 h-full flex items-center">
+        <div class="h-2/3 w-px bg-gray-200"></div>
+      </div>
+      
+      <!-- Total listings -->
+      <div class="flex items-center justify-center gap-3">
+        <div class="flex items-center justify-center w-10 h-10 rounded-md">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#71A1A4" class="w-6 h-6 text-blue-600">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 0 1 0 3.75H5.625a1.875 1.875 0 0 1 0-3.75Z" />
+          </svg>
+        </div>
+        <div>
+          <div class="text-sm text-gray-500">Total annonces</div>
+          <div class="text-xl font-medium">{{ totalListings }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { computed } from 'vue'
+
+const props = defineProps({
+  profileImage: {
+    type: String,
+    default: ''
+  },
+  sellerName: {
+    type: String,
+    default: 'Moussa Diallo'
+  },
+  location: {
+    type: String,
+    default: 'Conakry, Guinée.'
+  },
+  sellerSince: {
+    type: String,
+    default: '2025'
+  },
+  totalListings: {
+    type: [String, Number],
+    default: '30'
+  }
+})
+
+// Generate initials from seller name
+const sellerInitials = computed(() => {
+  return props.sellerName
+    .split(' ')
+    .map(word => word.charAt(0))
+    .join('')
+    .toUpperCase()
+})
+</script> 
