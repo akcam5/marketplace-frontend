@@ -1,12 +1,12 @@
 <template>
-  <div class="flex flex-col h-full bg-gray-50">
+  <div class="flex flex-col md:h-full min-h-[60vh]">
     <!-- Empty State -->
     <div 
       v-if="!currentConversation" 
       class="h-full flex flex-col items-center justify-center p-4 text-center"
     >
-      <div class="mb-4 bg-gray-100 rounded-full p-4">
-        <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="mb-4 rounded-full p-4">
+        <svg class="w-10 h-10 text-v2-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
             d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
         </svg>
@@ -18,10 +18,10 @@
     <!-- Conversation View -->
     <template v-else>
       <!-- Chat Header -->
-      <div class="bg-white border-b border-gray-200 px-4 py-3">
+      <div class="border-b border-gray-200 px-4 py-3">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0">
-            <span class="font-medium text-gray-600">
+          <div class="w-10 h-10 rounded-full bg-v2-teal/20 flex items-center justify-center flex-shrink-0">
+            <span class="font-medium text-v2-teal">
               {{ getInitials(otherParticipant?.name) }}
             </span>
           </div>
@@ -51,14 +51,14 @@
       <!-- Messages Container -->
       <div 
         ref="messagesContainer"
-        class="flex-1 overflow-y-auto p-4 space-y-4"
+        class="flex-1 overflow-y-auto p-4 space-y-4 md:max-h-[calc(100vh-20rem)] max-h-[40vh]"
         @scroll="handleScroll"
       >
         <!-- Load More Messages -->
         <div v-if="hasMoreMessages" class="text-center mb-2">
           <button
             @click="loadMoreMessages"
-            class="px-4 py-2 text-sm text-gray-600 hover:text-gray-900 transition-colors"
+            class="px-4 py-2 text-sm text-v2-teal hover:text-v2-primary transition-colors"
             :class="{ 'opacity-50 cursor-not-allowed': isLoadingMessages }"
             :disabled="isLoadingMessages"
           >
@@ -77,7 +77,7 @@
             v-if="shouldShowDate(message, messages[index - 1])"
             class="flex justify-center my-6"
           >
-            <span class="px-3 py-1 text-xs text-gray-500 bg-gray-100 rounded-full">
+            <span class="px-3 py-1 text-xs text-gray-500 rounded-full">
               {{ formatDateSeparator(message.createdAt) }}
             </span>
           </div>
@@ -93,20 +93,20 @@
             <!-- Sender Avatar (only for received messages) -->
             <div 
               v-if="!isOwnMessage(message)" 
-              class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0"
+              class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
             >
-              <span class="text-sm font-medium text-gray-600">
+              <span class="text-sm font-medium text-v2-teal">
                 {{ getInitials(message.sender?.name) }}
               </span>
             </div>
 
             <!-- Message Content -->
             <div
-              class="max-w-[75%] md:max-w-[60%] rounded-2xl px-4 py-2 shadow-sm"
+              class="message-bubble rounded-2xl px-4 py-2 shadow-sm"
               :class="[
                 isOwnMessage(message)
-                  ? 'bg-indigo-600 text-white rounded-br-none'
-                  : 'bg-white text-gray-900 rounded-bl-none'
+                  ? 'message-own bg-v2-teal text-white rounded-br-none'
+                  : 'message-received bg-white text-gray-900 rounded-bl-none'
               ]"
             >
               <p class="whitespace-pre-wrap break-words text-sm">{{ message.content }}</p>
@@ -126,14 +126,14 @@
       </div>
 
       <!-- Message Input -->
-      <div class="p-4 bg-white border-t border-gray-200">
+      <div class="p-4 border-t border-gray-200">
         <form @submit.prevent="sendMessage" class="flex gap-2">
           <div class="flex-1 relative">
             <input
               v-model="newMessage"
               type="text"
               placeholder="Entrez votre message..."
-              class="w-full px-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:bg-gray-50 disabled:cursor-not-allowed"
+              class="w-full px-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-v2-teal focus:border-transparent disabled:bg-gray-50 disabled:cursor-not-allowed"
               :disabled="isSendingMessage"
               @keydown.enter.prevent="sendMessage"
             />
@@ -146,7 +146,8 @@
           </div>
           <button
             type="submit"
-            class="px-6 py-2 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
+            class="px-6 py-2 text-white rounded-full hover:shadow-md hover:translate-y-[-2px] focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             :disabled="!newMessage.trim() || isSendingMessage"
           >
             <span class="sr-only">Envoyer le message</span>
@@ -324,13 +325,35 @@ onNuxtReady(async () => {
 
 <style scoped>
 .spinner-sm {
-  @apply w-4 h-4 border-2 border-gray-200 border-t-blue-600 rounded-full;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 9999px;
+  border-top-color: #71A1A4; /* v2 teal color */
   animation: spin 1s linear infinite;
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Message bubbles */
+.message-bubble {
+  max-width: 75%;
+  transition: max-width 0.2s ease-in-out;
+}
+
+@media (min-width: 768px) {
+  .message-bubble {
+    max-width: 60%;
+  }
+}
+
+@media (max-width: 767px) {
+  .message-bubble {
+    max-width: 85%;
+  }
 }
 
 /* Custom scrollbar */
@@ -350,12 +373,6 @@ onNuxtReady(async () => {
 .overflow-y-auto::-webkit-scrollbar-thumb {
   background-color: #CBD5E1;
   border-radius: 3px;
-}
-
-/* Smooth transitions */
-.max-w-[75%],
-.max-w-[60%] {
-  transition: max-width 0.2s ease-in-out;
 }
 
 /* Message animations */

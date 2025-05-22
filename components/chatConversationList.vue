@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col h-full bg-white">
+  <div class="flex flex-col md:h-full min-h-[60vh]">
     <!-- Header -->
     <div class="p-4 border-b border-gray-200 flex items-center justify-between">
       <h2 class="text-lg font-semibold text-gray-900">Messages</h2>
@@ -27,8 +27,8 @@
       v-else-if="conversations.length === 0" 
       class="flex-1 flex flex-col items-center justify-center p-4 text-center"
     >
-      <div class="mb-3 bg-gray-100 rounded-full p-3">
-        <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="mb-3 rounded-full p-3">
+        <svg class="w-8 h-8 text-v2-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
         </svg>
       </div>
@@ -36,28 +36,29 @@
       <p class="text-sm text-gray-500 mb-4">Veuillez visiter une annonce pour parler aux vendeurs</p>
       <NuxtLink 
         to="/" 
-        class="text-sm text-blue-600 hover:text-blue-800 font-medium"
+        class="text-sm text-v2-teal hover:text-v2-primary font-medium"
       >
         Visitez les annonces
       </NuxtLink>
     </div>
 
     <!-- Conversations List -->
-    <div v-else class="flex-1 overflow-y-auto">
+    <div v-else class="flex-1 overflow-y-auto md:max-h-[calc(100vh-12rem)] max-h-[50vh]">
       <div 
         v-for="conv in conversations"
         :key="conv._id"
         class="group relative"
       >
         <div 
-          class="p-4 hover:bg-gray-50 transition-colors border-b border-gray-100 cursor-pointer"
+          class="p-4 hover:bg-v2-teal/10 transition-colors border-b border-gray-100 cursor-pointer"
+          :class="{'bg-v2-teal/20': isMobile && currentConversation && currentConversation._id === conv._id}"
           @click="$emit('conversation-selected'); selectConversation(conv)"
         >
           <!-- User Info -->
           <div class="flex items-center justify-between mb-3">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center">
-                <span class="text-gray-500 font-medium">
+              <div class="w-10 h-10 rounded-full bg-v2-teal/20 flex items-center justify-center">
+                <span class="text-v2-teal font-medium">
                   {{ getInitials(getOtherParticipant(conv)?.name) }}
                 </span>
               </div>
@@ -74,7 +75,7 @@
 
             <div 
               v-if="conv.unreadCount > 0"
-              class="px-2 py-1 bg-indigo-100 text-blue-800 rounded-full text-xs font-medium"
+              class="px-2 py-1 bg-v2-teal/20 text-v2-teal rounded-full text-xs font-medium"
             >
               {{ conv.unreadCount }}
             </div>
@@ -225,7 +226,8 @@ const formatLastActivity = (date) => {
 
 <style scoped>
 .spinner {
-  @apply w-8 h-8 border-4 border-gray-200 border-t-blue-600 rounded-full;
+  @apply border-4 border-gray-200 rounded-full w-8 h-8;
+  border-top-color: #71A1A4; /* v2 teal color */
   animation: spin 1s linear infinite;
 }
 
