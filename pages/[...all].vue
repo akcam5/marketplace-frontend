@@ -1,10 +1,10 @@
 <template>
-    <div class="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-4">
+    <div class="min-h-screen bg-v2-background flex flex-col items-center justify-center p-4">
       <!-- Container -->
       <div class="max-w-md w-full text-center">
         <!-- Error Illustration -->
         <div class="mb-8">
-          <svg class="mx-auto h-32 w-32 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 48 48" aria-hidden="true">
+          <svg class="mx-auto h-32 w-32 text-v2-teal" fill="none" stroke="teal" viewBox="0 0 48 48" aria-hidden="true">
             <path 
               stroke-linecap="round" 
               stroke-linejoin="round" 
@@ -31,16 +31,20 @@
         <div class="space-y-4">
           <NuxtLink 
             to="/" 
-            class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200">
+            style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
+            class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded text-white hover:shadow-md hover:translate-y-[-2px] focus:outline-none transition-all duration-200">
             <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
             </svg>
             Retour à l'accueil
           </NuxtLink>
   
+          <!-- space between buttons -->
+          <div class="h-4"></div>
+
           <button 
             @click="goBack"
-            class="inline-flex items-center justify-center px-6 py-3 border border-gray-300 text-base font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200">
+            class="inline-flex items-center justify-center px-6 py-3 border border-gray-300 text-base font-medium rounded text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-v2-teal transition-colors duration-200">
             <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
@@ -51,16 +55,16 @@
   
       <!-- Optional: Visual Elements -->
       <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <div class="absolute inset-0 bg-gradient-to-b from-indigo-50 to-transparent opacity-50"></div>
-        <div class="absolute -top-40 -right-40 w-80 h-80 bg-indigo-50 rounded-full opacity-50"></div>
-        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-indigo-50 rounded-full opacity-50"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-v2-teal/10 to-transparent opacity-50"></div>
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-v2-teal/10 rounded-full opacity-50"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-v2-teal/10 rounded-full opacity-50"></div>
       </div>
     </div>
   </template>
   
   <script setup>
   definePageMeta({
-    layout: 'custom' // Optional: Create a minimal layout for error pages
+    layout: 'custom' // Keeping the custom layout as requested
   })
   
   const goBack = () => {
@@ -80,15 +84,15 @@
     100% { transform: translateY(0px); }
   }
   
-  .bg-indigo-50 {
+  .bg-v2-teal\/10 {
     animation: float 6s ease-in-out infinite;
   }
   
   /* Stagger the animations */
-  .bg-indigo-50:nth-child(2) {
+  .bg-v2-teal\/10:nth-child(2) {
     animation-delay: -2s;
   }
-  .bg-indigo-50:nth-child(3) {
+  .bg-v2-teal\/10:nth-child(3) {
     animation-delay: -4s;
   }
   </style>
