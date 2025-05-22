@@ -1,5 +1,5 @@
 <template>
-    <div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
         <div class="max-w-md w-full space-y-8">
             <div>
                 <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
@@ -14,14 +14,15 @@
                     <div>
                         <label for="email-address" class="sr-only">Adresse email</label>
                         <input id="email-address" name="email" type="email" autocomplete="email" required
-                            class="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
+                            class="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-v2-teal focus:border-v2-teal focus:z-10 sm:text-sm"
                             placeholder="Adresse email" v-model="email" :disabled="isLoading || cooldownTime > 0">
                     </div>
                 </div>
 
                 <div>
                     <button type="submit"
-                        class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                        style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
+                        class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded text-white hover:shadow-md hover:translate-y-[-2px] focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
                         :disabled="isLoading || cooldownTime > 0">
                         <span v-if="isLoading" class="absolute left-0 inset-y-0 flex items-center pl-3">
                             <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -41,14 +42,14 @@
             <div v-if="error" class="mt-4 text-center text-red-600">
                 {{ error }}
             </div>
-            <div v-if="success" class="mt-4 text-center text-green-600">
+            <div v-if="success" class="mt-4 text-center text-v2-success">
                 {{ success }}
             </div>
 
             <div class="mt-4 text-center">
                 <p class="text-sm text-gray-600">
                     Retourner à la
-                    <NuxtLink to="/login" class="font-medium text-indigo-600 hover:text-indigo-500">
+                    <NuxtLink to="/login" class="font-medium text-v2-teal hover:text-v2-primary">
                         page de connexion
                     </NuxtLink>
                 </p>
@@ -61,6 +62,10 @@
 import { ref, onMounted } from 'vue'
 import { useAuthStore } from '~/store/auth'
 import { useRoute } from 'vue-router'
+
+definePageMeta({
+  layout: 'v2'
+})
 
 const route = useRoute()
 const authStore = useAuthStore()
