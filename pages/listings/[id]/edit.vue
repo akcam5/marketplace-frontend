@@ -1,7 +1,7 @@
 <!-- pages/listings/[id]/edit.vue -->
 <template>
     <div class="container mx-auto px-4 py-8 max-w-3xl">
-      <h1 class="font-['Plus_Jakarta_Sans'] font-bold text-[24px] md:text-[32px] leading-none mb-8 text-center">Modifier l'annonce</h1>
+      <h1 class="font-['Plus_Jakarta_Sans'] font-bold text-[24px] md:text-[32px] leading-none mb-8 text-center text-v2-primary">Modifier l'annonce</h1>
   
       <!-- Alert message -->
       <div v-if="alert.show" 
@@ -111,12 +111,12 @@
           </div>
   
           <div 
-            class="border-dashed border-2 border-gray-300 rounded-lg p-4 text-center cursor-pointer hover:bg-gray-50"
+            class="border-dashed border-2 border-v2-teal/30 rounded-lg p-4 text-center cursor-pointer hover:bg-v2-teal/5 transition-colors"
             @click="$refs.fileInput.click()"
             @dragover.prevent
             @drop.prevent="handleFileDrop"
             :class="{ 'opacity-50 cursor-not-allowed': totalImagesCount >= 10 }">
-            <p>Glissez et déposez vos images ici ou cliquez pour sélectionner</p>
+            <p class="text-v2-teal">Glissez et déposez vos images ici ou cliquez pour sélectionner</p>
             <input 
               ref="fileInput" 
               type="file" 
@@ -135,7 +135,7 @@
               <button 
                 @click="removeExistingImage(image)" 
                 type="button" 
-                class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-600">
+                class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-600 transition-colors">
                 ×
               </button>
             </div>
@@ -146,7 +146,7 @@
               <button 
                 @click="removeNewImage(index)" 
                 type="button" 
-                class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-600">
+                class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-600 transition-colors">
                 ×
               </button>
             </div>
@@ -159,24 +159,24 @@
             type="button"
             @click="confirmDelete"
             :disabled="isSubmitting"
-            class="relative rounded-lg px-4 py-2 text-sm font-medium hover:opacity-90 transition-opacity duration-200 focus-visible focus:outline-none focus:ring-2 focus:ring-v2-teal disabled:opacity-50">
-            <span class="relative z-10 text-white">Supprimer l'annonce</span>
-            <div class="absolute inset-0 rounded-lg bg-red-600"></div>
+            class="px-4 py-2 text-sm font-medium text-white rounded-lg bg-red-500 hover:bg-red-600 transition-colors duration-200 focus-visible focus:outline-none focus:ring-2 focus:ring-v2-teal disabled:opacity-50">
+            Supprimer l'annonce
           </button>
+          
           <button 
             type="button"
             @click="handleSubmit"
             :disabled="isSubmitting || !validateCategories"
-            class="relative rounded-lg px-4 py-2 text-sm font-medium hover:opacity-90 transition-opacity duration-200 focus-visible focus:outline-none focus:ring-2 focus:ring-v2-teal disabled:opacity-50">
-            <span class="relative z-10 text-white">{{ isSubmitting ? 'Enregistrement...' : 'Enregistrer' }}</span>
-            <div class="absolute inset-0 rounded-lg" style="background: linear-gradient(180deg, #71A1A4 0%, #568991 100%);"></div>
+            style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
+            class="px-4 py-2 text-sm font-medium text-white rounded-lg hover:shadow-md hover:translate-y-[-2px] focus-visible focus:outline-none focus:ring-2 focus:ring-v2-teal disabled:opacity-50">
+            {{ isSubmitting ? 'Enregistrement...' : 'Enregistrer' }}
           </button>
         </div>
       </div>
   
       <!-- Delete Confirmation Modal -->
       <div v-if="showDeleteModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-lg p-6 max-w-md w-full">
+        <div class="bg-[#DDCDBA33] rounded-lg p-6 max-w-md w-full">
           <h3 class="text-lg font-medium mb-4">Confirmer la suppression</h3>
           <p class="text-gray-600 mb-6">Êtes-vous sûr de vouloir supprimer cette annonce ? Cette action est irréversible.</p>
           <div class="flex justify-end space-x-4">
@@ -185,11 +185,14 @@
               class="px-4 py-2 text-gray-600 hover:text-gray-800">
               Annuler
             </button>
+            
+            <!-- Space between buttons -->
+            <div class="w-2"></div>
+            
             <button 
               @click="deleteListing"
-              class="relative rounded-lg px-4 py-2 text-sm font-medium hover:opacity-90 transition-opacity duration-200">
-              <span class="relative z-10 text-white">Confirmer la suppression</span>
-              <div class="absolute inset-0 rounded-lg bg-red-500"></div>
+              class="px-4 py-2 text-sm font-medium text-white rounded-lg bg-red-500 hover:bg-red-600 transition-colors duration-200">
+              Confirmer la suppression
             </button>
           </div>
         </div>
@@ -446,7 +449,7 @@ definePageMeta({
 /* Drag and drop zone styles */
 .drag-over {
   border-color: #71A1A4;
-  background-color: #EFF6FF;
+  background-color: rgba(113, 161, 164, 0.1);
 }
 
 /* Smooth transitions */
@@ -514,7 +517,7 @@ definePageMeta({
 /* Custom scrollbar for overflowing content */
 .custom-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #CBD5E0 #EDF2F7;
+  scrollbar-color: #71A1A4 #EDF2F7;
 }
 
 .custom-scroll::-webkit-scrollbar {
@@ -526,7 +529,7 @@ definePageMeta({
 }
 
 .custom-scroll::-webkit-scrollbar-thumb {
-  background-color: #CBD5E0;
+  background-color: #71A1A4;
   border-radius: 3px;
 }
 
