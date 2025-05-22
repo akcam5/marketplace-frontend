@@ -1,31 +1,31 @@
 <template>
   <div class="container mx-auto px-4 py-8 max-w-3xl">
-    <h1 class="text-3xl font-bold mb-8 text-center">Créer une nouvelle annonce</h1>
+    <h1 class="text-3xl font-bold mb-8 text-center text-v2-primary">Créer une nouvelle annonce</h1>
     
     <!-- Progress bar -->
     <div class="mb-8">
       <div class="flex justify-between mb-2">
         <span v-for="(step, index) in steps" :key="index" 
-              :class="{'text-blue-600 font-semibold': currentStep >= index + 1, 'text-gray-400': currentStep < index + 1}">
+              :class="{'text-v2-accent font-semibold': currentStep >= index + 1, 'text-gray-400': currentStep < index + 1}">
           {{ step }}
         </span>
       </div>
       <div class="w-full bg-gray-200 rounded-full h-2.5">
-        <div class="bg-indigo-600 h-2.5 rounded-full transition-all duration-500 ease-in-out" :style="{ width: `${(currentStep / steps.length) * 100}%` }"></div>
+        <div class="bg-v2-accent h-2.5 rounded-full transition-all duration-500 ease-in-out" :style="{ width: `${(currentStep / steps.length) * 100}%` }"></div>
       </div>
     </div>
 
     <!-- Step 1: Basic Information -->
-    <form v-if="currentStep === 1" @submit.prevent="nextStep" class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
+    <form v-if="currentStep === 1" @submit.prevent="nextStep" class="bg-white shadow-md rounded-lg px-8 pt-6 pb-8 mb-4">
       <div class="mb-4">
         <label for="title" class="block text-gray-700 text-sm font-bold mb-2">Titre de l'annonce</label>
         <input type="text" id="title" v-model="listing.title" required
-               class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+               class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-v2-accent">
       </div>
       <div class="mb-4">
         <label for="description" class="block text-gray-700 text-sm font-bold mb-2">Description</label>
         <textarea id="description" v-model="listing.description" required rows="4"
-                  class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"></textarea>
+                  class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-v2-accent"></textarea>
       </div>
       <div class="flex justify-between">
         <button @click="goBack" type="button"
@@ -33,14 +33,15 @@
           Annuler
         </button>
         <button type="submit"
-                class="bg-indigo-500 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
+                class="text-white py-2 px-4 rounded font-bold flex items-center gap-2 hover:shadow-md hover:translate-y-[-2px]">
           Suivant
         </button>
       </div>
     </form>
 
     <!-- Step 2: Category and Price -->
-    <form v-if="currentStep === 2" @submit.prevent="nextStep" class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
+    <form v-if="currentStep === 2" @submit.prevent="nextStep" class="bg-white shadow-md rounded-lg px-8 pt-6 pb-8 mb-4">
       <div class="mb-4">
         <label for="mainCategory" class="block text-gray-700 text-sm font-bold mb-2">Catégorie principale</label>
         <select id="mainCategory" v-model="listing.mainCategory" required @change="updateSubCategories"
@@ -86,14 +87,15 @@
           Précédent
         </button>
         <button type="submit"
-                class="bg-indigo-500 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
+                class="text-white py-2 px-4 rounded font-bold flex items-center gap-2 hover:shadow-md hover:translate-y-[-2px]">
           Suivant
         </button>
       </div>
     </form>
 
     <!-- Step 3: Images -->
-    <div v-if="currentStep === 3" class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
+    <div v-if="currentStep === 3" class="bg-white shadow-md rounded-lg px-8 pt-6 pb-8 mb-4">
       <div class="mb-4">
         <label class="block text-gray-700 text-sm font-bold mb-2">Images (maximum 10)</label>
         <div class="border-dashed border-2 border-gray-300 rounded-lg p-4 text-center cursor-pointer hover:bg-gray-50"
@@ -117,7 +119,8 @@
           Précédent
         </button>
         <button @click="createListing" type="button"
-                class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
+                class="text-white py-2 px-4 rounded font-bold flex items-center gap-2 hover:shadow-md hover:translate-y-[-2px]">
           Créer l'annonce
         </button>
       </div>
@@ -132,7 +135,8 @@ import { useApi } from '~/composables/useApi'
 import { useCategories } from '~/composables/useCategories'
 
 definePageMeta({
-  middleware: ['auth']
+  middleware: ['auth'],
+  layout: 'v2'
 })
 
 const { post } = useApi()
