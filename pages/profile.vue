@@ -8,8 +8,8 @@
 
     <div class="max-w-2xl mx-auto">
       <!-- Profile Header -->
-      <div class="bg-white shadow-md rounded-lg overflow-hidden mb-6">
-        <div class="bg-gradient-to-r from-blue-500 to-indigo-600 h-32"></div>
+      <div class="bg-[#DDCDBA33] shadow-md rounded-lg overflow-hidden mb-6">
+        <div class="bg-gradient-to-r from-v2-teal to-transparent h-32"></div>
         <div class="px-6 pb-6">
           <div class="relative -mt-16 mb-4">
             <div class="relative">
@@ -68,7 +68,7 @@
           <div class="text-center mt-3">
             <NuxtLink 
               :to="`/seller/${user._id}`"
-              class="inline-flex items-center text-indigo-600 hover:text-indigo-800 transition-colors"
+              class="inline-flex items-center text-v2-teal hover:text-v2-primary transition-colors"
             >
               <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
@@ -80,7 +80,7 @@
       </div>
 
       <!-- Profile Form -->
-      <div class="bg-white shadow-md rounded-lg overflow-hidden">
+      <div class="bg-[#DDCDBA33] shadow-md rounded-lg overflow-hidden">
         <div class="p-6 space-y-6">
           <div v-for="(label, key) in userFields" :key="key" 
             class="transition-all duration-200 hover:bg-gray-50 p-4 rounded-lg -mx-4">
@@ -95,7 +95,7 @@
                     :id="key"
                     v-model="tempEditValue[key]"
                     type="text"
-                    class="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 rounded-md"
+                    class="shadow-sm focus:ring-2 focus:ring-v2-accent focus:border-v2-accent block w-full sm:text-sm border-gray-300 rounded-md"
                   >
                   <p v-else class="py-2 text-gray-900">{{ editedUser[key] || `Ajouter ${label.toLowerCase()}` }}</p>
                 </div>
@@ -104,7 +104,7 @@
                 <button
                   v-if="!editingField[key]"
                   @click="startEdit(key)"
-                  class="text-indigo-600 hover:text-indigo-900 p-2 rounded-full hover:bg-indigo-50 transition-colors">
+                  class="text-v2-accent hover:text-v2-primary p-2 rounded-full hover:bg-v2-accent hover:bg-opacity-10 transition-colors">
                   <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                     <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
                   </svg>
@@ -112,14 +112,14 @@
                 <div v-else class="flex space-x-2">
                   <button
                     @click="confirmEdit(key)"
-                    class="text-green-600 hover:text-green-900 p-2 rounded-full hover:bg-green-50 transition-colors">
+                    class="text-v2-success hover:text-green-800 p-2 rounded-full hover:bg-v2-success hover:bg-opacity-10 transition-colors">
                     <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                       <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                     </svg>
                   </button>
                   <button
                     @click="cancelEdit(key)"
-                    class="text-red-600 hover:text-red-900 p-2 rounded-full hover:bg-red-50 transition-colors">
+                    class="text-red-500 hover:text-red-700 p-2 rounded-full hover:bg-red-100 transition-colors">
                     <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                       <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
                     </svg>
@@ -134,7 +134,8 @@
             <button
               @click="updateProfile"
               :disabled="isUpdating || (!hasChanges && !newProfileImage)"
-              class="w-full flex justify-center items-center px-4 py-3 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+              style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
+              class="w-full flex justify-center items-center px-4 py-3 border border-transparent text-sm font-medium rounded text-white hover:shadow-md hover:translate-y-[-2px] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
               <svg v-if="isUpdating" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -160,7 +161,8 @@
           </button>
           <button 
             @click="deleteProfilePicture"
-            class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600">
+            style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
+            class="px-4 py-2 text-white rounded hover:shadow-md hover:translate-y-[-2px]">
             Supprimer
           </button>
         </div>
@@ -169,113 +171,113 @@
   </div>
 </template>
   
-  <script setup>
-  import { ref, reactive, computed } from 'vue'
-  import { useAuthStore } from '~/store/auth'
-  
-  definePageMeta({
-    middleware: ['auth']
-  })
-  
-  const authStore = useAuthStore()
-  const profileImageInput = ref(null)
-  const isUpdating = ref(false)
-  const newProfileImage = ref(null)
-  const newProfileImagePreview = ref(null)
-  const showDeletePictureModal = ref(false)
-  
-  const profileImageUrl = computed(() => {
-    if (newProfileImagePreview.value) return newProfileImagePreview.value
-    if (!editedUser.value.profilePicture || editedUser.value.profilePicture === '') return null
-    return editedUser.value.profilePicture
-  })
-  
-  const user = ref({ ...authStore.getCurrentUser })
-  const editedUser = ref({ ...user.value })
-  const tempEditValue = ref({ ...user.value })
-  
-  const alert = ref({
-    show: false,
-    type: 'success',
-    message: ''
-  })
-  
-  const userFields = {
-    name: 'Nom complet',
-    email: 'Adresse email',
-    town: 'Ville',
-    neighborhood: 'Quartier',
-    phoneNumber: 'Numéro de téléphone'
+<script setup>
+import { ref, reactive, computed } from 'vue'
+import { useAuthStore } from '~/store/auth'
+
+definePageMeta({
+  middleware: ['auth'],
+  layout: 'v2'
+})
+
+const authStore = useAuthStore()
+const profileImageInput = ref(null)
+const isUpdating = ref(false)
+const newProfileImage = ref(null)
+const newProfileImagePreview = ref(null)
+const showDeletePictureModal = ref(false)
+
+const profileImageUrl = computed(() => {
+  if (newProfileImagePreview.value) return newProfileImagePreview.value
+  if (!editedUser.value.profilePicture || editedUser.value.profilePicture === '') return null
+  return editedUser.value.profilePicture
+})
+
+const user = ref({ ...authStore.getCurrentUser })
+const editedUser = ref({ ...user.value })
+const tempEditValue = ref({ ...user.value })
+
+const alert = ref({
+  show: false,
+  type: 'success',
+  message: ''
+})
+
+const userFields = {
+  name: 'Nom complet',
+  email: 'Adresse email',
+  town: 'Ville',
+  neighborhood: 'Quartier',
+  phoneNumber: 'Numéro de téléphone'
+}
+
+const editingField = reactive({
+  name: false,
+  email: false,
+  town: false,
+  neighborhood: false,
+  phoneNumber: false
+})
+
+const showAlert = (type, message) => {
+  alert.value = { show: true, type, message }
+  setTimeout(() => { alert.value.show = false }, 3000)
+}
+
+const handleProfileImageUpload = (event) => {
+  const file = event.target.files[0]
+  if (!file) return
+
+  // Validate file
+  if (!file.type.startsWith('image/')) {
+    showAlert('error', 'Veuillez sélectionner une image valide')
+    return
   }
-  
-  const editingField = reactive({
-    name: false,
-    email: false,
-    town: false,
-    neighborhood: false,
-    phoneNumber: false
-  })
-  
-  const showAlert = (type, message) => {
-    alert.value = { show: true, type, message }
-    setTimeout(() => { alert.value.show = false }, 3000)
+
+  if (file.size > 5 * 1024 * 1024) { // 5MB limit
+    showAlert('error', 'L\'image ne doit pas dépasser 5MB')
+    return
   }
-  
-  const handleProfileImageUpload = (event) => {
-    const file = event.target.files[0]
-    if (!file) return
-  
-    // Validate file
-    if (!file.type.startsWith('image/')) {
-      showAlert('error', 'Veuillez sélectionner une image valide')
-      return
-    }
-  
-    if (file.size > 5 * 1024 * 1024) { // 5MB limit
-      showAlert('error', 'L\'image ne doit pas dépasser 5MB')
-      return
-    }
-  
-    // Store the file for later upload
-    newProfileImage.value = file
-  
-    // Create preview
-    const reader = new FileReader()
-    reader.onload = (e) => {
-      newProfileImagePreview.value = e.target.result
-    }
-    reader.readAsDataURL(file)
+
+  // Store the file for later upload
+  newProfileImage.value = file
+
+  // Create preview
+  const reader = new FileReader()
+  reader.onload = (e) => {
+    newProfileImagePreview.value = e.target.result
   }
-  
-  const uploadProfileImage = async () => {
-    if (!newProfileImage.value) return null
-  
-    const formData = new FormData()
-    formData.append('profilePicture', newProfileImage.value)
-  
-    try {
-      const { data, error } = await useApi().put('/auth/profile/picture', formData)
-      
-      if (error?.value) throw error.value
-      return data.value.location
-    } catch (error) {
-      console.error('Failed to upload profile image:', error)
-      throw new Error('Erreur lors du téléchargement de l\'image')
-    }
+  reader.readAsDataURL(file)
+}
+
+const uploadProfileImage = async () => {
+  if (!newProfileImage.value) return null
+
+  const formData = new FormData()
+  formData.append('profilePicture', newProfileImage.value)
+
+  try {
+    const { data, error } = await useApi().put('/auth/profile/picture', formData)
+    
+    if (error?.value) throw error.value
+    return data.value.location
+  } catch (error) {
+    console.error('Failed to upload profile image:', error)
+    throw new Error('Erreur lors du téléchargement de l\'image')
   }
-  
-  const confirmDeletePicture = () => {
-    showDeletePictureModal.value = true
-  }
-  
-  const deleteProfilePicture = async () => {
-    isUpdating.value = true
-    try {
-      // Reset any new image that might have been selected
-      newProfileImage.value = null
-      newProfileImagePreview.value = null
-      
-      // Update user data with removed profile picture
+}
+
+const confirmDeletePicture = () => {
+  showDeletePictureModal.value = true
+}
+
+const deleteProfilePicture = async () => {
+  isUpdating.value = true
+  try {
+    // Reset any new image that might have been selected
+    newProfileImage.value = null
+    newProfileImagePreview.value = null
+    
     // Update user data with removed profile picture
     const updatedUserData = {
       ...editedUser.value,
