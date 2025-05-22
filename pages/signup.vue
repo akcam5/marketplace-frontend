@@ -1,161 +1,193 @@
 <template>
-  <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 py-8 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-md w-full bg-white rounded-xl shadow-lg p-6">
-      <div class="mb-6">
-        <h2 class="text-center text-3xl font-extrabold text-gray-900">
-          Créer votre compte
-        </h2>
-      </div>
+  <div class="flex flex-col md:flex-row bg-v2-background">
+    <!-- Signup Form -->
+    <div class="flex-1 p-8 md:p-12 flex flex-col justify-center">
+      <div class="max-w-md mx-auto w-full">
+        <div class="mt-8 md:mt-14">
+          <h1 class="text-2xl font-medium text-gray-900 mb-1">Créer un compte</h1>
+          <h2 class="text-3xl text-v2-teal font-medium mb-6">Kadeel</h2>
+          <p class="text-gray-600 mb-6">Rejoignez notre communauté pour acheter et vendre des produits uniques.</p>
 
-      <form class="space-y-4" @submit.prevent="handleSignup">
-        <div class="space-y-4">
-          <!-- Nom complet -->
-          <div class="form-group">
-            <label for="name" class="form-label">
-              Nom complet <span class="text-red-500">*</span>
-            </label>
-            <div class="relative">
-              <input id="name" 
-                type="text" 
+          <form @submit.prevent="handleSignup" class="space-y-6">
+            <!-- Name Input -->
+            <div>
+              <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nom complet <span class="text-red-500">*</span></label>
+              <input
+                id="name"
+                type="text"
                 v-model="name"
                 required
-                class="form-input"
-                :class="{'form-input-filled': name}"
-                placeholder="Entrez votre nom complet">
+                placeholder="Votre nom complet"
+                class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-v2-teal focus:border-v2-teal"
+              />
             </div>
-          </div>
 
-          <!-- Email -->
-          <div class="form-group">
-            <label for="email-address" class="form-label">
-              Adresse email <span class="text-red-500">*</span>
-            </label>
-            <div class="relative">
-              <input id="email-address" 
-                type="email" 
+            <!-- Email Input -->
+            <div>
+              <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Adresse email <span class="text-red-500">*</span></label>
+              <input
+                id="email"
+                type="email"
                 v-model="email"
                 required
-                class="form-input"
-                :class="{'form-input-filled': email}"
-                placeholder="exemple@email.com">
+                placeholder="exemple@email.com"
+                class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-v2-teal focus:border-v2-teal"
+              />
+              <div v-if="email && !isEmailValid" class="mt-1 text-sm text-red-500">
+                Veuillez entrer une adresse email valide
+              </div>
             </div>
-            <div v-if="email && !isEmailValid" class="mt-1 text-sm text-red-500">
-              Veuillez entrer une adresse email valide
-            </div>
-          </div>
 
-          <!-- Mot de passe -->
-          <div class="form-group">
-            <label for="password" class="form-label">
-              Mot de passe <span class="text-red-500">*</span>
-            </label>
-            <div class="relative">
-              <input id="password" 
-                :type="showPassword ? 'text' : 'password'"
-                v-model="password"
-                required
-                class="form-input pr-10"
-                :class="{'form-input-filled': password}"
-                placeholder="Votre mot de passe">
-              <button 
-                type="button"
-                @click="showPassword = !showPassword"
-                class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600">
-                <i class="fas" :class="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
-              </button>
+            <!-- Password Input -->
+            <div>
+              <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Mot de passe <span class="text-red-500">*</span></label>
+              <div class="relative">
+                <input
+                  id="password"
+                  :type="showPassword ? 'text' : 'password'"
+                  v-model="password"
+                  required
+                  placeholder="●●●●●●"
+                  class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-v2-teal focus:border-v2-teal pr-10"
+                />
+                <button 
+                  type="button" 
+                  @click="showPassword = !showPassword"
+                  class="absolute inset-y-0 right-0 pr-3 flex items-center"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path v-if="showPassword" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7A9.97 9.97 0 014.02 8.971m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                    <path v-else stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path v-else stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </button>
+              </div>
+              <p class="mt-1 text-sm text-gray-500">
+                Au moins 8 caractères, un chiffre et un caractère spécial
+              </p>
+              <div v-if="password && !isPasswordValid" class="mt-1 text-sm text-red-500">
+                Le mot de passe ne respecte pas les critères de sécurité
+              </div>
             </div>
-            <p class="mt-1 text-sm text-gray-500">
-              Au moins 8 caractères, un chiffre et un caractère spécial
-            </p>
-            <div v-if="password && !isPasswordValid" class="mt-1 text-sm text-red-500">
-              Le mot de passe ne respecte pas les critères de sécurité
-            </div>
-          </div>
 
-          <!-- Confirmer mot de passe -->
-          <div class="form-group">
-            <label for="confirm-password" class="form-label">
-              Confirmer le mot de passe <span class="text-red-500">*</span>
-            </label>
-            <div class="relative">
-              <input id="confirm-password" 
-                :type="showPassword ? 'text' : 'password'"
-                v-model="confirmPassword"
-                required
-                class="form-input"
-                :class="{'form-input-filled': confirmPassword}"
-                placeholder="Confirmez votre mot de passe">
+            <!-- Password Confirmation Input -->
+            <div>
+              <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-1">Confirmer le mot de passe <span class="text-red-500">*</span></label>
+              <div class="relative">
+                <input
+                  id="confirmPassword"
+                  :type="showPassword ? 'text' : 'password'"
+                  v-model="confirmPassword"
+                  required
+                  placeholder="●●●●●●"
+                  class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-v2-teal focus:border-v2-teal pr-10"
+                />
+              </div>
+              <div v-if="password && confirmPassword && password !== confirmPassword" 
+                class="mt-1 text-sm text-red-500">
+                Les mots de passe ne correspondent pas
+              </div>
             </div>
-            <div v-if="password && confirmPassword && password !== confirmPassword" 
-              class="mt-1 text-sm text-red-500">
-              Les mots de passe ne correspondent pas
-            </div>
-          </div>
 
-          <!-- Ville -->
-          <div class="form-group">
-            <label for="town" class="form-label">
-              Ville <span class="text-red-500">*</span>
-            </label>
-            <div class="relative">
-              <input id="town" 
-                type="text" 
+            <!-- Town Input -->
+            <div>
+              <label for="town" class="block text-sm font-medium text-gray-700 mb-1">Ville <span class="text-red-500">*</span></label>
+              <input
+                id="town"
+                type="text"
                 v-model="town"
                 required
-                class="form-input"
-                :class="{'form-input-filled': town}"
-                placeholder="Votre ville">
+                placeholder="Votre ville"
+                class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-v2-teal focus:border-v2-teal"
+              />
             </div>
-          </div>
 
-          <!-- Quartier -->
-          <div class="form-group">
-            <label for="neighborhood" class="form-label">
-              Quartier <span class="text-red-500">*</span>
-            </label>
-            <div class="relative">
-              <input id="neighborhood" 
-                type="text" 
+            <!-- Neighborhood Input -->
+            <div>
+              <label for="neighborhood" class="block text-sm font-medium text-gray-700 mb-1">Quartier <span class="text-red-500">*</span></label>
+              <input
+                id="neighborhood"
+                type="text"
                 v-model="neighborhood"
                 required
-                class="form-input"
-                :class="{'form-input-filled': neighborhood}"
-                placeholder="Votre quartier">
+                placeholder="Votre quartier"
+                class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-v2-teal focus:border-v2-teal"
+              />
             </div>
-          </div>
 
-          <!-- Téléphone -->
-          <div class="form-group">
-            <label for="phoneNumber" class="form-label">
-              Numéro de téléphone
-            </label>
-            <div class="relative">
-              <input id="phoneNumber" 
-                type="tel" 
+            <!-- Phone Number Input -->
+            <div>
+              <label for="phoneNumber" class="block text-sm font-medium text-gray-700 mb-1">Numéro de téléphone</label>
+              <input
+                id="phoneNumber"
+                type="tel"
                 v-model="phoneNumber"
-                class="form-input"
-                :class="{'form-input-filled': phoneNumber}"
-                placeholder="Votre numéro de téléphone">
+                placeholder="Votre numéro de téléphone"
+                class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-v2-teal focus:border-v2-teal"
+              />
             </div>
+
+            <!-- Terms Agreement -->
+            <div class="flex items-start">
+              <div class="flex items-center h-5">
+                <input
+                  id="terms"
+                  type="checkbox"
+                  v-model="termsAgreed"
+                  required
+                  class="h-4 w-4 text-v2-teal focus:ring-v2-teal border-gray-300 rounded"
+                />
+              </div>
+              <div class="ml-3 text-sm">
+                <label for="terms" class="text-gray-600">
+                  En vous inscrivant, vous acceptez nos <a href="#" class="text-v2-teal hover:text-v2-teal-dark">Conditions d'utilisation</a> et notre <a href="#" class="text-v2-teal hover:text-v2-teal-dark">Politique de confidentialité</a>.
+                </label>
+              </div>
+            </div>
+
+            <!-- Required fields note -->
+            <div class="text-sm text-gray-500">
+              <span class="text-red-500">*</span> Champs obligatoires
+            </div>
+
+            <!-- Signup Button -->
+            <div>
+              <button
+                type="submit"
+                class="w-full flex justify-center py-3 px-4 border-0 rounded-md text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-v2-teal relative overflow-hidden transition-all duration-200"
+                :class="[
+                  isFormValid && !authStore.isLoading 
+                    ? 'text-white bg-gradient-to-b from-[#71A1A4] to-[#568991] hover:shadow-lg shadow-md transform -translate-y-[2px] hover:-translate-y-[1px]' 
+                    : 'text-gray-400 bg-gradient-to-b from-gray-200 to-gray-300 shadow cursor-not-allowed'
+                ]"
+                :disabled="!isFormValid || authStore.isLoading"
+              >
+                <span v-if="authStore.isLoading">Inscription en cours...</span>
+                <span v-else>S'inscrire</span>
+              </button>
+              
+              <!-- Form validation feedback -->
+              <div v-if="!isFormValid && (name || email || password || confirmPassword || town || neighborhood)" class="mt-3 text-sm text-amber-600 bg-amber-50 p-2 rounded">
+                Veuillez remplir tous les champs obligatoires correctement et accepter les conditions d'utilisation.
+              </div>
+            </div>
+
+            <!-- Error Message -->
+            <div v-if="authStore.error" class="mt-4 text-center text-red-600">
+              {{ authStore.error }}
+            </div>
+          </form>
+
+          <!-- Login Link -->
+          <div class="mt-8 text-center">
+            <p class="text-sm text-gray-600">
+              Vous avez déjà un compte ?
+              <NuxtLink to="/login" class="font-medium text-v2-teal hover:text-v2-teal-dark">
+                Se connecter
+              </NuxtLink>
+            </p>
           </div>
         </div>
-
-        <div class="mt-6">
-          <button type="submit"
-            :disabled="!isFormValid"
-            class="w-full flex justify-center py-2 px-4 rounded-lg text-sm font-semibold text-white transition-all duration-200 ease-in-out transform hover:scale-[1.02]"
-            :class="[
-              isFormValid ? 'bg-indigo-600 hover:bg-indigo-700 shadow-lg hover:shadow-indigo-500/30' : 
-                          'bg-gray-400 cursor-not-allowed'
-            ]">
-            S'inscrire
-          </button>
-        </div>
-      </form>
-
-      <div v-if="authStore.error" 
-        class="mt-3 p-3 rounded-lg bg-red-50 text-center text-red-600 text-sm">
-        {{ authStore.error }}
       </div>
     </div>
   </div>
@@ -166,9 +198,13 @@ import { ref, computed } from 'vue'
 import { useAuthStore } from '~/store/auth'
 import { useRouter } from 'vue-router'
 
+// Define that this page should use the v2 layout
+definePageMeta({
+  layout: 'v2'
+})
+
 const authStore = useAuthStore()
 const router = useRouter()
-const showPassword = ref(false)
 
 const name = ref('')
 const email = ref('')
@@ -177,6 +213,8 @@ const confirmPassword = ref('')
 const town = ref('')
 const neighborhood = ref('')
 const phoneNumber = ref('')
+const termsAgreed = ref(false)
+const showPassword = ref(false)
 
 const isPasswordValid = computed(() => {
   const passwordRegex = /^(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/
@@ -197,7 +235,8 @@ const isFormValid = computed(() => {
          town.value && 
          neighborhood.value && 
          isPasswordValid.value && 
-         password.value === confirmPassword.value
+         password.value === confirmPassword.value &&
+         termsAgreed.value
 })
 
 const handleSignup = async () => {
@@ -212,47 +251,15 @@ const handleSignup = async () => {
       neighborhood: neighborhood.value,
       phoneNumber: phoneNumber.value
     })
+    
     router.push('/')
   } catch (error) {
     console.error('Signup failed', error)
+    // Error message will be handled by the store and displayed in the UI
   }
 }
 </script>
 
 <style scoped>
-.form-group {
-  @apply space-y-1;
-}
-
-.form-label {
-  @apply block text-sm font-medium text-gray-700;
-}
-
-.form-input {
-  @apply block w-full px-4 py-3 rounded-lg border border-gray-300 shadow-sm
-         text-gray-900 placeholder-gray-400
-         transition-all duration-200
-         focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500
-         hover:border-gray-400;
-}
-
-.form-input-filled {
-  @apply border-gray-400;
-}
-
-/* Animation d'apparition */
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.form-group {
-  animation: slideIn 0.3s ease-out forwards;
-}
-</style>
+/* Add any component-specific styles here */
+</style> 
