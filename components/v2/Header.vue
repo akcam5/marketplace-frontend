@@ -5,7 +5,7 @@
       <div class="flex items-center justify-between h-20 pt-2">
         <!-- Logo with maximized space utilization -->
         <NuxtLink to="/" class="flex-shrink-0 flex items-center h-full py-0" @click="closeMobileMenu">
-          <img src="/logos/kadeel_logo.svg" alt="Kadeel" class="h-full max-h-12 object-contain" />
+          <img src="/logos/kadeel_logo.svg" alt="Kadeel" class="h-full max-h-9 object-contain" />
         </NuxtLink>
 
         <!-- Desktop Search Bar (hidden on mobile) -->
@@ -26,15 +26,78 @@
 
         <!-- Right Navigation (Desktop) -->
         <div class="hidden md:flex items-center space-x-5">
-          <!-- Login and Signup Buttons -->
-          <div class="flex items-center space-x-4">
-            <NuxtLink to="/v2/login" class="px-5 py-2.5 border border-v2-teal rounded-md text-base font-medium text-gray-700 transition-all duration-200"
+          <!-- User profile or Login/Signup Buttons -->
+          <div v-if="isAuthenticated" class="relative">
+            <div ref="profileDropdownRef" @click="toggleUserDropdown" class="flex items-center cursor-pointer">
+              <div class="flex items-center space-x-3">
+                  <!-- Dropdown chevron -->
+                  <svg 
+                    :class="{ 'transform rotate-180 transition-transform duration-200': userDropdownOpen }"
+                    class="w-4 h-4 transition-transform duration-200 text-gray-600" 
+                    fill="none" 
+                    stroke="currentColor" 
+                    viewBox="0 0 24 24" 
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                  </svg>
+                <!-- User avatar with fallback to initials -->
+                <div class="relative w-10 h-10 rounded-full overflow-hidden">
+                  <img 
+                    v-if="hasProfilePicture" 
+                    :src="profilePictureUrl" 
+                    alt="Profile" 
+                    class="w-full h-full object-cover"
+                  />
+                  <div 
+                    v-else 
+                    class="w-full h-full bg-gray-200 text-teal-600 flex items-center justify-center font-bold text-lg"
+                  >
+                    {{ userInitials }}
+                  </div>
+                </div>
+                <div class="user-info flex items-center">
+                  <!-- User name and badge in vertical stack -->
+                  <div class="flex flex-col mr-2">
+                    <span class="text-base font-medium" style="color: #568991;">{{ displayUserName }}</span>
+                    <div class="verified-badge flex items-center py-0.5 rounded-full bg-blue-100">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 mr-1 text-blue-600">
+                        <path fill-rule="evenodd" d="M8.603 3.799A4.49 4.49 0 0 1 12 2.25c1.357 0 2.573.6 3.397 1.549a4.49 4.49 0 0 1 3.498 1.307 4.491 4.491 0 0 1 1.307 3.497A4.49 4.49 0 0 1 21.75 12a4.49 4.49 0 0 1-1.549 3.397 4.491 4.491 0 0 1-1.307 3.497 4.491 4.491 0 0 1-3.497 1.307A4.49 4.49 0 0 1 12 21.75a4.49 4.49 0 0 1-3.397-1.549 4.49 4.49 0 0 1-3.498-1.306 4.491 4.491 0 0 1-1.307-3.498A4.49 4.49 0 0 1 2.25 12c0-1.357.6-2.573 1.549-3.397a4.49 4.49 0 0 1 1.307-3.497 4.49 4.49 0 0 1 3.497-1.307Zm7.007 6.387a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+                      </svg>
+                      <span class="text-xs text-gray-600">Vendeur vérifié</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- User Dropdown -->
+            <div v-if="userDropdownOpen" class="absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-[#F3F3F1]/60 backdrop-blur-sm ring-1 ring-black ring-opacity-5 focus:outline-none z-50">
+              <div class="py-1">
+                <NuxtLink to="/profile" class="block px-4 py-2 flex items-center text-sm text-gray-700 hover:text-v2-teal hover:font-bold" @click="closeUserDropdown">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                  Mon profil
+                </NuxtLink>
+                <button @click="logout" class="w-full text-left px-4 py-2 flex items-center text-sm text-gray-700 hover:text-v2-teal hover:font-bold">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                  </svg>
+                  Déconnexion
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <div v-else class="flex items-center space-x-4">
+            <NuxtLink to="/login" class="px-5 py-2.5 border border-v2-teal rounded-md text-base font-medium text-gray-700 transition-all duration-200"
               style="background: white;"
               :class="{ 'hover-connexion': true }">
               Connexion
             </NuxtLink>
             <NuxtLink 
-              to="/v2/signup" 
+              to="/signup" 
               class="px-5 py-2.5 border-0 rounded-md text-base font-medium text-white relative transition-all duration-200"
               style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
               :class="{ 'hover-inscription': true }"
@@ -50,8 +113,11 @@
           <NuxtLink to="/chat" class="relative inline-block" @click="closeMobileMenu">
             <img src="/logos/chat_icon.png" alt="Chat" class="h-8 w-8" />
             <!-- Notification Badge -->
-            <span class="absolute top-0 right-0 transform translate-x-1/3 -translate-y-1/3 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-white text-xs">
-              1
+            <span 
+              v-if="unreadCount > 0"
+              class="absolute top-0 right-0 transform translate-x-1/3 -translate-y-1/3 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-white text-xs"
+            >
+              {{ unreadCount }}
             </span>
           </NuxtLink>
 
@@ -72,7 +138,7 @@
           <NuxtLink to="/products" class="text-base font-medium text-gray-700 hover:text-v2-teal">
             Produits & Services
           </NuxtLink>
-          <NuxtLink to="/v2/sell" class="text-base font-medium text-gray-700 hover:text-v2-teal">
+          <NuxtLink to="/create-listing" class="text-base font-medium text-gray-700 hover:text-v2-teal">
             Vendre un produit
           </NuxtLink>
           <NuxtLink to="/about" class="text-base font-medium text-gray-700 hover:text-v2-teal">
@@ -84,8 +150,11 @@
         <NuxtLink to="/chat" class="relative p-1 inline-block">
           <img src="/logos/chat_icon.png" alt="Chat" class="h-10 w-10" />
           <!-- Notification Badge -->
-          <span class="absolute top-0 right-0 transform translate-x-1/4 -translate-y-1/4 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-white text-xs">
-            1
+          <span 
+            v-if="unreadCount > 0"
+            class="absolute top-0 right-0 transform translate-x-1/4 -translate-y-1/4 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-white text-xs"
+          >
+            {{ unreadCount }}
           </span>
         </NuxtLink>
       </nav>
@@ -116,29 +185,77 @@
       <!-- Mobile Menu Dropdown -->
       <div v-if="mobileMenuOpen" class="md:hidden bg-white rounded-lg shadow-lg py-4 px-6 absolute right-0 left-16 mx-4 top-16 z-50">
         <nav class="flex flex-col space-y-6">
+          <!-- User info section at the top in mobile menu for authenticated users -->
+          <div v-if="isAuthenticated" class="flex items-center space-x-3 justify-center mb-2">
+            <!-- User avatar with fallback to initials -->
+            <div class="w-12 h-12 rounded-full overflow-hidden">
+              <img 
+                v-if="hasProfilePicture" 
+                :src="profilePictureUrl" 
+                alt="Profile" 
+                class="w-full h-full object-cover"
+              />
+              <div 
+                v-else 
+                class="w-full h-full bg-gray-200 text-teal-600 flex items-center justify-center font-bold text-lg"
+              >
+                {{ userInitials }}
+              </div>
+            </div>
+            <div>
+              <div class="text-lg font-medium" style="color: #568991;">{{ displayUserName }}</div>
+              <div class="flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 mr-1 text-blue-600">
+                  <path fill-rule="evenodd" d="M8.603 3.799A4.49 4.49 0 0 1 12 2.25c1.357 0 2.573.6 3.397 1.549a4.49 4.49 0 0 1 3.498 1.307 4.491 4.491 0 0 1 1.307 3.497A4.49 4.49 0 0 1 21.75 12a4.49 4.49 0 0 1-1.549 3.397 4.491 4.491 0 0 1-1.307 3.497 4.491 4.491 0 0 1-3.497 1.307A4.49 4.49 0 0 1 12 21.75a4.49 4.49 0 0 1-3.397-1.549 4.49 4.49 0 0 1-3.498-1.306 4.491 4.491 0 0 1-1.307-3.498A4.49 4.49 0 0 1 2.25 12c0-1.357.6-2.573 1.549-3.397a4.49 4.49 0 0 1 1.307-3.497 4.49 4.49 0 0 1 3.497-1.307Zm7.007 6.387a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd" />
+                </svg>
+                <span class="text-xs text-gray-600">Vendeur vérifié</span>
+              </div>
+            </div>
+          </div>
+
           <NuxtLink to="/" class="text-center text-xl font-medium text-gray-700 hover:text-v2-teal py-2" @click="closeMobileMenu">
             Accueil
           </NuxtLink>
           <NuxtLink to="/products" class="text-center text-xl font-medium text-gray-700 hover:text-v2-teal py-2" @click="closeMobileMenu">
             Produits & Services
           </NuxtLink>
-          <NuxtLink to="/v2/sell" class="text-center text-xl font-medium text-gray-700 hover:text-v2-teal py-2" @click="closeMobileMenu">
+          <NuxtLink to="/create-listing" class="text-center text-xl font-medium text-gray-700 hover:text-v2-teal py-2" @click="closeMobileMenu">
             Vendre un produit
           </NuxtLink>
           <NuxtLink to="/about" class="text-center text-xl font-medium text-gray-700 hover:text-v2-teal py-2" @click="closeMobileMenu">
             À propos
           </NuxtLink>
           
-          <!-- Mobile Login/Signup Buttons -->
-          <div class="flex flex-col space-y-4 pt-4">
-            <NuxtLink to="/v2/login" class="w-full py-3.5 border border-v2-teal rounded-md text-center text-xl font-medium text-gray-700 transition-all duration-200"
+          <!-- Mobile User Profile or Login/Signup Buttons -->
+          <div v-if="isAuthenticated" class="flex flex-col space-y-4 pt-4">
+            <NuxtLink to="/profile" 
+              class="w-full py-3.5 border border-v2-teal rounded-md text-center text-xl font-medium text-gray-700 transition-all duration-200"
+              style="background: white;"
+              :class="{ 'hover-connexion': true }"
+              @click="closeMobileMenu">
+              Mon profil
+            </NuxtLink>
+            <button 
+              @click="logout"
+              class="w-full py-3.5 border-0 rounded-md text-center text-xl font-medium text-white relative transition-all duration-200 flex items-center justify-center"
+              style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
+              :class="{ 'hover-inscription': true }"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+              Déconnexion
+            </button>
+          </div>
+          <div v-else class="flex flex-col space-y-4 pt-4">
+            <NuxtLink to="/login" class="w-full py-3.5 border border-v2-teal rounded-md text-center text-xl font-medium text-gray-700 transition-all duration-200"
               style="background: white;"
               :class="{ 'hover-connexion': true }"
               @click="closeMobileMenu">
               Connexion
             </NuxtLink>
             <NuxtLink 
-              to="/v2/signup" 
+              to="/signup" 
               class="w-full py-3.5 border-0 rounded-md text-center text-xl font-medium text-white relative transition-all duration-200"
               style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
               :class="{ 'hover-inscription': true }"
@@ -154,16 +271,108 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { ref, onMounted, onBeforeUnmount, onUnmounted, watch, computed } from 'vue';
 import { useRoute } from 'vue-router';
+import { useAuthStore } from '~/store/auth';
+import { useChatStore } from '~/store/chat';
+import { storeToRefs } from 'pinia';
 
 // Mobile menu state
 const mobileMenuOpen = ref(false);
 const route = useRoute();
 
+// User authentication state from auth store
+const authStore = useAuthStore();
+const { user } = storeToRefs(authStore);
+const isAuthenticated = computed(() => authStore.isAuthenticated);
+
+// Chat notification state
+const chatStore = useChatStore();
+const { unreadCount } = storeToRefs(chatStore);
+
+// User dropdown state
+const userDropdownOpen = ref(false);
+const profileDropdownRef = ref(null);
+
+// Generate initials from user name
+const userInitials = computed(() => {
+  if (!hasUserName.value) return 'U';
+  
+  return displayUserName.value
+    .split(' ')
+    .map(word => word.charAt(0))
+    .join('')
+    .toUpperCase();
+});
+
+// Computed property specifically for profile picture visibility
+const hasProfilePicture = computed(() => {
+  if (!user.value) return false;
+  
+  const profilePicture = user.value.profilePicture;
+  
+  // Strict validation: must be a non-empty string after trimming
+  return !!(
+    profilePicture && 
+    typeof profilePicture === 'string' && 
+    profilePicture.trim() !== '' &&
+    profilePicture.trim().length > 0
+  );
+});
+
+// Computed property for the clean profile picture URL
+const profilePictureUrl = computed(() => {
+  if (!hasProfilePicture.value) return null;
+  return user.value.profilePicture.trim();
+});
+
+// Computed property for user name validation
+const hasUserName = computed(() => {
+  if (!user.value) return false;
+  
+  const userName = user.value.name;
+  return !!(
+    userName && 
+    typeof userName === 'string' && 
+    userName.trim() !== '' &&
+    userName.trim().length > 0
+  );
+});
+
+// Computed property for the clean user name
+const displayUserName = computed(() => {
+  if (!hasUserName.value) return 'Utilisateur';
+  return user.value.name.trim();
+});
+
+// Initialize auth
+onNuxtReady(async () => {
+  // Check localStorage for token
+  if (import.meta.client) {
+    const savedToken = localStorage.getItem('authToken');
+    
+    // If token exists but store doesn't have it, try to restore
+    if (savedToken && !authStore.token) {
+      authStore.setToken(savedToken);
+    }
+  }
+  
+  // Fetch user data if authenticated
+  if (authStore.isAuthenticated && !user.value) {
+    try {
+      await authStore.fetchUser();
+    } catch (error) {
+      console.error('Error fetching user data:', error);
+    }
+  }
+});
+
 // Toggle mobile menu
 const toggleMobileMenu = () => {
   mobileMenuOpen.value = !mobileMenuOpen.value;
+  if (mobileMenuOpen.value) {
+    closeUserDropdown();
+  }
 };
 
 // Close mobile menu
@@ -171,26 +380,112 @@ const closeMobileMenu = () => {
   mobileMenuOpen.value = false;
 };
 
+// Toggle user dropdown
+const toggleUserDropdown = () => {
+  userDropdownOpen.value = !userDropdownOpen.value;
+};
+
+// Close user dropdown
+const closeUserDropdown = () => {
+  userDropdownOpen.value = false;
+};
+
+// Logout function
+const logout = async () => {
+  await authStore.logout();
+  closeUserDropdown();
+  closeMobileMenu();
+  navigateTo('/');
+};
+
 // Close menu when route changes
 watch(() => route.path, () => {
   closeMobileMenu();
+  closeUserDropdown();
 });
 
-// Close menu when escape key is pressed
-const handleEscKey = (event) => {
-  if (event.key === 'Escape' && mobileMenuOpen.value) {
-    closeMobileMenu();
+// Close menus when clicking outside
+const handleClickOutside = (event) => {
+  // If we have a reference to the dropdown container
+  if (profileDropdownRef.value && !profileDropdownRef.value.contains(event.target)) {
+    closeUserDropdown();
   }
 };
 
-// Add event listener for escape key
+// Close menu when escape key is pressed
+const handleEscKey = (event) => {
+  if (event.key === 'Escape') {
+    if (mobileMenuOpen.value) {
+      closeMobileMenu();
+    }
+    if (userDropdownOpen.value) {
+      closeUserDropdown();
+    }
+  }
+};
+
+// Set up polling for unread messages if user is authenticated
+const pollInterval = ref(null)
+
+// Function to start polling
+const startPolling = () => {
+  // Clear any existing interval first to prevent duplicates
+  stopPolling();
+  
+  // Start the new interval
+  pollInterval.value = setInterval(async () => {
+    try {
+      await chatStore.fetchUnreadCount();
+    } catch (error) {
+      console.error('Error fetching unread count:', error);
+    }
+  }, 30000); // Poll every 30 seconds
+};
+
+// Function to stop polling
+const stopPolling = () => {
+  if (pollInterval.value) {
+    clearInterval(pollInterval.value);
+    pollInterval.value = null;
+  }
+};
+
+// Watch authentication state to start/stop polling
+watch(() => isAuthenticated.value, (newAuthState) => {
+  if (newAuthState) {
+    // User is now authenticated, start polling
+    startPolling();
+    
+    // Also fetch immediately
+    chatStore.fetchUnreadCount();
+  } else {
+    // User is no longer authenticated, stop polling
+    stopPolling();
+  }
+}, { immediate: true });
+
+// Add event listeners
 onMounted(() => {
   document.addEventListener('keydown', handleEscKey);
+  document.addEventListener('click', handleClickOutside);
+  
+  // Ensure polling is started if the user is already authenticated
+  if (isAuthenticated.value && !pollInterval.value) {
+    startPolling();
+    // Also fetch immediately on mount
+    chatStore.fetchUnreadCount();
+  }
 });
 
-// Clean up event listener
+// Clean up event listeners
 onBeforeUnmount(() => {
   document.removeEventListener('keydown', handleEscKey);
+  document.removeEventListener('click', handleClickOutside);
+});
+
+// Make sure to clean up the interval
+onUnmounted(() => {
+  stopPolling();
 });
 </script>
 
@@ -219,6 +514,22 @@ onBeforeUnmount(() => {
   transform: translateY(0px) !important;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
   background: linear-gradient(to bottom, #668e91, #4b787f) !important;
+}
+
+/* User dropdown animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.absolute.right-0.mt-2 {
+  animation: fadeIn 0.2s ease-out;
 }
 
 /* Menu icon styles */
