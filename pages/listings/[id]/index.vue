@@ -1,37 +1,37 @@
 <template>
-  <div v-if="isLoading" class="text-center py-8">
-      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-v2-teal mx-auto"></div>
+  <div v-if="isLoading" class="text-center py-6 md:py-8">
+      <div class="animate-spin rounded-full h-10 w-10 md:h-12 md:w-12 border-b-2 border-v2-teal mx-auto"></div>
   </div>
-  <div v-else-if="listing" class="container mx-auto px-4 py-8">
-      <div class="max-w-[552px] mb-6">
-          <p class="font-['Plus_Jakarta_Sans'] font-medium text-[14px] md:text-[18px] leading-none">
+  <div v-else-if="listing" class="container mx-auto px-3 md:px-4 py-5 md:py-8">
+      <div class="max-w-[552px] mb-4 md:mb-6">
+          <p class="font-['Plus_Jakarta_Sans'] font-medium text-[13px] md:text-[18px] leading-none">
               <span class="md:inline text-[#6C6C6C]">{{ listing.mainCategory }} / {{ listing.subCategory }} /</span>
               <span class="block md:inline md:ml-1 text-black">{{ listing.title }}</span>
           </p>
       </div>
-      <div class="flex flex-wrap -mx-4">
+      <div class="flex flex-wrap -mx-2 md:-mx-4">
           <!-- Image Section -->
-          <div class="w-full md:w-auto px-4 mb-8 flex justify-center">
+          <div class="w-full md:w-auto px-2 md:px-4 mb-5 md:mb-8 flex justify-center">
               <ListingImageCarousel :images="listing.images" :listing-state="listingState"
                   @click-image="openCarousel" />
           </div>
 
           <!-- Details Section -->
-          <div class="w-full md:flex-1 px-4 md:ml-[3vw] flex flex-col md:min-h-[600px]">
+          <div class="w-full md:flex-1 px-2 md:px-4 md:ml-[3vw] flex flex-col md:min-h-[600px]">
               <!-- Product Details -->
-              <div class="mb-6 md:w-[85%]">
-                  <h1 class="font-['Plus_Jakarta_Sans'] font-bold text-[24px] md:text-[32px] leading-none mb-6">{{
+              <div class="mb-4 md:mb-6 md:w-[85%]">
+                  <h1 class="font-['Plus_Jakarta_Sans'] font-bold text-[20px] md:text-[32px] leading-none mb-4 md:mb-6">{{
                       listing.title }}</h1>
                   <p
-                      class="font-['Plus_Jakarta_Sans'] font-normal text-[16px] md:text-[20px] leading-none text-justify text-[#717171] mb-6">
+                      class="font-['Plus_Jakarta_Sans'] font-normal text-[14px] md:text-[20px] leading-relaxed md:leading-normal text-justify text-[#717171] mb-4 md:mb-6">
                       {{ listing.description }}</p>
                   <p
-                      class="font-['Plus_Jakarta_Sans'] font-bold text-[24px] md:text-[32px] leading-none mb-4 text-black md:mt-[5vh]">
+                      class="font-['Plus_Jakarta_Sans'] font-bold text-[20px] md:text-[32px] leading-none mb-3 md:mb-4 text-black md:mt-[5vh]">
                       {{ listing.price.toLocaleString() }} FG</p>
 
                   <!-- Status Information -->
-                  <div class="mb-6">
-                      <span v-if="listingState !== 'active'" class="px-3 py-1 text-sm font-semibold rounded-full"
+                  <div class="mb-4 md:mb-6">
+                      <span v-if="listingState !== 'active'" class="px-2 md:px-3 py-0.5 md:py-1 text-xs md:text-sm font-semibold rounded-full"
                           :class="{
                               'bg-yellow-100 text-yellow-800': listingState === 'onhold',
                               'bg-red-100 text-red-800': listingState === 'sold'
@@ -41,44 +41,42 @@
                   </div>
               </div>
 
-              <!-- <div class="md:flex-grow"></div> -->
-
               <!-- Action Buttons -->
-              <div class="space-y-3 mb-5 w-[85%] mx-auto md:w-full md:mx-0">
+              <div class="space-y-2 md:space-y-3 mb-4 md:mb-3 mx-auto w-[90%] md:w-[85%]">
                   <button v-if="isAuthenticated" @click="isOwner ? handleEditListing() : openContactModal()"
-                      class="w-full font-['Plus_Jakarta_Sans'] font-medium text-[20px] leading-none text-white px-4 py-3 rounded-lg hover:opacity-90 transition-opacity duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                      class="w-full font-['Plus_Jakarta_Sans'] font-medium text-[16px] md:text-[20px] leading-none text-white px-3 md:px-4 py-2.5 md:py-3 rounded-lg hover:opacity-90 transition-opacity duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                       style="background: linear-gradient(180deg, #71A1A4 0%, #568991 100%);"
                       :disabled="!isOwner && listingState === 'sold'">
                       {{ isOwner ? 'Éditer/Supprimer l\'annonce' : 'Contacter le vendeur' }}
                   </button>
 
                   <!-- Owner Actions -->
-                  <div v-if="isOwner" class="space-y-3">
+                  <div v-if="isOwner" class="space-y-2 md:space-y-3">
                       <button v-if="listingState !== 'sold'" @click="toggleListingState"
-                          class="w-full border border-gray-300 px-4 py-3 rounded-lg hover:bg-gray-50 transition-colors duration-200 font-medium">
+                          class="w-full border border-gray-300 px-3 md:px-4 py-2.5 md:py-3 rounded-lg hover:bg-gray-50 transition-colors duration-200 font-medium text-[15px] md:text-base">
                           {{ listingState === 'active' ? 'Marquer comme en attente' : 'Marquer comme actif' }}
                       </button>
 
                       <button v-if="listingState === 'sold'" @click="updateListingState('active')"
-                          class="w-full bg-green-600 text-white px-4 py-3 rounded-lg hover:bg-green-700 transition-colors duration-200 font-medium">
+                          class="w-full bg-green-600 text-white px-3 md:px-4 py-2.5 md:py-3 rounded-lg hover:bg-green-700 transition-colors duration-200 font-medium text-[15px] md:text-base">
                           Réactiver l'annonce
                       </button>
                       <button v-else @click="markAsSold"
-                          class="w-full bg-red-600 text-white px-4 py-3 rounded-lg hover:bg-red-700 transition-colors duration-200 font-medium">
+                          class="w-full bg-red-600 text-white px-3 md:px-4 py-2.5 md:py-3 rounded-lg hover:bg-red-700 transition-colors duration-200 font-medium text-[15px] md:text-base">
                           Marquer comme vendu
                       </button>
                   </div>
 
                   <!-- Login Button -->
                   <button v-else-if="!isAuthenticated" @click="redirectToLogin"
-                      class="w-full font-['Plus_Jakarta_Sans'] font-medium text-[20px] leading-none text-white px-4 py-3 rounded-lg hover:opacity-90 transition-opacity duration-200"
+                      class="w-full font-['Plus_Jakarta_Sans'] font-medium text-[16px] md:text-[20px] leading-none text-white px-3 md:px-4 py-2.5 md:py-3 rounded-lg hover:opacity-90 transition-opacity duration-200"
                       style="background: linear-gradient(180deg, #71A1A4 0%, #568991 100%);">
                       Connectez-vous afin de contacter le vendeur
                   </button>
               </div>
 
               <!-- Seller Info Section -->
-              <div class="py-4 bg-[#DDCDBA33] rounded-[0.5rem] mt-auto p-4 mb-5">
+              <div class="py-4 bg-[#DDCDBA33] rounded-[0.5rem] mt-auto md:mt-0 p-4 mb-5">
                   <div class="flex items-center">
                       <!-- Profile Picture Column -->
                       <div class="min-w-[60px] w-[60px] md:min-w-[70px] md:w-[70px] flex justify-center items-center mr-3">
@@ -163,9 +161,9 @@
           @close="closeCarousel" />
   </div>
 
-  <div v-else class="text-center py-8">
-      <p class="text-gray-600">Annonce introuvable ou indisponible.</p>
-      <button @click="goBack" class="text-indigo-600 underline">Retour</button>
+  <div v-else class="text-center py-5 md:py-8">
+      <p class="text-gray-600 text-sm md:text-base">Annonce introuvable ou indisponible.</p>
+      <button @click="goBack" class="text-indigo-600 underline text-sm md:text-base mt-2">Retour</button>
   </div>
 </template>
 

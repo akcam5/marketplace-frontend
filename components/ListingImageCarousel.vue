@@ -49,37 +49,37 @@
           <button
             v-if="images.length > 1 && currentSlide > 0"
             @click.stop="previousSlide"
-            class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition-colors"
+            class="absolute left-1.5 md:left-2 top-1/2 -translate-y-1/2 bg-black/50 text-white p-1.5 md:p-2 rounded-full hover:bg-black/70 transition-colors"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 md:h-6 md:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
             </svg>
           </button>
           <button
             v-if="images.length > 1 && currentSlide < images.length - 1"
             @click.stop="nextSlide"
-            class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition-colors"
+            class="absolute right-1.5 md:right-2 top-1/2 -translate-y-1/2 bg-black/50 text-white p-1.5 md:p-2 rounded-full hover:bg-black/70 transition-colors"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 md:h-6 md:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
             </svg>
           </button>
   
           <!-- Image Counter -->
-          <div class="absolute top-4 right-4 bg-black/50 text-white px-3 py-1 rounded-full text-sm">
+          <div class="absolute top-3 md:top-4 right-3 md:right-4 bg-black/50 text-white px-2 md:px-3 py-0.5 md:py-1 rounded-full text-xs md:text-sm">
             {{ currentSlide + 1 }} / {{ images.length }}
           </div>
         </div>
       </div>
   
       <!-- Thumbnails -->
-      <div class="flex justify-center mt-4 gap-2 px-4">
+      <div class="flex justify-center mt-3 md:mt-4 gap-1.5 md:gap-2 px-2 md:px-4">
         <img 
           v-for="(image, index) in images" 
           :key="index" 
           :src="image" 
           @click.stop="currentSlide = index"
-          class="w-28 h-28 object-cover rounded cursor-pointer transition-all duration-200"
+          class="thumbnail-image object-cover rounded cursor-pointer transition-all duration-200"
           :class="{ 
             'ring-2 ring-v2-teal ring-offset-2': currentSlide === index,
             'opacity-75 hover:opacity-100': currentSlide !== index,
@@ -164,16 +164,31 @@
   }
 
   .custom-image-container {
-    width: 361px;
-    height: 346px;
+    width: 320px;
+    height: 300px;
     max-width: 100%;
     margin: 0 auto;
   }
 
   @media (min-width: 768px) {
     .custom-image-container {
-      width: 610px;
-      height: 567px;
+      width: 550px;
+      height: 500px;
+    }
+  }
+
+  /* Thumbnails */
+  .thumbnail-image {
+    width: 22vw;
+    height: 22vw;
+    max-width: 90px;
+    max-height: 90px;
+  }
+
+  @media (min-width: 768px) {
+    .thumbnail-image {
+      width: 80px;
+      height: 80px;
     }
   }
   </style>
