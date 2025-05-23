@@ -8,15 +8,15 @@
 
     <div class="max-w-2xl mx-auto">
       <!-- Profile Header -->
-      <div class="bg-[#DDCDBA33] shadow-md rounded-lg overflow-hidden mb-6">
-        <div class="bg-gradient-to-r from-v2-teal to-transparent h-32"></div>
-        <div class="px-6 pb-6">
-          <div class="relative -mt-16 mb-4">
+      <div class="bg-[#DDCDBA33] shadow-md rounded-lg overflow-hidden mb-4 md:mb-6">
+        <div class="bg-gradient-to-r from-v2-teal to-transparent h-24 md:h-32"></div>
+        <div class="px-4 md:px-6 pb-4 md:pb-6">
+          <div class="relative -mt-14 md:-mt-16 mb-3 md:mb-4">
             <div class="relative">
               <!-- Show default user icon if no picture -->
               <div v-if="!profileImageUrl || profileImageUrl === ''" 
-                class="w-32 h-32 rounded-full border-4 border-white shadow-lg bg-gray-200 mx-auto flex items-center justify-center">
-                <svg class="w-20 h-20 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                class="w-28 h-28 md:w-32 md:h-32 rounded-full border-4 border-white shadow-lg bg-gray-200 mx-auto flex items-center justify-center">
+                <svg class="w-16 h-16 md:w-20 md:h-20 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                   xmlns="http://www.w3.org/2000/svg">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
@@ -26,12 +26,12 @@
               <img v-else
                 :src="profileImageUrl" 
                 alt="Photo de profil"
-                class="w-32 h-32 rounded-full border-4 border-white shadow-lg object-cover mx-auto"
+                class="w-28 h-28 md:w-32 md:h-32 rounded-full border-4 border-white shadow-lg object-cover mx-auto"
               >
               
               <!-- Image Actions Overlay -->
               <div 
-                class="absolute inset-0 w-32 h-32 mx-auto rounded-full bg-black bg-opacity-50 opacity-0 hover:opacity-100 flex items-center justify-center transition-opacity duration-200">
+                class="absolute inset-0 w-28 h-28 md:w-32 md:h-32 mx-auto rounded-full bg-black bg-opacity-50 opacity-0 hover:opacity-100 flex items-center justify-center transition-opacity duration-200">
                 <div class="flex flex-col items-center space-y-2">
                   <!-- Upload button -->
                   <button 
@@ -62,15 +62,15 @@
               @change="handleProfileImageUpload"
             >
           </div>
-          <h1 class="text-center text-2xl font-bold text-gray-900">{{ editedUser.name || 'Votre nom' }}</h1>
-          <p class="text-center text-gray-500">{{ editedUser.email }}</p>
+          <h1 class="text-center text-xl md:text-2xl font-bold text-gray-900">{{ editedUser.name || 'Votre nom' }}</h1>
+          <p class="text-center text-sm md:text-base text-gray-500">{{ editedUser.email }}</p>
           <!-- Added Seller Profile Link -->
-          <div class="text-center mt-3">
+          <div class="text-center mt-2 md:mt-3">
             <NuxtLink 
               :to="`/seller/${user._id}`"
-              class="inline-flex items-center text-v2-teal hover:text-v2-primary transition-colors"
+              class="inline-flex items-center text-sm md:text-base text-v2-teal hover:text-v2-primary transition-colors"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 md:h-5 md:w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
               </svg>
               Voir mon profil vendeur
@@ -81,62 +81,65 @@
 
       <!-- Profile Form -->
       <div class="bg-[#DDCDBA33] shadow-md rounded-lg overflow-hidden">
-        <div class="p-6 space-y-6">
-          <div v-for="(label, key) in userFields" :key="key" 
-            class="transition-all duration-200 hover:bg-gray-50 p-4 rounded-lg -mx-4">
-            <div class="flex items-center justify-between">
-              <div class="flex-grow">
-                <label :for="key" class="block text-sm font-medium text-gray-700">
-                  {{ label }}
-                </label>
-                <div class="mt-1 relative">
-                  <input
-                    v-if="editingField[key]"
-                    :id="key"
-                    v-model="tempEditValue[key]"
-                    type="text"
-                    class="shadow-sm focus:ring-2 focus:ring-v2-accent focus:border-v2-accent block w-full sm:text-sm border-gray-300 rounded-md"
-                  >
-                  <p v-else class="py-2 text-gray-900">{{ editedUser[key] || `Ajouter ${label.toLowerCase()}` }}</p>
+        <div class="p-4 md:p-6 space-y-3 md:space-y-4">
+          <!-- Grid layout for desktop -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+            <div v-for="(label, key) in userFields" :key="key" 
+              class="transition-all duration-200 hover:bg-gray-50 p-3 md:p-4 rounded-lg -mx-3 md:-mx-2">
+              <div class="flex items-center justify-between">
+                <div class="flex-grow">
+                  <label :for="key" class="block text-xs md:text-sm font-medium text-gray-700">
+                    {{ label }}
+                  </label>
+                  <div class="mt-1 relative">
+                    <input
+                      v-if="editingField[key]"
+                      :id="key"
+                      v-model="tempEditValue[key]"
+                      type="text"
+                      class="shadow-sm focus:ring-2 focus:ring-v2-accent focus:border-v2-accent block w-full text-xs md:text-sm border-gray-300 rounded-md py-1.5 md:py-2"
+                    >
+                    <p v-else class="py-1.5 md:py-2 text-xs md:text-sm text-gray-900">{{ editedUser[key] || `Ajouter ${label.toLowerCase()}` }}</p>
+                  </div>
                 </div>
-              </div>
-              <div class="ml-4 flex-shrink-0">
-                <button
-                  v-if="!editingField[key]"
-                  @click="startEdit(key)"
-                  class="text-v2-accent hover:text-v2-primary p-2 rounded-full hover:bg-v2-accent hover:bg-opacity-10 transition-colors">
-                  <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                    <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
-                  </svg>
-                </button>
-                <div v-else class="flex space-x-2">
+                <div class="ml-2 md:ml-4 flex-shrink-0">
                   <button
-                    @click="confirmEdit(key)"
-                    class="text-v2-success hover:text-green-800 p-2 rounded-full hover:bg-v2-success hover:bg-opacity-10 transition-colors">
-                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                    v-if="!editingField[key]"
+                    @click="startEdit(key)"
+                    class="text-v2-accent hover:text-v2-primary p-1.5 md:p-2 rounded-full hover:bg-v2-accent hover:bg-opacity-10 transition-colors">
+                    <svg class="h-4 w-4 md:h-5 md:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                      <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
                     </svg>
                   </button>
-                  <button
-                    @click="cancelEdit(key)"
-                    class="text-red-500 hover:text-red-700 p-2 rounded-full hover:bg-red-100 transition-colors">
-                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                      <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
-                    </svg>
-                  </button>
+                  <div v-else class="flex space-x-1 md:space-x-2">
+                    <button
+                      @click="confirmEdit(key)"
+                      class="text-v2-success hover:text-green-800 p-1.5 md:p-2 rounded-full hover:bg-v2-success hover:bg-opacity-10 transition-colors">
+                      <svg class="h-4 w-4 md:h-5 md:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                      </svg>
+                    </button>
+                    <button
+                      @click="cancelEdit(key)"
+                      class="text-red-500 hover:text-red-700 p-1.5 md:p-2 rounded-full hover:bg-red-100 transition-colors">
+                      <svg class="h-4 w-4 md:h-5 md:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                      </svg>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Save Button -->
-          <div class="pt-4">
+          <div class="pt-3 md:pt-4 md:col-span-2">
             <button
               @click="updateProfile"
               :disabled="isUpdating || (!hasChanges && !newProfileImage)"
               style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
-              class="w-full flex justify-center items-center px-4 py-3 border border-transparent text-sm font-medium rounded text-white hover:shadow-md hover:translate-y-[-2px] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
-              <svg v-if="isUpdating" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              class="w-full flex justify-center items-center px-4 py-2.5 md:py-3 border border-transparent text-xs md:text-sm font-medium rounded text-white hover:shadow-md hover:translate-y-[-2px] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+              <svg v-if="isUpdating" class="animate-spin -ml-1 mr-2 md:mr-3 h-4 w-4 md:h-5 md:w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
               </svg>
