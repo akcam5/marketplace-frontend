@@ -89,7 +89,6 @@
             <ul class="space-y-1.5 md:space-y-3">
               <li><NuxtLink to="/faq" class="text-sm md:text-base text-gray-600 hover:text-v2-teal">FAQ</NuxtLink></li>
               <li><NuxtLink to="/seller-guide" class="text-sm md:text-base text-gray-600 hover:text-v2-teal">Guide pour les vendeurs</NuxtLink></li>
-              <li><NuxtLink to="/refund-policy" class="text-sm md:text-base text-gray-600 hover:text-v2-teal">Politique de remboursement</NuxtLink></li>
             </ul>
           </div>
         </div>
@@ -158,7 +157,6 @@
           <ul class="space-y-3 text-base">
             <li><NuxtLink to="/faq" class="text-gray-600 hover:text-v2-teal">FAQ</NuxtLink></li>
             <li><NuxtLink to="/seller-guide" class="text-gray-600 hover:text-v2-teal">Guide pour les vendeurs</NuxtLink></li>
-            <li><NuxtLink to="/refund-policy" class="text-gray-600 hover:text-v2-teal">Politique de remboursement</NuxtLink></li>
           </ul>
         </div>
 
