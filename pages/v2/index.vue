@@ -47,4 +47,11 @@ definePageMeta({
 .fade-leave-from {
   opacity: 1;
 }
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .w-full > div {
+    width: 95%;
+  }
+}
 </style>

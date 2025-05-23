@@ -1,10 +1,10 @@
 <template>
-  <section class="py-4 md:py-6 full-width-container">
+  <section class="py-2 md:py-6 full-width-container">
     <div class="content-wrapper">
       <!-- Section title -->
-      <div class="flex items-center justify-between mb-6">
-        <h2 class="text-2xl font-bold">Achetez par <span class="text-[#94B0B3]">catégorie</span></h2>
-        <NuxtLink to="/categories" class="text-[#94B0B3] text-base underline">
+      <div class="flex items-center justify-between mb-4 md:mb-6">
+        <h2 class="text-lg md:text-2xl font-bold">Achetez par <span class="text-[#94B0B3]">catégorie</span></h2>
+        <NuxtLink to="/categories" class="text-[#94B0B3] text-sm md:text-base underline">
           Voir tout
         </NuxtLink>
       </div>
@@ -25,13 +25,13 @@
             @touchmove.passive="onDrag"
             @touchend.passive="stopDrag"
           >
-            <div class="relative flex gap-6 min-w-max pt-2 pb-4 slider-inner">
+            <div class="relative flex gap-0 md:gap-6 min-w-max pt-2 pb-4 slider-inner">
               <div v-for="category in categories" :key="category.name" class="category-card" :class="{ 'last-card': isLastCard(category) }">
                 <NuxtLink :to="'/listings?category=' + category.name" class="flex flex-col items-center justify-center tap-highlight-transparent">
-                  <div class="category-icon-container w-[120px] h-[120px] mb-3 flex items-center justify-center">
-                    <component :is="getCategoryTablerIcon(category.name)" class="w-12 h-12 text-gray-800 stroke-[1.25]" />
+                  <div class="category-icon-container w-[90px] md:w-[120px] h-[90px] md:h-[120px] mb-2 md:mb-3 flex items-center justify-center">
+                    <component :is="getCategoryTablerIcon(category.name)" class="w-8 md:w-12 h-8 md:h-12 text-gray-800 stroke-[1.25]" />
                   </div>
-                  <span class="text-sm text-center text-gray-700 w-[120px]">{{ category.name }}</span>
+                  <span class="text-xs md:text-sm text-center text-gray-700 w-[90px] md:w-[120px]">{{ category.name }}</span>
                 </NuxtLink>
               </div>
               <!-- Spacer element to ensure proper right padding that's screen width dependent -->
@@ -304,6 +304,18 @@ onMounted(() => {
 @media (max-width: 768px) {
   .full-width-slider {
     padding-left: 15px; /* Smaller padding on mobile */
+  }
+  
+  .category-card {
+    min-width: 90px;
+  }
+  
+  .category-icon-container {
+    border-radius: 15px;
+  }
+  
+  .category-icon-container::before {
+    border-radius: 15px;
   }
 }
 

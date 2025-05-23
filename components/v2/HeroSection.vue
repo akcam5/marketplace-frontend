@@ -1,32 +1,32 @@
 <template>
-  <div class="py-4 md:py-8">
-    <div class="relative bg-gradient-to-b from-[#A78675] to-[#DDCDBA] rounded-[20px] overflow-hidden h-[400px] md:h-[566px]">
+  <div class="py-2 md:py-8">
+    <div class="relative bg-gradient-to-b from-[#A78675] to-[#DDCDBA] rounded-[20px] overflow-hidden h-[280px] md:h-[566px]">
       <!-- Background Text -->
       <div class="absolute inset-0 pointer-events-none select-none">
-        <span class="text-[4rem] sm:text-[6rem] md:text-[10rem] font-bold absolute bottom-[-0.5rem] sm:bottom-[-1rem] md:bottom-[-2rem] left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#DDCDBA] to-[#A78675] text-transparent bg-clip-text tracking-[0.15em]">KADEEL</span>
+        <span class="text-[2.5rem] sm:text-[4rem] md:text-[10rem] font-bold absolute bottom-[-0.3rem] sm:bottom-[-0.8rem] md:bottom-[-2rem] left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#DDCDBA] to-[#A78675] text-transparent bg-clip-text tracking-[0.15em]">KADEEL</span>
       </div>
 
-      <div class="w-full h-full px-4 md:px-8 py-4 md:py-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 h-full items-center">
+      <div class="w-full h-full px-3 md:px-8 py-3 md:py-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-8 h-full items-center">
           <!-- Text Content -->
-          <div class="space-y-4 md:space-y-8 z-10">
-            <h1 class="text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
+          <div class="space-y-2 md:space-y-8 z-10">
+            <h1 class="text-xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
               {{ slides[currentSlideIndex].title }}
             </h1>
-            <p class="text-base md:text-xl text-white/90">
+            <p class="text-sm md:text-xl text-white/90">
               {{ slides[currentSlideIndex].description }}
             </p>
-            <div class="flex flex-wrap gap-3 md:gap-4">
+            <div class="flex flex-wrap gap-2 md:gap-4">
               <NuxtLink 
                 to="/nouveautes" 
-                class="px-5 py-2.5 border border-v2-teal rounded-md text-base font-medium text-gray-700 transition-all duration-200 hover-connexion" 
+                class="px-3 py-1.5 md:px-5 md:py-2.5 border border-v2-teal rounded-md text-sm md:text-base font-medium text-gray-700 transition-all duration-200 hover-connexion" 
                 style="background: white; box-shadow: 0px 4px 4px 0px #00000040;"
               >
                 Voir les Nouveautés
               </NuxtLink>
               <NuxtLink 
                 to="/create-listing" 
-                class="px-5 py-2.5 border-0 rounded-md text-base font-medium text-white relative transition-all duration-200 hover-inscription" 
+                class="px-3 py-1.5 md:px-5 md:py-2.5 border-0 rounded-md text-sm md:text-base font-medium text-white relative transition-all duration-200 hover-inscription" 
                 style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0px 4px 4px 0px #00000040; transform: translateY(-1px);"
               >
                 Vendre sur Kadeel
@@ -34,7 +34,7 @@
             </div>
 
             <!-- Slideshow Navigation -->
-            <div class="flex items-center gap-2 mt-4 md:mt-8">
+            <div class="flex items-center gap-2 mt-2 md:mt-8">
               <button 
                 v-for="(_, index) in slides" 
                 :key="index"
@@ -43,8 +43,8 @@
               >
                 <div
                   :class="[
-                    'h-1.5 md:h-2 rounded-full transition-all duration-300',
-                    currentSlideIndex === index ? 'w-3 md:w-4 bg-white' : 'w-1.5 md:w-2 bg-white/50'
+                    'h-1 md:h-2 rounded-full transition-all duration-300',
+                    currentSlideIndex === index ? 'w-2 md:w-4 bg-white' : 'w-1 md:w-2 bg-white/50'
                   ]"
                 ></div>
               </button>
@@ -71,7 +71,7 @@
           </div>
           
           <!-- Image for Mobile -->
-          <div class="md:hidden absolute bottom-4 right-4 z-10 w-[130px]">
+          <div class="md:hidden absolute bottom-2 right-2 z-10 w-[100px]">
             <TransitionGroup 
               name="slide" 
               tag="div"
@@ -83,7 +83,7 @@
                 :src="slide.image"
                 :alt="slide.title"
                 v-show="currentSlideIndex === index"
-                class="w-full h-[100px] object-cover rounded-lg"
+                class="w-full h-[75px] object-cover rounded-lg"
                 style="box-shadow: 10px 0px 30px 0px #0000004D;"
               />
             </TransitionGroup>

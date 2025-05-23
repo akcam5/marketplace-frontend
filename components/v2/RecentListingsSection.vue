@@ -1,9 +1,9 @@
 <template>
-  <div class="my-12 full-width-container">
+  <div class="my-6 md:my-12 full-width-container">
     <div class="content-wrapper">
-      <div class="flex items-center justify-between mb-6">
-        <h2 class="section-title">Les tendances <span class="section-title-highlight">du moment !</span></h2>
-        <a href="#" class="section-link text-[#94B0B3] text-base underline">Voir tout</a>
+      <div class="flex items-center justify-between mb-4 md:mb-6">
+        <h2 class="section-title text-lg md:text-2xl font-bold">Les tendances <span class="section-title-highlight text-[#94B0B3]">du moment !</span></h2>
+        <a href="#" class="section-link text-[#94B0B3] text-sm md:text-base underline">Voir tout</a>
       </div>
 
       <div v-if="isLoading" class="text-center py-8">
@@ -25,11 +25,14 @@
             @touchmove.passive="onDrag"
             @touchend.passive="stopDrag"
           >
-            <div class="relative flex gap-4 md:gap-6 min-w-max pt-2 pb-4 slider-inner">
+            <div class="relative flex gap-3 md:gap-6 min-w-max pt-2 pb-4 slider-inner">
               <div 
                 v-for="listing in recentListings" 
                 :key="listing._id" 
-                class="product-card"
+                class="product-card cursor-pointer"
+                @click="handleCardClick(listing._id, $event)"
+                @mousedown="handleCardMouseDown"
+                @touchstart="handleCardTouchStart"
               >
                 <div class="image-container">
                   <img 
@@ -41,8 +44,8 @@
                 
                 <div class="contact-button-container">
                   <div 
-                    class="contact-button flex items-center justify-center text-white my-4"
-                    @click="navigateToListing(listing._id)"
+                    class="contact-button flex items-center justify-center text-white my-2 md:my-4"
+                    @click.stop="navigateToListing(listing._id)"
                   >
                     Contactez le vendeur
                   </div>
@@ -51,11 +54,11 @@
                 <div class="product-info">
                   <div class="flex justify-between items-start">
                     <div>
-                      <h3 class="font-bold text-lg line-clamp-1">{{ listing.title }}</h3>
-                      <p class="text-sm text-gray-600 line-clamp-2">{{ listing.description }}</p>
+                      <h3 class="font-bold text-sm md:text-lg line-clamp-1">{{ listing.title }}</h3>
+                      <p class="text-xs md:text-sm text-gray-600 line-clamp-2">{{ listing.description }}</p>
                     </div>
                     <div class="text-right">
-                      <p class="font-bold">{{ formatPrice(listing.price) }} FG</p>
+                      <p class="font-bold text-sm md:text-base">{{ formatPrice(listing.price) }} FG</p>
                     </div>
                   </div>
                 </div>
@@ -124,6 +127,41 @@ const indicatorPosition = ref(0) // Default position as percentage
 const isDragging = ref(false)
 const startX = ref(0)
 const scrollLeft = ref(0)
+const cardClickStartTime = ref(0)
+const cardClickStartX = ref(0)
+const cardClickStartY = ref(0)
+
+// Handle card mouse down to track potential drag vs click
+const handleCardMouseDown = (e) => {
+  cardClickStartTime.value = Date.now()
+  cardClickStartX.value = e.clientX
+  cardClickStartY.value = e.clientY
+}
+
+// Handle card touch start to track potential drag vs click
+const handleCardTouchStart = (e) => {
+  cardClickStartTime.value = Date.now()
+  cardClickStartX.value = e.touches[0].clientX
+  cardClickStartY.value = e.touches[0].clientY
+}
+
+// Handle card click - only navigate if it wasn't a drag
+const handleCardClick = (listingId, e) => {
+  const clickDuration = Date.now() - cardClickStartTime.value
+  
+  // Get current position (handle both mouse and touch events)
+  const currentX = e.clientX || (e.touches && e.touches[0] ? e.touches[0].clientX : cardClickStartX.value)
+  const currentY = e.clientY || (e.touches && e.touches[0] ? e.touches[0].clientY : cardClickStartY.value)
+  
+  const deltaX = Math.abs(currentX - cardClickStartX.value)
+  const deltaY = Math.abs(currentY - cardClickStartY.value)
+  
+  // If the click was quick and didn't move much, treat it as a click
+  // Otherwise, it was likely a drag operation
+  if (clickDuration < 300 && deltaX < 10 && deltaY < 10) {
+    navigateToListing(listingId)
+  }
+}
 
 // Start the drag operation for content
 const startDrag = (e) => {
@@ -330,6 +368,17 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   user-select: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: none;
+  box-shadow: none;
+  border-radius: none;
+}
+
+.product-card:hover .product-image {
+  transform: translateY(-3px) scale(1.02);
 }
 
 .image-container {
@@ -342,6 +391,11 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   padding: 20px;
+  transition: background-color 0.2s ease;
+}
+
+.product-card:hover .image-container {
+  background: #EDE9E5;
 }
 
 .product-image {
@@ -352,10 +406,6 @@ onUnmounted(() => {
   object-fit: contain;
   border-radius: 12px;
   transition: transform 0.3s ease;
-}
-
-.product-card:hover .product-image {
-  transform: scale(1.05);
 }
 
 .contact-button {
@@ -406,30 +456,43 @@ onUnmounted(() => {
   }
   
   .product-card {
-    width: 187px;
+    width: 160px;
+  }
+  
+  .product-card:hover {
+    transform: none; /* Disable hover transform on mobile */
+    box-shadow: none; /* Disable hover shadow on mobile */
+  }
+  
+  .product-card:active {
+    transform: scale(0.98); /* Add touch feedback */
   }
   
   .image-container {
-    height: 205px;
-    border-radius: 20px;
-    padding: 10px;
+    height: 170px;
+    border-radius: 15px;
+    padding: 8px;
+  }
+  
+  .product-card:hover .image-container {
+    background: #F0EDE9; /* Keep original background on mobile */
   }
   
   .contact-button-container {
     justify-content: flex-start;
-    margin: 10px 0;
+    margin: 8px 0;
   }
   
   .contact-button {
-    width: 187px;
-    height: 42px;
+    width: 160px;
+    height: 36px;
     margin: 0;
-    border-radius: 10px;
+    border-radius: 8px;
     margin-left: 0;
     margin-right: 0;
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-weight: 500;
-    font-size: 14px;
+    font-size: 12px;
     line-height: 100%;
     letter-spacing: 0;
     text-align: center;
@@ -437,20 +500,22 @@ onUnmounted(() => {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-top: 10px;
-    margin-bottom: 8px;
+    margin-top: 8px;
+    margin-bottom: 6px;
   }
   
   .product-info {
-    padding-top: 4px;
+    padding-top: 3px;
   }
   
   .product-info h3 {
-    font-size: 0.9rem;
+    font-size: 0.8rem;
+    line-height: 1.1;
   }
   
   .product-info p {
-    font-size: 0.7rem;
+    font-size: 0.65rem;
+    line-height: 1.2;
   }
   
   .product-image {
@@ -473,7 +538,7 @@ onUnmounted(() => {
   }
   
   .section-link {
-    font-size: 16px;
+    font-size: 14px;
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-weight: 400;
     line-height: 100%;
