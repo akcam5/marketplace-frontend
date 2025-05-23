@@ -16,7 +16,7 @@
             <h3 class="font-['Plus_Jakarta_Sans'] font-bold text-[40px] leading-[100%] tracking-[0%]">
               <span class="text-[#94B0B3]">Publiez</span>, 
               <span class="text-[#94B0B3]">vendez</span> et 
-              <span class="text-black">achetez</span> 
+              <span class="text-black">achetez </span> 
               <span class="text-black">en toute simplicité sur une plateforme moderne et sécurisée.</span>
             </h3>
           </div>
