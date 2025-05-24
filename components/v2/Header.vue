@@ -145,7 +145,7 @@
           <NuxtLink to="/create-listing" class="text-base font-medium text-gray-700 hover:text-v2-teal">
             Vendre un produit
           </NuxtLink>
-          <NuxtLink to="/faq" class="text-base font-medium text-gray-700 hover:text-v2-teal">
+          <NuxtLink to="/about" class="text-base font-medium text-gray-700 hover:text-v2-teal">
             À propos
           </NuxtLink>
         </div>
@@ -230,7 +230,7 @@
           <NuxtLink to="/create-listing" class="text-center text-sm font-medium text-gray-700 hover:text-v2-teal py-1" @click="closeMobileMenu">
             Vendre un produit
           </NuxtLink>
-          <NuxtLink to="/faq" class="text-center text-sm font-medium text-gray-700 hover:text-v2-teal py-1" @click="closeMobileMenu">
+          <NuxtLink to="/about" class="text-center text-sm font-medium text-gray-700 hover:text-v2-teal py-1" @click="closeMobileMenu">
             À propos
           </NuxtLink>
           
