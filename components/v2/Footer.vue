@@ -79,7 +79,7 @@
             <h3 class="text-lg md:text-xl font-medium text-v2-teal mb-2 md:mb-4">Liens utiles</h3>
             <ul class="space-y-1.5 md:space-y-3">
               <li><NuxtLink to="/" class="text-sm md:text-base text-gray-600 hover:text-v2-teal">Accueil</NuxtLink></li>
-              <li><NuxtLink to="/products" class="text-sm md:text-base text-gray-600 hover:text-v2-teal">Produits & services</NuxtLink></li>
+              <li><NuxtLink to="/listings" class="text-sm md:text-base text-gray-600 hover:text-v2-teal">Produits & services</NuxtLink></li>
               <li><NuxtLink to="/create-listing" class="text-sm md:text-base text-gray-600 hover:text-v2-teal">Vendre sur Kadeel</NuxtLink></li>
             </ul>
           </div>
@@ -147,7 +147,7 @@
           <h3 class="text-xl font-medium text-v2-teal mb-4">Liens utiles</h3>
           <ul class="space-y-3 text-base">
             <li><NuxtLink to="/" class="text-gray-600 hover:text-v2-teal">Accueil</NuxtLink></li>
-            <li><NuxtLink to="/products" class="text-gray-600 hover:text-v2-teal">Produits & services</NuxtLink></li>
+            <li><NuxtLink to="/listings" class="text-gray-600 hover:text-v2-teal">Produits & services</NuxtLink></li>
             <li><NuxtLink to="/create-listing" class="text-gray-600 hover:text-v2-teal">Vendre sur Kadeel</NuxtLink></li>
           </ul>
         </div>
