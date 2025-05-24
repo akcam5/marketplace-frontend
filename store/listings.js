@@ -10,19 +10,61 @@ export const useListingsStore = defineStore('listings', () => {
   const featuredListings = ref([])
   const isLoading = ref(true)
   const error = ref(null)
+  
+  // Pagination state
+  const pagination = ref({
+    currentPage: 1,
+    totalPages: 1,
+    totalCount: 0,
+    hasNextPage: false,
+    hasPrevPage: false,
+    limit: 0
+  })
+  const currentSortBy = ref('recent')
 
   const { get, post, put, delete:del } = useApi()
 
+  // Helper function to handle API response format
+  const handleListingsResponse = (data) => {
+    if (data && typeof data === 'object' && data.listings) {
+      // Paginated response format
+      listings.value = data.listings
+      pagination.value = data.pagination
+      currentSortBy.value = data.sortBy || 'recent'
+    } else if (Array.isArray(data)) {
+      // Legacy response format (array of listings)
+      listings.value = data
+      // Reset pagination for non-paginated responses
+      pagination.value = {
+        currentPage: 1,
+        totalPages: 1,
+        totalCount: data.length,
+        hasNextPage: false,
+        hasPrevPage: false,
+        limit: 0
+      }
+    } else {
+      listings.value = []
+    }
+  }
+
   // Actions
-  const fetchListings = async () => {
+  const fetchListings = async (options = {}) => {
     isLoading.value = true
     error.value = null
     
     try {
-      const { data, error: apiError } = await get('/listings')
+      const params = {}
+      
+      // Add pagination parameters if specified
+      if (options.page) params.page = options.page
+      if (options.limit) params.limit = options.limit
+      if (options.sortBy) params.sortBy = options.sortBy
+      
+      const { data, error: apiError } = await get('/listings', { params })
       if (apiError.value) throw apiError.value
       
-      listings.value = data.value
+      handleListingsResponse(data.value)
     } catch (err) {
       console.error('Failed to fetch listings:', err)
       error.value = err.message || 'Une erreur est survenue lors du chargement des annonces.'
@@ -31,14 +73,22 @@ export const useListingsStore = defineStore('listings', () => {
     }
   }
 
-  const searchListings = async (searchParams) => {
+  const searchListings = async (searchParams, options = {}) => {
     isLoading.value = true
     error.value = null
     
     try {
-      const { data, error: apiError } = await get('/listings/search', { params: searchParams})
+      const params = { ...searchParams }
+      
+      // Add pagination parameters if specified
+      if (options.page) params.page = options.page
+      if (options.limit) params.limit = options.limit
+      if (options.sortBy) params.sortBy = options.sortBy
+      
+      const { data, error: apiError } = await get('/listings/search', { params })
       if (apiError.value) throw apiError.value
-      listings.value = data.value
+      
+      handleListingsResponse(data.value)
     } catch (err) {
       console.error('Failed to search listings:', err)
       error.value = err.message || 'Une erreur est survenue lors de la recherche.'
@@ -47,22 +97,27 @@ export const useListingsStore = defineStore('listings', () => {
     }
   }
 
-  const fetchListingsByCategory = async (category) => {
+  const fetchListingsByCategory = async (category, options = {}) => {
     isLoading.value = true
     error.value = null
     
     try {
       // If no category is selected, fetch all listings
       if (!category) {
-        return await fetchListings()
+        return await fetchListings(options)
       }
 
-      const { data, error: apiError } = await get('/listings/search', { 
-        params: { mainCategory: category } 
-      })
+      const params = { mainCategory: category }
+      
+      // Add pagination parameters if specified
+      if (options.page) params.page = options.page
+      if (options.limit) params.limit = options.limit
+      if (options.sortBy) params.sortBy = options.sortBy
+      
+      const { data, error: apiError } = await get('/listings/search', { params })
       if (apiError.value) throw apiError.value
       
-      listings.value = data.value
+      handleListingsResponse(data.value)
     } catch (err) {
       console.error('Erreur lors du chargement des annonces par catégorie:', err)
       error.value = err.message || 'Une erreur est survenue lors du filtrage par catégorie.'
@@ -191,6 +246,8 @@ export const useListingsStore = defineStore('listings', () => {
     featuredListings,
     isLoading,
     error,
+    pagination,
+    currentSortBy,
     
     // Actions
     fetchListings,
