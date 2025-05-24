@@ -112,7 +112,7 @@
           <!-- Call to Action -->
           <div class="text-center">
             <NuxtLink 
-              to="/v2/signup" 
+              to="/signup" 
               class="inline-flex items-center px-8 py-4 bg-v2-teal text-white font-medium rounded-lg hover:bg-v2-teal-dark transition-colors duration-200 shadow-lg"
               style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
             >
