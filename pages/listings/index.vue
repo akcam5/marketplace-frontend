@@ -638,9 +638,10 @@ onNuxtReady(async () => {
   const options = getPaginationOptions()
   
   if (route.query.category) {
-    selectedCategory.value = route.query.category
-    searchParams.value.category = route.query.category
-    await fetchListingsByCategory(route.query.category, options)
+    const decodedCategory = decodeURIComponent(route.query.category)
+    selectedCategory.value = decodedCategory
+    searchParams.value.category = decodedCategory
+    await fetchListingsByCategory(decodedCategory, options)
   } else {
     await fetchListings(options)
   }

@@ -3,7 +3,7 @@
     <div class="content-wrapper">
       <div class="flex items-center justify-between mb-4 md:mb-6">
         <h2 class="section-title text-lg md:text-2xl font-bold">Les tendances <span class="section-title-highlight text-[#94B0B3]">du moment !</span></h2>
-        <a href="#" class="section-link text-[#94B0B3] text-sm md:text-base underline">Voir tout</a>
+        <NuxtLink to="/listings" class="section-link text-[#94B0B3] text-sm md:text-base underline">Voir tout</NuxtLink>
       </div>
 
       <div v-if="isLoading" class="text-center py-8">

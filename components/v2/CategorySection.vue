@@ -4,7 +4,7 @@
       <!-- Section title -->
       <div class="flex items-center justify-between mb-4 md:mb-6">
         <h2 class="text-lg md:text-2xl font-bold">Achetez par <span class="text-[#94B0B3]">catégorie</span></h2>
-        <NuxtLink to="/categories" class="text-[#94B0B3] text-sm md:text-base underline">
+        <NuxtLink to="/listings" class="text-[#94B0B3] text-sm md:text-base underline">
           Voir tout
         </NuxtLink>
       </div>
@@ -27,7 +27,7 @@
           >
             <div class="relative flex gap-0 md:gap-6 min-w-max pt-2 pb-4 slider-inner">
               <div v-for="category in categories" :key="category.name" class="category-card" :class="{ 'last-card': isLastCard(category) }">
-                <NuxtLink :to="'/listings?category=' + category.name" class="flex flex-col items-center justify-center tap-highlight-transparent">
+                <NuxtLink :to="'/listings?category=' + encodeURIComponent(category.name)" class="flex flex-col items-center justify-center tap-highlight-transparent">
                   <div class="category-icon-container w-[90px] md:w-[120px] h-[90px] md:h-[120px] mb-2 md:mb-3 flex items-center justify-center">
                     <component :is="getCategoryTablerIcon(category.name)" class="w-8 md:w-12 h-8 md:h-12 text-gray-800 stroke-[1.25]" />
                   </div>
