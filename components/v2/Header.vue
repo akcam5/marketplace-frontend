@@ -148,6 +148,9 @@
           <NuxtLink to="/about" class="text-base font-medium text-gray-700 hover:text-v2-teal">
             À propos
           </NuxtLink>
+          <NuxtLink to="/jobs" class="text-base font-medium text-gray-700 hover:text-v2-teal">
+            Kadeel Jobs
+          </NuxtLink>
         </div>
         
         <!-- Chat Icon (Desktop) -->
@@ -233,7 +236,9 @@
           <NuxtLink to="/about" class="text-center text-sm font-medium text-gray-700 hover:text-v2-teal py-1" @click="closeMobileMenu">
             À propos
           </NuxtLink>
-          
+          <NuxtLink to="/jobs" class="text-center text-sm font-medium text-gray-700 hover:text-v2-teal py-1" @click="closeMobileMenu">
+            Kadeel Jobs
+          </NuxtLink>
           <!-- Mobile User Profile or Login/Signup Buttons -->
           <div v-if="isAuthenticated" class="flex flex-col space-y-1.5 pt-1.5">
             <NuxtLink to="/profile" 
