@@ -9,17 +9,21 @@
         </NuxtLink>
 
         <!-- Desktop Search Bar (hidden on mobile) -->
-        <div class="hidden md:flex flex-1 max-w-xl ml-6 mr-auto">
+        <div class="hidden md:flex flex-1 max-w-sm lg:max-w-md xl:max-w-lg ml-4 lg:ml-6 mr-4 lg:mr-auto">
           <div class="relative w-full">
             <input
+              v-model="searchQuery"
               type="text"
               placeholder="Qu'est-ce que tu cherches ?"
               class="w-full pl-5 pr-14 py-3.5 rounded-[12px] border border-v2-teal focus:ring-v2-teal-shadow focus:border-v2-teal-shadow bg-white text-base"
+              @keyup.enter="handleSearch"
             />
-            <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
+            <div class="absolute inset-y-0 right-0 pr-4 flex items-center">
+              <button @click="handleSearch" class="p-1 hover:bg-gray-100 rounded-full transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-400 hover:text-v2-teal transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </button>
             </div>
           </div>
         </div>
@@ -135,13 +139,13 @@
           <NuxtLink to="/" class="text-base font-medium text-gray-700 hover:text-v2-teal">
             Accueil
           </NuxtLink>
-          <NuxtLink to="/products" class="text-base font-medium text-gray-700 hover:text-v2-teal">
+          <NuxtLink to="/listings" class="text-base font-medium text-gray-700 hover:text-v2-teal">
             Produits & Services
           </NuxtLink>
           <NuxtLink to="/create-listing" class="text-base font-medium text-gray-700 hover:text-v2-teal">
             Vendre un produit
           </NuxtLink>
-          <NuxtLink to="/about" class="text-base font-medium text-gray-700 hover:text-v2-teal">
+          <NuxtLink to="/faq" class="text-base font-medium text-gray-700 hover:text-v2-teal">
             À propos
           </NuxtLink>
         </div>
@@ -163,14 +167,18 @@
       <div class="md:hidden pb-2">
         <div class="relative w-full">
           <input
+            v-model="mobileSearchQuery"
             type="text"
             placeholder="Qu'est-ce que tu cherches ?"
             class="w-full pl-4 pr-10 py-2 rounded-[10px] border border-gray-300 focus:ring-v2-teal-shadow focus:border-v2-teal-shadow text-gray-500 text-sm"
+            @keyup.enter="handleMobileSearch"
           />
-          <div class="absolute inset-y-0 right-3 flex items-center pointer-events-none">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
+          <div class="absolute inset-y-0 right-3 flex items-center">
+            <button @click="handleMobileSearch" class="p-1 hover:bg-gray-100 rounded-full transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 hover:text-v2-teal transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </button>
           </div>
         </div>
       </div>
@@ -216,13 +224,13 @@
           <NuxtLink to="/" class="text-center text-sm font-medium text-gray-700 hover:text-v2-teal py-1" @click="closeMobileMenu">
             Accueil
           </NuxtLink>
-          <NuxtLink to="/products" class="text-center text-sm font-medium text-gray-700 hover:text-v2-teal py-1" @click="closeMobileMenu">
+          <NuxtLink to="/listings" class="text-center text-sm font-medium text-gray-700 hover:text-v2-teal py-1" @click="closeMobileMenu">
             Produits & Services
           </NuxtLink>
           <NuxtLink to="/create-listing" class="text-center text-sm font-medium text-gray-700 hover:text-v2-teal py-1" @click="closeMobileMenu">
             Vendre un produit
           </NuxtLink>
-          <NuxtLink to="/about" class="text-center text-sm font-medium text-gray-700 hover:text-v2-teal py-1" @click="closeMobileMenu">
+          <NuxtLink to="/faq" class="text-center text-sm font-medium text-gray-700 hover:text-v2-teal py-1" @click="closeMobileMenu">
             À propos
           </NuxtLink>
           
@@ -280,6 +288,10 @@ import { storeToRefs } from 'pinia';
 // Mobile menu state
 const mobileMenuOpen = ref(false);
 const route = useRoute();
+
+// Search state
+const searchQuery = ref('');
+const mobileSearchQuery = ref('');
 
 // User authentication state from auth store
 const authStore = useAuthStore();
@@ -396,6 +408,20 @@ const logout = async () => {
   closeUserDropdown();
   closeMobileMenu();
   navigateTo('/');
+};
+
+// Search functions
+const handleSearch = () => {
+  if (searchQuery.value.trim()) {
+    navigateTo(`/listings?search=${encodeURIComponent(searchQuery.value.trim())}`);
+  }
+};
+
+const handleMobileSearch = () => {
+  if (mobileSearchQuery.value.trim()) {
+    navigateTo(`/listings?search=${encodeURIComponent(mobileSearchQuery.value.trim())}`);
+    closeMobileMenu(); // Close mobile menu after search
+  }
 };
 
 // Close menu when route changes

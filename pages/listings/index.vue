@@ -516,6 +516,23 @@ const handleSearch = async () => {
   const options = getPaginationOptions()
   options.page = 1 // Reset to first page on search
   
+  // Update URL with search parameter
+  const router = useRouter()
+  const route = useRoute()
+  
+  if (searchParams.value.keyword) {
+    // Add search parameter to URL and remove category if present
+    const newQuery = { ...route.query }
+    newQuery.search = searchParams.value.keyword
+    delete newQuery.category
+    await router.replace({ query: newQuery })
+  } else {
+    // Remove search parameter from URL if search is empty
+    const newQuery = { ...route.query }
+    delete newQuery.search
+    await router.replace({ query: newQuery })
+  }
+  
   // If we have search parameters, use search endpoint
   if (searchParams.value.keyword || searchParams.value.minPrice || searchParams.value.maxPrice) {
     await searchListings(searchParams.value, options)
@@ -625,7 +642,7 @@ const clearFilters = async () => {
   options.page = 1
   await fetchListings(options)
   
-  // Update URL to remove category parameter
+  // Update URL to remove all query parameters
   const router = useRouter()
   await router.replace({ query: {} })
 }
@@ -637,7 +654,12 @@ onNuxtReady(async () => {
   const router = useRouter()
   const options = getPaginationOptions()
   
-  if (route.query.category) {
+  // Check for search query parameter from header search
+  if (route.query.search) {
+    const decodedSearch = decodeURIComponent(route.query.search)
+    searchParams.value.keyword = decodedSearch
+    await searchListings(searchParams.value, options)
+  } else if (route.query.category) {
     const decodedCategory = decodeURIComponent(route.query.category)
     selectedCategory.value = decodedCategory
     searchParams.value.category = decodedCategory
@@ -669,6 +691,43 @@ watch(selectedCategory, async (newCategory, oldCategory) => {
     }
   }
 })
+
+// Watch for route query changes to handle direct URL navigation
+watch(() => useRoute().query, async (newQuery, oldQuery) => {
+  const options = getPaginationOptions()
+  options.page = 1
+  
+  // Handle search parameter changes
+  if (newQuery.search !== oldQuery.search) {
+    if (newQuery.search) {
+      const decodedSearch = decodeURIComponent(newQuery.search)
+      searchParams.value.keyword = decodedSearch
+      selectedCategory.value = ''
+      searchParams.value.category = ''
+      await searchListings(searchParams.value, options)
+    } else if (!newQuery.category) {
+      // If no search and no category, fetch all listings
+      searchParams.value.keyword = ''
+      await fetchListings(options)
+    }
+  }
+  
+  // Handle category parameter changes
+  if (newQuery.category !== oldQuery.category) {
+    if (newQuery.category) {
+      const decodedCategory = decodeURIComponent(newQuery.category)
+      selectedCategory.value = decodedCategory
+      searchParams.value.category = decodedCategory
+      searchParams.value.keyword = ''
+      await fetchListingsByCategory(decodedCategory, options)
+    } else if (!newQuery.search) {
+      // If no category and no search, fetch all listings
+      selectedCategory.value = ''
+      searchParams.value.category = ''
+      await fetchListings(options)
+    }
+  }
+}, { deep: true })
 </script>
 
 <style scoped>
