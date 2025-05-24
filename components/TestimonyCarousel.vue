@@ -29,7 +29,7 @@
         <transition name="slide-fade" mode="out-in">
           <div :key="currentIndex">
             <h3 class="text-white text-base font-semibold mb-0">{{ currentTestimony.author }}</h3>
-            <p class="text-white text-opacity-90 text-xs italic font-light">{{ currentTestimony.role }}</p>
+            <p class="text-white text-opacity-90 text-xs italic font-light" v-html="currentTestimony.role"></p>
           </div>
         </transition>
       </div>
@@ -54,7 +54,7 @@
     <!-- Bottom Section with Profile Image and Navigation -->
     <div class="px-4 pb-4 mt-auto relative">
       <!-- Profile Image - Positioned in bottom-right corner -->
-      <div class="absolute bottom-0 right-0 w-58 h-60 overflow-hidden rounded-lg">
+      <div class="absolute bottom-0 right-0 w-52 h-60 overflow-hidden rounded-lg">
         <transition name="slide-fade" mode="out-in">
           <img 
             :key="currentIndex"
@@ -116,15 +116,15 @@ let progressIntervalId = null
 
 const testimonies = [
   {
-    text: "En tant que créatrice de bijoux artisanaux, j'ai toujours cherché une plateforme qui me permette de présenter mes créations tout en atteignant une audience plus large. Depuis que je me suis inscrite sur Kadeel, ma visibilité a considérablement augmenté. Les outils proposés sont très simples à utiliser.",
-    author: "Julie L.",
-    role: "Vendeuse de bijoux artisanaux",
+    text: "Quelle belle idée cette marketplace. Moi je préfère y créer mon compte plutôt que sur Facebook par exemple parce que contrairement à ce dernier il n'est dedié qu'à la vente et à l'achat . On a donc plus de chance d'atteindre notre cible. En plus c'est ouvert à tout le monde, tu peux commencer petit et quand même atteindre un large public.",
+    author: "Mariame Camara",
+    role: "Étudiante",
     image: "/images/testimonySection/cd325c6d4b8999511622cd7c4cbe1abb8ce91df8.png"
   },
   {
-    text: "Kadeel m'a permis de développer mon activité de création textile de manière incroyable. La plateforme est intuitive et les clients sont vraiment engagés. Je recommande vivement !",
-    author: "Marie K.",
-    role: "Créatrice textile",
+    text: "KADEEL, c'est bien plus qu'une simple marketplace. C'est une initiative ambitieuse menée avec classe, qui offre une vraie opportunité à tous ceux qui veulent vendre ou se faire connaître. En découvrant cette plateforme, j'ai été sincèrement inspirée. Voir un tel projet aboutir me motive à croire en mes propres idées. Je suis fière de soutenir KADEEL, et bien sûr, je compte y vendre et faire des achats !",
+    author: "Maîmouna Barry",
+    role: "Étudiante<br>Vendeuse occasionnelle",
     image: "/images/testimonySection/197593d4314593dc8b5f7c92b57dcffd8e3870cf.png"
   }
 ]
