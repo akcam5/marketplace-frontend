@@ -9,7 +9,7 @@
         </NuxtLink>
 
         <!-- Desktop Search Bar (hidden on mobile) -->
-        <div class="hidden md:flex flex-1 max-w-sm lg:max-w-md xl:max-w-lg ml-4 lg:ml-6 mr-4 lg:mr-auto">
+        <div v-if="route.path === '/'" class="hidden md:flex flex-1 max-w-sm lg:max-w-md xl:max-w-lg ml-4 lg:ml-6 mr-4 lg:mr-auto">
           <div class="relative w-full">
             <input
               v-model="searchQuery"
@@ -164,7 +164,7 @@
       </nav>
 
       <!-- Mobile Search (Visible on small screens only) -->
-      <div class="md:hidden pb-2">
+      <div v-if="route.path === '/'" class="md:hidden pb-2">
         <div class="relative w-full">
           <input
             v-model="mobileSearchQuery"
