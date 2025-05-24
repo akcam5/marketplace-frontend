@@ -22,7 +22,7 @@
           </div>
           
           <div class="flex gap-4">
-            <NuxtLink to="/about" class="px-5 py-2.5 border border-v2-teal rounded-md text-base font-medium text-gray-700 transition-all duration-200 hover-connexion" style="background: white;">
+            <NuxtLink to="/faq" class="px-5 py-2.5 border border-v2-teal rounded-md text-base font-medium text-gray-700 transition-all duration-200 hover-connexion" style="background: white;">
               Savoir plus
             </NuxtLink>
             <NuxtLink to="/create-listing" class="px-5 py-2.5 border-0 rounded-md text-base font-medium text-white relative transition-all duration-200 hover-inscription" style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px);">
@@ -152,7 +152,7 @@
     <div class="content-wrapper">
       <!-- Mobile buttons inside content wrapper -->
       <div class="md:hidden mt-4 flex flex-col items-center space-y-2">
-        <NuxtLink to="/about" class="w-[160px] h-[34px] border border-v2-teal rounded-[8px] text-sm font-medium text-gray-700 transition-all duration-200 hover-connexion flex items-center justify-center" style="background: white;">
+        <NuxtLink to="/faq" class="w-[160px] h-[34px] border border-v2-teal rounded-[8px] text-sm font-medium text-gray-700 transition-all duration-200 hover-connexion flex items-center justify-center" style="background: white;">
           Savoir plus
         </NuxtLink>
         <NuxtLink to="/create-listing" class="w-[160px] h-[34px] border-0 rounded-[8px] text-sm font-medium text-white relative transition-all duration-200 hover-inscription flex items-center justify-center" style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px);">
