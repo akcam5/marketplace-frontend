@@ -12,7 +12,7 @@
       <div class="text-left">
         <p class="text-lg text-gray-700 mb-6">
           <slot name="testimonial">
-            En tant que créatrice de bijoux artisanaux, j'ai toujours cherché une plateforme qui me permette de présenter mes créations tout en atteignant une audience plus large. Depuis que je me suis inscrite sur Kashall, ma visibilité a considérablement augmenté. Les outils proposés sont très simples à utiliser.
+            En tant que créatrice de bijoux artisanaux, j'ai toujours cherché une plateforme qui me permette de présenter mes créations tout en atteignant une audience plus large. Depuis que je me suis inscrite sur Kadeel, ma visibilité a considérablement augmenté. Les outils proposés sont très simples à utiliser.
           </slot>
         </p>
         <div class="flex items-center">
