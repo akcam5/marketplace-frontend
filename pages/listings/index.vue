@@ -1,10 +1,10 @@
 <template>
   <div class="w-full">
-    <div class="w-[85%] mx-auto py-4 md:py-8">
+    <div class="w-[95%] md:w-[85%] mx-auto py-4 md:py-8">
       <!-- Page Header -->
       <div class="mb-6 md:mb-8">
         <h1 class="text-2xl md:text-4xl font-bold text-gray-800 mb-2">
-          Toutes les <span class="text-[#94B0B3]">annonces</span>
+          Toutes les <span class="text-v2-teal">annonces</span>
         </h1>
         <p class="text-gray-600 text-sm md:text-base">
           Découvrez tous les produits et services disponibles sur notre plateforme
@@ -13,22 +13,22 @@
 
       <!-- Search and Filter Section -->
       <div class="mb-6 md:mb-8">
-        <div class="bg-white rounded-xl shadow-sm p-4 md:p-6">
+        <div class="bg-white rounded-xl shadow-sm p-1 md:p-6">
           <!-- Mobile Search Trigger -->
           <div class="md:hidden">
             <button 
               @click="isSearchVisible = !isSearchVisible"
-              class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+              class="w-full flex items-center justify-between px-3 py-1.5 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
             >
               <div class="flex items-center text-gray-600">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
                 Filtrer les annonces
               </div>
               <svg 
                 xmlns="http://www.w3.org/2000/svg" 
-                class="h-5 w-5 transition-transform" 
+                class="h-4 w-4 transition-transform" 
                 :class="{ 'rotate-180': isSearchVisible }"
                 fill="none" 
                 viewBox="0 0 24 24" 
@@ -41,7 +41,7 @@
 
           <!-- Search Form -->
           <div :class="{ 'hidden md:block': !isSearchVisible }">
-            <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center justify-between mb-2 md:mb-4">
               <h2 class="text-lg md:text-xl font-semibold text-gray-800 hidden md:block">Filtrer les résultats</h2>
               <button 
                 v-if="hasActiveFilters"
@@ -55,11 +55,11 @@
               </button>
             </div>
 
-            <form @submit.prevent="handleSearch" class="space-y-3 md:space-y-4">
+            <form @submit.prevent="handleSearch" class="space-y-2 md:space-y-4">
               <!-- Keyword Search -->
               <div class="relative">
                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 md:h-5 md:w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                   </svg>
                 </div>
@@ -67,33 +67,12 @@
                   v-model="searchParams.keyword" 
                   type="text" 
                   placeholder="Rechercher un article..." 
-                  class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#94B0B3] focus:border-[#94B0B3] transition-colors"
+                  class="w-full pl-10 pr-4 py-2 md:py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#94B0B3] focus:border-[#94B0B3] transition-colors"
                 >
               </div>
 
               <!-- Category and Price Filters -->
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
-                <!-- Category Select -->
-                <div class="relative">
-                  <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-                    </svg>
-                  </div>
-                  <select 
-                    v-model="searchParams.category" 
-                    class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg appearance-none bg-white focus:ring-2 focus:ring-[#94B0B3] focus:border-[#94B0B3] transition-colors"
-                  >
-                    <option value="">Toutes les catégories</option>
-                    <option v-for="category in categories" :key="category.name" :value="category.name">{{ category.name }}</option>
-                  </select>
-                  <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </div>
-                </div>
-
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-4">
                 <!-- Price Inputs -->
                 <div class="relative">
                   <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -104,7 +83,7 @@
                     type="number"
                     min="0"
                     placeholder="Prix min" 
-                    class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#94B0B3] focus:border-[#94B0B3] transition-colors"
+                    class="w-full pl-12 pr-4 py-2 md:py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#94B0B3] focus:border-[#94B0B3] transition-colors"
                   >
                 </div>
 
@@ -117,7 +96,7 @@
                     type="number"
                     min="0"
                     placeholder="Prix max" 
-                    class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#94B0B3] focus:border-[#94B0B3] transition-colors"
+                    class="w-full pl-12 pr-4 py-2 md:py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#94B0B3] focus:border-[#94B0B3] transition-colors"
                   >
                 </div>
               </div>
@@ -125,9 +104,10 @@
               <!-- Search Button -->
               <button 
                 type="submit" 
-                class="w-full bg-[#94B0B3] text-white px-4 py-2.5 rounded-lg hover:bg-[#71A1A4] focus:ring-2 focus:ring-offset-2 focus:ring-[#94B0B3] transition-colors flex items-center justify-center font-medium"
+                class="w-full bg-[#94B0B3] text-white px-4 py-2 md:py-2.5 rounded-lg hover:bg-[#71A1A4] focus:ring-2 focus:ring-offset-2 focus:ring-[#94B0B3] transition-colors flex items-center justify-center font-medium"
+                style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px);"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 md:h-5 md:w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
                 Rechercher
@@ -145,7 +125,7 @@
             :class="[
               'flex-shrink-0 px-3 py-1.5 rounded-full text-sm font-medium transition-colors',
               selectedCategory === '' 
-                ? 'bg-[#94B0B3] text-white' 
+                ? 'bg-v2-teal text-white' 
                 : 'bg-white text-gray-600 border border-gray-300 hover:bg-gray-50'
             ]"
           >
@@ -158,7 +138,7 @@
             :class="[
               'flex-shrink-0 px-3 py-1.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap',
               selectedCategory === category.name 
-                ? 'bg-[#94B0B3] text-white' 
+                ? 'bg-v2-teal text-white' 
                 : 'bg-white text-gray-600 border border-gray-300 hover:bg-gray-50'
             ]"
           >
@@ -179,7 +159,7 @@
                 :class="[
                   'w-full text-left px-3 py-2 rounded-lg transition-colors flex items-center',
                   selectedCategory === '' 
-                    ? 'bg-[#94B0B3] text-white' 
+                    ? 'bg-v2-teal text-white' 
                     : 'text-gray-600 hover:bg-gray-50'
                 ]"
               >
@@ -195,7 +175,7 @@
                 :class="[
                   'w-full text-left px-3 py-2 rounded-lg transition-colors flex items-center',
                   selectedCategory === category.name 
-                    ? 'bg-[#94B0B3] text-white' 
+                    ? 'bg-v2-teal text-white' 
                     : 'text-gray-600 hover:bg-gray-50'
                 ]"
               >
@@ -246,22 +226,22 @@
           </div>
 
           <!-- Listings Grid -->
-          <div v-else-if="listings.length" class="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+          <div v-else-if="listings.length" class="grid gap-2 md:gap-4 grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 mx-auto max-w-fit">
             <div 
               v-for="listing in listings" 
               :key="listing._id" 
               @click="handleListingSelect(listing._id)"
-              class="bg-white shadow-sm rounded-xl overflow-hidden cursor-pointer hover:shadow-md transition-all duration-300 transform hover:-translate-y-1"
+              class="bg-white shadow-sm rounded-xl overflow-hidden cursor-pointer transition-shadow duration-300 group"
             >
-              <div class="relative">
+              <div class="relative flex items-center justify-center overflow-hidden" style="background: #F0EDE9; border-radius: 12px 12px 0 0; height: 192px; padding: 16px;">
                 <img 
                   :src="listing.images && listing.images.length > 0 ? listing.images[0] : '/listings/placeholder-image.jpg'" 
                   :alt="listing.title" 
-                  class="w-full h-48 object-cover"
+                  class="max-w-[85%] max-h-[85%] object-contain rounded-lg transition-transform duration-300 group-hover:scale-110"
                 >
                 <div class="absolute top-2 right-2">
-                  <span class="bg-[#94B0B3] text-white px-2 py-1 rounded-full text-xs font-medium">
-                    {{ listing.category || 'Général' }}
+                  <span class="text-black px-2 py-1 rounded-full text-xs font-medium" style="background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(10px);">
+                    {{ listing.mainCategory || 'Général' }}
                   </span>
                 </div>
               </div>
@@ -269,10 +249,11 @@
                 <h3 class="text-lg font-semibold mb-2 line-clamp-1 text-gray-800">{{ listing.title }}</h3>
                 <p class="text-gray-600 mb-3 text-sm line-clamp-2">{{ listing.description }}</p>
                 <div class="flex items-center justify-between">
-                  <p class="text-xl font-bold text-[#94B0B3]">{{ formatPrice(listing.price) }} FG</p>
+                  <p class="text-xl font-bold text-v2-teal">{{ formatPrice(listing.price) }} FG</p>
                   <button 
                     @click.stop="handleListingSelect(listing._id)"
                     class="bg-[#94B0B3] text-white px-3 py-1.5 rounded-lg text-sm hover:bg-[#71A1A4] transition-colors"
+                    style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px);"
                   >
                     Voir détails
                   </button>
@@ -296,7 +277,7 @@
             </p>
             <button 
               @click="clearFilters"
-              class="bg-[#94B0B3] text-white px-6 py-2.5 rounded-lg hover:bg-[#71A1A4] transition-colors font-medium"
+              class="bg-v2-teal text-white px-6 py-2.5 rounded-lg hover:bg-[#71A1A4] transition-colors font-medium"
             >
               Réinitialiser les filtres
             </button>
