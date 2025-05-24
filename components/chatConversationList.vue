@@ -1,7 +1,7 @@
 <template>
-  <div class="flex flex-col md:h-full min-h-[60vh]">
+  <div class="flex flex-col h-full">
     <!-- Header -->
-    <div class="p-4 border-b border-gray-200 flex items-center justify-between">
+    <div class="p-4 border-b border-gray-200 flex items-center justify-between flex-shrink-0">
       <h2 class="text-lg font-semibold text-gray-900">Messages</h2>
       <span 
         v-if="conversations.length > 0"
@@ -43,7 +43,7 @@
     </div>
 
     <!-- Conversations List -->
-    <div v-else class="flex-1 overflow-y-auto md:max-h-[calc(100vh-12rem)] max-h-[50vh]">
+    <div v-else class="flex-1 overflow-y-auto">
       <div 
         v-for="conv in conversations"
         :key="conv._id"

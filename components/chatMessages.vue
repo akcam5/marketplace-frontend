@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col md:h-full min-h-[60vh]">
+  <div class="flex flex-col h-full chat-messages-container">
     <!-- Empty State -->
     <div 
       v-if="!currentConversation" 
@@ -18,7 +18,7 @@
     <!-- Conversation View -->
     <template v-else>
       <!-- Chat Header -->
-      <div class="border-b border-gray-200 px-4 py-3">
+      <div class="border-b border-gray-200 px-4 py-3 flex-shrink-0">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-full bg-v2-teal/20 flex items-center justify-center flex-shrink-0">
             <span class="font-medium text-v2-teal">
@@ -51,7 +51,7 @@
       <!-- Messages Container -->
       <div 
         ref="messagesContainer"
-        class="flex-1 overflow-y-auto p-4 space-y-4 md:max-h-[calc(100vh-20rem)] max-h-[40vh]"
+        class="flex-1 overflow-y-auto p-4 space-y-4 messages-scroll-area"
         @scroll="handleScroll"
       >
         <!-- Load More Messages -->
@@ -126,7 +126,7 @@
       </div>
 
       <!-- Message Input -->
-      <div class="p-4 border-t border-gray-200">
+      <div class="p-4 border-t border-gray-200 flex-shrink-0">
         <form @submit.prevent="sendMessage" class="flex gap-2">
           <div class="flex-1 relative">
             <input
@@ -353,6 +353,22 @@ onNuxtReady(async () => {
 @media (max-width: 767px) {
   .message-bubble {
     max-width: 85%;
+  }
+  
+  /* Target the chat-messages-container to take full parent height minus back button */
+  .chat-messages-container {
+    /* 
+    Take full height of parent div minus back button header
+    Back button header is approximately 4rem (padding + content + border)
+    */
+    height: calc(100% - 4rem);
+    max-height: calc(100% - 4rem);
+  }
+  
+  .messages-scroll-area {
+    /* Ensure messages area can scroll properly within the container */
+    flex: 1;
+    overflow-y: auto;
   }
 }
 

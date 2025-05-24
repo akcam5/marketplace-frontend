@@ -1,6 +1,6 @@
 <template>
   <!-- Adjusted height to account for sticky navbar -->
-  <div class="md:h-[calc(100vh-4rem-3.5rem)] h-auto flex flex-col">
+  <div class="md:h-[calc(100vh-4rem-3.5rem)] h-[calc(100vh-4rem)] flex flex-col">
     <div class="flex-1 flex overflow-hidden">
       <!-- Loading State -->
       <div v-if="isLoadingConversations && conversations.length === 0" 
@@ -16,9 +16,8 @@
         <!-- Conversation List -->
         <div 
           :class="{
-            'md:fixed md:top-16 md:inset-x-0 md:bottom-14 md:z-10': isMobile, 
             'hidden': isMobile && !showConversationList,
-            'w-full md:w-1/3 md:relative': true
+            'w-full md:w-1/3': true
           }"
         >
           <ChatConversationList @conversation-selected="handleConversationSelect" />
@@ -27,9 +26,8 @@
         <!-- Messages Area -->
         <div 
           :class="{
-            'md:fixed md:top-16 md:inset-x-0 md:bottom-14 md:z-10': isMobile,
             'hidden': isMobile && showConversationList,
-            'w-full md:w-2/3 md:relative': true
+            'w-full md:w-2/3': true
           }"
         >
           <!-- Mobile Back Button Header -->
@@ -164,7 +162,7 @@ useHead({
 
 @media (max-width: 767px) {
   .flex-1.flex.overflow-hidden {
-    min-height: calc(100vh - 8rem); /* Account for header and footer */
+    min-height: calc(100vh - 4rem); /* Remove footer spacing on mobile */
     overflow: visible;
   }
 }
