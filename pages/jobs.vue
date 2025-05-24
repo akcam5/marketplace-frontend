@@ -69,6 +69,94 @@
             </div>
           </div>
 
+          <!-- Target Profiles -->
+          <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+            <h2 class="text-lg md:text-xl font-semibold text-v2-teal mb-3">Pour qui ?</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="space-y-3">
+                <div class="flex items-start space-x-2">
+                  <span class="text-v2-teal font-medium">•</span>
+                  <span class="text-sm md:text-base text-gray-700">Jeunes diplômés en recherche de premier emploi</span>
+                </div>
+                <div class="flex items-start space-x-2">
+                  <span class="text-v2-teal font-medium">•</span>
+                  <span class="text-sm md:text-base text-gray-700">Professionnels expérimentés souhaitant évoluer</span>
+                </div>
+                <div class="flex items-start space-x-2">
+                  <span class="text-v2-teal font-medium">•</span>
+                  <span class="text-sm md:text-base text-gray-700">Cadres en reconversion professionnelle</span>
+                </div>
+                <div class="flex items-start space-x-2">
+                  <span class="text-v2-teal font-medium">•</span>
+                  <span class="text-sm md:text-base text-gray-700">Artisans et professionnels des métiers manuels (coiffure, couture, mécanique...)</span>
+                </div>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-start space-x-2">
+                  <span class="text-v2-teal font-medium">•</span>
+                  <span class="text-sm md:text-base text-gray-700">Spécialistes techniques et experts</span>
+                </div>
+                <div class="flex items-start space-x-2">
+                  <span class="text-v2-teal font-medium">•</span>
+                  <span class="text-sm md:text-base text-gray-700">Professionnels de retour en Guinée</span>
+                </div>
+                <div class="flex items-start space-x-2">
+                  <span class="text-v2-teal font-medium">•</span>
+                  <span class="text-sm md:text-base text-gray-700">Entrepreneurs cherchant de nouvelles opportunités</span>
+                </div>
+                <div class="flex items-start space-x-2">
+                  <span class="text-v2-teal font-medium">•</span>
+                  <span class="text-sm md:text-base text-gray-700">Personnes avec ou sans diplôme ayant des compétences pratiques</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- For Recruiters Section -->
+          <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+            <h2 class="text-lg md:text-xl font-semibold text-v2-teal mb-3">Pour les recruteurs 🧑🏾‍💼</h2>
+            <p class="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
+              Que vous soyez une entreprise, un salon, une boutique ou un particulier à la recherche d'une aide ponctuelle ou d'un collaborateur régulier, KADEEL Jobs vous simplifie la tâche.
+            </p>
+            
+            <div class="space-y-3 text-sm md:text-base text-gray-700 leading-relaxed mb-6">
+              <div class="flex items-start space-x-2">
+                <span class="text-v2-teal font-medium">•</span>
+                <span>Envoyez-nous votre besoin par email ou WhatsApp</span>
+              </div>
+              <div class="flex items-start space-x-2">
+                <span class="text-v2-teal font-medium">•</span>
+                <span>Nous vous proposerons des profils fiables et adaptés</span>
+              </div>
+              <div class="flex items-start space-x-2">
+                <span class="text-v2-teal font-medium">•</span>
+                <span>Vous gagnez du temps, sans publier d'annonce</span>
+              </div>
+            </div>
+
+            <div class="bg-gray-50 rounded-lg p-4 mb-4">
+              <h3 class="font-semibold text-gray-900 mb-3">Contactez-nous :</h3>
+              <div class="space-y-2">
+                <div class="flex items-center space-x-2">
+                  <span class="text-v2-teal font-medium">📧</span>
+                  <span class="text-sm md:text-base text-gray-700">Mail :</span>
+                  <a href="mailto:contact@kadeel.com" class="text-v2-teal hover:underline font-medium">contact@kadeel.com</a>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <span class="text-v2-teal font-medium">📱</span>
+                  <span class="text-sm md:text-base text-gray-700">WhatsApp :</span>
+                  <a href="tel:+224123456789" class="text-v2-teal hover:underline font-medium">+224 123 456 789</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-v2-teal bg-opacity-10 border border-v2-teal border-opacity-20 rounded-lg p-4">
+              <p class="text-sm md:text-base text-gray-700 font-medium text-center">
+                ✅ Tous les profils sont vérifiés manuellement avant recommandation.
+              </p>
+            </div>
+          </div>
+
           <!-- Benefits -->
           <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
             <h2 class="text-lg md:text-xl font-semibold text-v2-teal mb-3">Pourquoi choisir notre service ?</h2>
@@ -92,41 +180,6 @@
               <div class="flex items-start space-x-2">
                 <span class="text-v2-teal font-medium">✓</span>
                 <span><strong>Confidentialité :</strong> Recherche discrète respectant votre situation actuelle</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Target Profiles -->
-          <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-            <h2 class="text-lg md:text-xl font-semibold text-v2-teal mb-3">Pour qui ?</h2>
-            <div class="grid md:grid-cols-2 gap-4">
-              <div class="space-y-3">
-                <div class="flex items-start space-x-2">
-                  <span class="text-v2-teal font-medium">•</span>
-                  <span class="text-sm md:text-base text-gray-700">Jeunes diplômés en recherche de premier emploi</span>
-                </div>
-                <div class="flex items-start space-x-2">
-                  <span class="text-v2-teal font-medium">•</span>
-                  <span class="text-sm md:text-base text-gray-700">Professionnels expérimentés souhaitant évoluer</span>
-                </div>
-                <div class="flex items-start space-x-2">
-                  <span class="text-v2-teal font-medium">•</span>
-                  <span class="text-sm md:text-base text-gray-700">Cadres en reconversion professionnelle</span>
-                </div>
-              </div>
-              <div class="space-y-3">
-                <div class="flex items-start space-x-2">
-                  <span class="text-v2-teal font-medium">•</span>
-                  <span class="text-sm md:text-base text-gray-700">Spécialistes techniques et experts</span>
-                </div>
-                <div class="flex items-start space-x-2">
-                  <span class="text-v2-teal font-medium">•</span>
-                  <span class="text-sm md:text-base text-gray-700">Professionnels de retour en Guinée</span>
-                </div>
-                <div class="flex items-start space-x-2">
-                  <span class="text-v2-teal font-medium">•</span>
-                  <span class="text-sm md:text-base text-gray-700">Entrepreneurs cherchant de nouvelles opportunités</span>
-                </div>
               </div>
             </div>
           </div>
@@ -173,6 +226,10 @@
               <div class="flex items-center space-x-2">
                 <span class="w-2 h-2 bg-v2-teal rounded-full"></span>
                 <span>Hôtellerie & Tourisme</span>
+              </div>
+              <div class="flex items-center space-x-2">
+                <span class="w-2 h-2 bg-v2-teal rounded-full"></span>
+                <span>Autres</span>
               </div>
             </div>
           </div>
@@ -235,13 +292,13 @@
             </p>
             <div class="flex flex-col sm:flex-row gap-4">
               <a 
-                href="mailto:placement@kadeel.com" 
+                href="mailto:contact@kadeel.com" 
                 class="inline-flex items-center px-6 py-3 bg-v2-teal text-white font-medium rounded-md hover:bg-v2-teal-dark transition-colors duration-200"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
-                placement@kadeel.com
+                contact@kadeel.com
               </a>
               <a 
                 href="tel:+224123456789" 
