@@ -496,34 +496,6 @@
         ]
       },
       {
-        "name": "Offres d'emploi",
-        "icon": "Briefcase",
-        "subcategories": [
-          {
-            "name": "Types d'offres",
-            "subsubcategories": [
-              "Offres à temps plein",
-              "Offres à temps partiel",
-              "Offres de stage"
-            ]
-          }
-        ]
-      },
-      {
-        "name": "Demande d'emploi",
-        "icon": "FileSearch",
-        "subcategories": [
-          {
-            "name": "Demande",
-            "subsubcategories": [
-              "Demandes à temps plein",
-              "Demandes à temps partiel",
-              "Demandes de stage"
-            ]
-          }
-        ]
-      },
-      {
         "name": "Immobilier",
         "icon": "Building",
         "subcategories": [

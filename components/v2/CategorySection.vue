@@ -93,8 +93,6 @@ const categoryIconMap = {
   'Alimentation': IconApple,
   'Sport et Loisirs': IconDice,
   'Maison et Jardin': IconHome,
-  'Offres d\'emploi': IconBriefcase,
-  'Demande d\'emploi': IconFileSearch,
   'Immobilier': IconBuilding,
   'Promotions': IconSpeakerphone
 }
