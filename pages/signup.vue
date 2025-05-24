@@ -2,7 +2,7 @@
   <div class="min-h-screen flex justify-center items-center p-4 md:p-6">
     <div class="w-full max-w-6xl flex flex-col md:flex-row">
       <!-- Signup Form Side -->
-      <div class="flex-1 overflow-hidden rounded-l-xl">
+      <div class="flex-1 overflow-hidden rounded-l-xl order-1 md:order-1">
         <div class="p-6 md:p-8 pt-4 md:pt-6">
           <div class="max-w-md mx-auto my-0">
             <h1 class="text-2xl font-medium text-gray-900 mb-2">Créer un compte</h1>
@@ -193,7 +193,10 @@
       </div>
 
       <!-- Testimony Section -->
-      <div class="hidden md:block w-[340px] h-[600px]">
+      <div class="block md:hidden w-full max-w-sm mx-auto h-[350px] order-2 mt-6 px-4">
+        <TestimonyCarouselMobile />
+      </div>
+      <div class="hidden md:block w-[340px] h-[600px] order-2">
         <TestimonyCarousel />
       </div>
     </div>
