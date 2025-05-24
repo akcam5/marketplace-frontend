@@ -114,7 +114,7 @@
         <!-- Mobile Nav Icons -->
         <div class="flex md:hidden items-center space-x-3">
           <!-- Chat Icon (Mobile) -->
-          <NuxtLink to="/chat" class="relative inline-block" @click="closeMobileMenu">
+          <NuxtLink v-if="route.path !== '/chat'" to="/chat" class="relative inline-block" @click="closeMobileMenu">
             <img src="/logos/chat_icon.png" alt="Chat" class="h-6 w-6" />
             <!-- Notification Badge -->
             <span 
@@ -154,7 +154,7 @@
         </div>
         
         <!-- Chat Icon (Desktop) -->
-        <NuxtLink to="/chat" class="relative p-1 inline-block">
+        <NuxtLink v-if="route.path !== '/chat'" to="/chat" class="relative p-1 inline-block">
           <img src="/logos/chat_icon.png" alt="Chat" class="h-10 w-10" />
           <!-- Notification Badge -->
           <span 
