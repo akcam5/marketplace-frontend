@@ -432,6 +432,13 @@ definePageMeta({
   middleware: ['auth'],
   layout: 'v2'
 })
+
+useHead({
+  title: 'Modifier une annonce - Kadeel',
+  meta: [
+    { name: 'description', content: 'Modifier une annonce sur Kadeel' }
+  ]
+})
 </script>
 
 <style scoped>

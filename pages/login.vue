@@ -149,6 +149,13 @@
       // Error message will be handled by the store and displayed in the UI
     }
   }
+
+  useHead({
+    title: 'Connexion - Kadeel',
+    meta: [
+      { name: 'description', content: 'Connectez-vous à votre compte Kadeel' }
+    ]
+  })
   </script>
   
   <style scoped>

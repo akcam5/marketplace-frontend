@@ -728,6 +728,13 @@ watch(() => useRoute().query, async (newQuery, oldQuery) => {
     }
   }
 }, { deep: true })
+
+useHead({
+  title: 'Produits & Services - Kadeel',
+  meta: [
+    { name: 'description', content: 'Produits et services sur Kadeel' }
+  ]
+})
 </script>
 
 <style scoped>

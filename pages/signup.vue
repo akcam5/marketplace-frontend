@@ -268,6 +268,13 @@ const handleSignup = async () => {
     // Error message will be handled by the store and displayed in the UI
   }
 }
+
+useHead({
+  title: 'Inscription - Kadeel',
+  meta: [
+    { name: 'description', content: 'Inscrivez-vous sur Kadeel' }
+  ]
+})
 </script>
 
 <style scoped>

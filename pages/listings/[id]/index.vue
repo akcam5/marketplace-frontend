@@ -265,4 +265,11 @@ const closeCarousel = () => {
 definePageMeta({
   layout: 'v2'
 })
+
+useHead({
+  title: 'Annonce - Kadeel',
+  meta: [
+    { name: 'description', content: 'Annonce sur Kadeel' }
+  ]
+})
 </script>

@@ -30,6 +30,13 @@ onNuxtReady(async () => {
 definePageMeta({
   layout: 'v2'
 })
+
+useHead({
+  title: 'Accueil - Kadeel',
+  meta: [
+    { name: 'description', content: 'Accueil de Kadeel' }
+  ]
+})
 </script>
 
 <style scoped>

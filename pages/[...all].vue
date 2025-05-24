@@ -74,6 +74,13 @@
       navigateTo('/')
     }
   }
+
+  useHead({
+    title: 'Page non trouvée - Kadeel',
+    meta: [
+      { name: 'description', content: 'Page non trouvée sur Kadeel' }
+    ]
+  })
   </script>
   
   <style scoped>

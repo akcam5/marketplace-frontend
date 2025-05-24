@@ -141,6 +141,13 @@ onNuxtReady(async () => {
     await chatStore.fetchUnreadCount()
   }, 10000)
 })
+
+useHead({
+  title: 'Chat - Kadeel',
+  meta: [
+    { name: 'description', content: 'Chat avec un vendeur ou un acheteur sur Kadeel' }
+  ]
+})
 </script>
 
 <style scoped>

@@ -178,4 +178,11 @@ const handleResetPassword = async () => {
         isLoading.value = false
     }
 }
+
+useHead({
+  title: 'Réinitialiser votre mot de passe - Kadeel',
+  meta: [
+    { name: 'description', content: 'Réinitialisez votre mot de passe sur Kadeel' }
+  ]
+})
 </script> 

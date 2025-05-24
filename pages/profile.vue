@@ -366,6 +366,13 @@ const hasChanges = computed(() => {
   const dataChanged = JSON.stringify(user.value) !== JSON.stringify(editedUser.value)
   return profilePictureChanged || dataChanged
 })
+
+useHead({
+  title: 'Profil - Kadeel',
+  meta: [
+    { name: 'description', content: 'Profil de l\'utilisateur sur Kadeel' }
+  ]
+})
 </script>
 
 <style scoped>

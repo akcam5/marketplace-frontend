@@ -278,6 +278,13 @@ const createListing = async () => {
     alert(`Une erreur est survenue: ${error.message}`)
   }
 }
+
+useHead({
+  title: 'Créer une annonce - Kadeel',
+  meta: [
+    { name: 'description', content: 'Créez une annonce sur Kadeel' }
+  ]
+})
 </script>
 
 <style scoped>

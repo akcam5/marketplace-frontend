@@ -122,6 +122,13 @@ onNuxtReady(async () => {
 definePageMeta({
   layout: 'v2'
 })
+
+useHead({
+  title: 'Profil vendeur - Kadeel',
+  meta: [
+    { name: 'description', content: 'Profil vendeur sur Kadeel' }
+  ]
+})
 </script>
 
 <style scoped>
