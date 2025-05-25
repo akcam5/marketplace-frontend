@@ -234,8 +234,8 @@
             </div>
           </div>
 
-          <!-- Success Stories -->
-          <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+          <!-- Success Stories hidden for the moment-->
+          <!-- <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
             <h2 class="text-lg md:text-xl font-semibold text-v2-teal mb-3">Nos réussites</h2>
             <div class="grid md:grid-cols-3 gap-6 text-center">
               <div class="space-y-2">
@@ -251,7 +251,7 @@
                 <div class="text-sm md:text-base text-gray-700">Entreprises partenaires</div>
               </div>
             </div>
-          </div>
+          </div> -->
 
           <!-- Call to Action -->
           <div class="bg-v2-teal rounded-lg p-8 text-white">
