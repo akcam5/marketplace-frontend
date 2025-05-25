@@ -324,7 +324,7 @@
                       class="bg-[#94B0B3] text-white px-3 py-1.5 rounded-lg text-sm hover:bg-[#71A1A4] transition-colors w-full md:w-auto"
                       style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px);"
                     >
-                      Voir détails
+                      Détails
                     </button>
                   </div>
                 </div>
