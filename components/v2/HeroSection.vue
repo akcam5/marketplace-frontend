@@ -18,7 +18,7 @@
             </p>
             <div class="flex flex-wrap gap-2 md:gap-4">
               <NuxtLink 
-                to="/nouveautes" 
+                to="/listings" 
                 class="px-3 py-1.5 md:px-5 md:py-2.5 border border-v2-teal rounded-md text-sm md:text-base font-medium text-gray-700 transition-all duration-200 hover-connexion" 
                 style="background: white; box-shadow: 0px 4px 4px 0px #00000040;"
               >
