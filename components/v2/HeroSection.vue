@@ -16,17 +16,17 @@
             <p class="text-sm md:text-xl text-white/90">
               {{ slides[currentSlideIndex].description }}
             </p>
-            <div class="flex flex-wrap gap-2 md:gap-4">
+            <div class="flex flex-col md:flex-row items-start flex-wrap gap-2 md:gap-4">
               <NuxtLink 
                 to="/listings" 
-                class="px-3 py-1.5 md:px-5 md:py-2.5 border border-v2-teal rounded-md text-sm md:text-base font-medium text-gray-700 transition-all duration-200 hover-connexion" 
+                class="px-3 py-1.5 md:px-5 md:py-2.5 border border-v2-teal rounded-md text-sm md:text-base font-medium text-gray-700 transition-all duration-200 hover-connexion w-40 text-center" 
                 style="background: white; box-shadow: 0px 4px 4px 0px #00000040;"
               >
                 Voir les Nouveautés
               </NuxtLink>
               <NuxtLink 
                 to="/create-listing" 
-                class="px-3 py-1.5 md:px-5 md:py-2.5 border-0 rounded-md text-sm md:text-base font-medium text-white relative transition-all duration-200 hover-inscription" 
+                class="px-3 py-1.5 md:px-5 md:py-2.5 border-0 rounded-md text-sm md:text-base font-medium text-white relative transition-all duration-200 hover-inscription w-40 text-center" 
                 style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0px 4px 4px 0px #00000040; transform: translateY(-1px);"
               >
                 Vendre sur Kadeel
