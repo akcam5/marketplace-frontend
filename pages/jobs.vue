@@ -145,7 +145,7 @@
                 <div class="flex items-center space-x-2">
                   <span class="text-v2-teal font-medium">📱</span>
                   <span class="text-sm md:text-base text-gray-700">WhatsApp :</span>
-                  <a href="https://wa.me/224627826543" class="text-v2-teal hover:underline font-medium">+224 627 82 65 43</a>
+                  <a href="https://wa.me/224627826543" target="_blank" class="text-v2-teal hover:underline font-medium">+224 627 82 65 43</a>
                 </div>
               </div>
             </div>
