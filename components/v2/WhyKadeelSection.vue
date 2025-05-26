@@ -1,8 +1,8 @@
 <template>
-  <section class="py-2 md:py-6 full-width-container">
+  <section class="py-2 md:py-1 full-width-container">
     <div class="content-wrapper">
       <!-- Desktop layout -->
-      <div class="hidden md:grid md:grid-cols-[40%_60%] relative min-h-[500px]">
+      <div class="hidden md:grid md:grid-cols-[40%_60%] relative min-h-[280px]">
         <!-- Left Column Content -->
         <div class="flex flex-col justify-between h-full py-4">
           <div class="w-[305px] h-[45px] relative">
@@ -12,8 +12,8 @@
             </div>
           </div>
           
-          <div class="w-[400px] h-[318px] flex items-center">
-            <h3 class="font-['Plus_Jakarta_Sans'] font-bold text-[40px] leading-[100%] tracking-[0%]">
+          <div class="w-[400px] h-[240px] flex items-center">
+            <h3 class="font-['Plus_Jakarta_Sans'] font-bold text-[32px] leading-[100%] tracking-[0%]">
               <span class="text-[#94B0B3]">Publiez</span>, 
               <span class="text-[#94B0B3]">vendez</span> et 
               <span class="text-black">achetez </span> 
@@ -32,49 +32,49 @@
         </div>
 
         <!-- Right Column Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 h-full content-between py-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 h-full content-between py-4">
           <!-- Feature 1 -->
-          <div class="bg-[#DDCDBA33] p-6 rounded-lg">
-            <div class="w-12 h-12 mb-3">
+          <div class="bg-[#DDCDBA33] p-4 rounded-lg">
+            <div class="w-10 h-10 mb-2">
               <img src="/images/v2/mise_en_reseau.png" alt="Mise en ligne simplifiée" class="w-full h-full" />
             </div>
-            <h4 class="text-lg font-medium text-[#94B0B3] mb-2">Mise en ligne simplifiée</h4>
+            <h4 class="text-base font-medium text-[#94B0B3] mb-2">Mise en ligne simplifiée</h4>
             <p class="font-['Plus_Jakarta_Sans'] text-base font-normal leading-none text-gray-600">Les vendeurs peuvent publier leurs produits en quelques clics grâce à une interface intuitive</p>
           </div>
 
           <!-- Feature 2 -->
-          <div class="bg-[#DDCDBA33] p-6 rounded-lg">
-            <div class="w-12 h-12 mb-3">
+          <div class="bg-[#DDCDBA33] p-4 rounded-lg">
+            <div class="w-10 h-10 mb-2">
               <img src="/images/v2/gestion_centralisee.png" alt="Gestion centralisée" class="w-full h-full" />
             </div>
-            <h4 class="text-lg font-medium text-[#94B0B3] mb-2">Gestion centralisée des annonces</h4>
+            <h4 class="text-base font-medium text-[#94B0B3] mb-2">Gestion centralisée des annonces</h4>
             <p class="font-['Plus_Jakarta_Sans'] text-base font-normal leading-none text-gray-600">Un tableau de bord dédié permet aux vendeurs de modifier, supprimer ou actualiser leurs annonces facilement.</p>
           </div>
 
           <!-- Feature 3 -->
-          <div class="bg-[#DDCDBA33] p-6 rounded-lg">
-            <div class="w-12 h-12 mb-3">
+          <div class="bg-[#DDCDBA33] p-4 rounded-lg">
+            <div class="w-10 h-10 mb-2">
               <img src="/images/v2/personnes.png" alt="Large audience" class="w-full h-full" />
             </div>
-            <h4 class="text-lg font-medium text-[#94B0B3] mb-2">Large audience et visibilité</h4>
+            <h4 class="text-base font-medium text-[#94B0B3] mb-2">Large audience et visibilité</h4>
             <p class="font-['Plus_Jakarta_Sans'] text-base font-normal leading-none text-gray-600">Profitez de milliers de visiteurs chaque jour pour maximiser la visibilité de vos produits.</p>
           </div>
 
           <!-- Feature 4 -->
-          <div class="bg-[#DDCDBA33] p-6 rounded-lg">
-            <div class="w-12 h-12 mb-3">
+          <div class="bg-[#DDCDBA33] p-4 rounded-lg">
+            <div class="w-10 h-10 mb-2">
               <img src="/images/v2/recommandations.png" alt="Recommandations" class="w-full h-full" />
             </div>
-            <h4 class="text-lg font-medium text-[#94B0B3] mb-2">Recommandations personnalisées</h4>
+            <h4 class="text-base font-medium text-[#94B0B3] mb-2">Recommandations personnalisées</h4>
             <p class="font-['Plus_Jakarta_Sans'] text-base font-normal leading-none text-gray-600">Un système intelligent qui propose des produits ou services adaptés aux préférences.</p>
           </div>
 
           <!-- Feature 5 -->
-          <div class="bg-[#DDCDBA33] p-6 rounded-lg">
-            <div class="w-12 h-12 mb-3">
+          <div class="bg-[#DDCDBA33] p-4 rounded-lg">
+            <div class="w-10 h-10 mb-2">
               <img src="/images/v2/service_client.png" alt="Service client" class="w-full h-full" />
             </div>
-            <h4 class="text-lg font-medium text-[#94B0B3] mb-2">Service client réactif</h4>
+            <h4 class="text-base font-medium text-[#94B0B3] mb-2">Service client réactif</h4>
             <p class="font-['Plus_Jakarta_Sans'] text-base font-normal leading-none text-gray-600">Assistance 24/7 via chat ou email pour résoudre rapidement les problèmes ou répondre aux questions.</p>
           </div>
         </div>
@@ -199,5 +199,21 @@
 /* Slider inner for spacing */
 .slider-inner {
   padding-right: 15px;
+}
+
+/* Responsive adjustments for taller aspect ratio screens (16:10, 3:2, etc.) */
+@media (min-width: 768px) and (min-aspect-ratio: 4/3) {
+  .content-wrapper .grid h4 {
+    font-size: 0.9375rem !important; /* slightly bigger than text-sm */
+  }
+  
+  .content-wrapper .grid p {
+    font-size: 0.9375rem !important; /* slightly bigger than text-sm */
+    line-height: 1.3rem !important;
+  }
+  
+  .content-wrapper .grid > div {
+    padding: 0.75rem !important; /* p-3 equivalent */
+  }
 }
 </style> 

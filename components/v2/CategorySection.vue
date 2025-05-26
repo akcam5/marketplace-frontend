@@ -1,5 +1,5 @@
 <template>
-  <section class="py-2 md:py-6 full-width-container">
+  <section class="py-2 md:py-1 full-width-container">
     <div class="content-wrapper">
       <!-- Section title -->
       <div class="flex items-center justify-between mb-4 md:mb-6">

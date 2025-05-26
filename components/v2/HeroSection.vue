@@ -1,21 +1,25 @@
 <template>
-  <div class="py-2 md:py-8">
-    <div class="relative bg-gradient-to-b from-[#A78675] to-[#DDCDBA] rounded-[20px] overflow-hidden h-[280px] md:h-[566px]">
+  <div class="py-2 md:pt-4 md:pb-0">
+    <div class="relative bg-gradient-to-b from-[#A78675] to-[#DDCDBA] rounded-[20px] overflow-hidden h-[280px] md:h-[400px]">
       <!-- Background Text -->
       <div class="absolute inset-0 pointer-events-none select-none">
-        <span class="text-[2.5rem] sm:text-[4rem] md:text-[10rem] font-bold absolute bottom-[-0.3rem] sm:bottom-[-0.8rem] md:bottom-[-2rem] left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#DDCDBA] to-[#A78675] text-transparent bg-clip-text tracking-[0.15em]">KADEEL</span>
+        <span class="text-[2.5rem] sm:text-[4rem] md:text-[8rem] font-bold absolute bottom-[-0.3rem] sm:bottom-[-0.8rem] md:bottom-[-1.5rem] left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#DDCDBA] to-[#A78675] text-transparent bg-clip-text tracking-[0.15em]">KADEEL</span>
       </div>
 
-      <div class="w-full h-full px-3 md:px-8 py-3 md:py-8">
+      <div class="w-full h-full px-3 md:px-8 py-3 md:py-4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-8 h-full items-center">
           <!-- Text Content -->
-          <div class="space-y-2 md:space-y-8 z-10">
-            <h1 class="text-xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
-              {{ slides[currentSlideIndex].title }}
-            </h1>
-            <p class="text-sm md:text-xl text-white/90">
-              {{ slides[currentSlideIndex].description }}
-            </p>
+          <div class="space-y-2 md:space-y-4 z-10">
+            <Transition name="slide-text" mode="out-in">
+              <h1 :key="`title-${currentSlideIndex}`" class="text-xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
+                {{ slides[currentSlideIndex].title }}
+              </h1>
+            </Transition>
+            <Transition name="slide-text-delayed" mode="out-in">
+              <p :key="`desc-${currentSlideIndex}`" class="text-sm md:text-lg text-white/90">
+                {{ slides[currentSlideIndex].description }}
+              </p>
+            </Transition>
             <div class="flex flex-col md:flex-row items-start flex-wrap gap-2 md:gap-4">
               <NuxtLink 
                 to="/listings" 
@@ -34,7 +38,7 @@
             </div>
 
             <!-- Slideshow Navigation -->
-            <div class="flex items-center gap-2 mt-2 md:mt-8">
+            <div class="flex items-center gap-2 mt-2 md:mt-4">
               <button 
                 v-for="(_, index) in slides" 
                 :key="index"
@@ -48,11 +52,34 @@
                   ]"
                 ></div>
               </button>
+              
+              <!-- Progress Circle -->
+              <button
+                @click="toggleAutoAdvance"
+                class="relative w-3 md:w-4 h-3 md:h-4 rounded-full border border-white border-opacity-40 flex items-center justify-center hover:border-opacity-60 transition-all duration-200 ml-2"
+                :class="{ 'bg-white bg-opacity-10': !isPlaying }"
+              >
+                <!-- Progress fill -->
+                <div 
+                  v-if="isPlaying"
+                  class="absolute inset-0 rounded-full bg-white bg-opacity-30"
+                  :style="{ 
+                    background: `conic-gradient(white ${progress}%, transparent ${progress}%)`,
+                    borderRadius: '50%'
+                  }"
+                ></div>
+                
+                <!-- Pause/Play indicator -->
+                <div class="relative z-10">
+                  <div v-if="isPlaying" class="w-0.5 md:w-1 h-0.5 md:h-1 bg-white rounded-full"></div>
+                  <div v-else class="w-0 h-0 border-l-[2px] md:border-l-[3px] border-l-white border-t-[1.5px] md:border-t-[2px] border-t-transparent border-b-[1.5px] md:border-b-[2px] border-b-transparent ml-[0.5px] md:ml-[1px]"></div>
+                </div>
+              </button>
             </div>
           </div>
 
           <!-- Image Slider - Desktop -->
-          <div class="relative hidden md:block h-full max-h-[450px] overflow-hidden">
+          <div class="relative hidden md:block h-full max-h-[320px] overflow-hidden">
             <TransitionGroup 
               name="slide" 
               tag="div"
@@ -126,7 +153,10 @@ const slides = [
 ]
 
 const currentSlideIndex = ref(0)
+const isPlaying = ref(true)
+const progress = ref(0)
 let slideInterval = null
+let progressInterval = null
 
 const goToSlide = (index) => {
   currentSlideIndex.value = index
@@ -146,14 +176,50 @@ const resetInterval = () => {
 }
 
 const startInterval = () => {
-  // Clear any existing interval first
+  // Clear any existing intervals first
   if (slideInterval) {
     clearInterval(slideInterval)
   }
-  // Set new interval
+  if (progressInterval) {
+    clearInterval(progressInterval)
+  }
+  
+  if (!isPlaying.value) return
+  
+  progress.value = 0
+  
+  // Progress animation (updates every 100ms for smooth animation)
+  progressInterval = setInterval(() => {
+    if (isPlaying.value) {
+      progress.value += (100 / (5000 / 100)) // 5000ms total, update every 100ms
+      if (progress.value >= 100) {
+        progress.value = 0
+      }
+    }
+  }, 100)
+  
+  // Set slide change interval
   slideInterval = setInterval(() => {
-    currentSlideIndex.value = (currentSlideIndex.value + 1) % slides.length
+    if (isPlaying.value) {
+      currentSlideIndex.value = (currentSlideIndex.value + 1) % slides.length
+      progress.value = 0
+    }
   }, 5000)
+}
+
+const toggleAutoAdvance = () => {
+  isPlaying.value = !isPlaying.value
+  
+  if (isPlaying.value) {
+    startInterval()
+  } else {
+    if (slideInterval) {
+      clearInterval(slideInterval)
+    }
+    if (progressInterval) {
+      clearInterval(progressInterval)
+    }
+  }
 }
 
 const handleImageLoad = () => {
@@ -169,6 +235,9 @@ onMounted(() => {
 onUnmounted(() => {
   if (slideInterval) {
     clearInterval(slideInterval)
+  }
+  if (progressInterval) {
+    clearInterval(progressInterval)
   }
 })
 </script>
@@ -189,10 +258,58 @@ onUnmounted(() => {
   transform: translateX(-100%);
 }
 
+/* Hero text transitions */
+.slide-text-enter-active {
+  transition: all 0.6s ease-out;
+}
+
+.slide-text-leave-active {
+  transition: all 0.3s ease-in;
+}
+
+.slide-text-enter-from {
+  opacity: 0;
+  transform: translateX(50px);
+}
+
+.slide-text-leave-to {
+  opacity: 0;
+  transform: translateX(-30px);
+}
+
+.slide-text-delayed-enter-active {
+  transition: all 0.6s ease-out 0.1s;
+}
+
+.slide-text-delayed-leave-active {
+  transition: all 0.3s ease-in;
+}
+
+.slide-text-delayed-enter-from {
+  opacity: 0;
+  transform: translateX(50px);
+}
+
+.slide-text-delayed-leave-to {
+  opacity: 0;
+  transform: translateX(-30px);
+}
+
 @media (max-width: 768px) {
   .slide-enter-from,
   .slide-leave-to {
     transform: translateX(50%);
+  }
+  
+  /* Reduce animation distance on mobile */
+  .slide-text-enter-from,
+  .slide-text-delayed-enter-from {
+    transform: translateX(30px);
+  }
+  
+  .slide-text-leave-to,
+  .slide-text-delayed-leave-to {
+    transform: translateX(-20px);
   }
 }
 </style> 

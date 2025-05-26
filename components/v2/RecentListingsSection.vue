@@ -1,8 +1,8 @@
 <template>
-  <div class="my-6 md:my-12 full-width-container">
+  <div class="my-6 md:my-6 full-width-container">
     <div class="content-wrapper">
-      <div class="flex items-center justify-between mb-4 md:mb-6">
-        <h2 class="section-title text-lg md:text-2xl font-bold">Les tendances <span class="section-title-highlight text-[#94B0B3]">du moment !</span></h2>
+      <div class="flex items-center justify-between mb-4 md:mb-3">
+        <h2 class="section-title text-lg md:text-xl font-bold">Les tendances <span class="section-title-highlight text-[#94B0B3]">du moment !</span></h2>
         <NuxtLink to="/listings" class="section-link text-[#94B0B3] text-sm md:text-base underline">Voir tout</NuxtLink>
       </div>
 
@@ -55,7 +55,7 @@
                   <div class="flex justify-between items-start">
                     <div>
                       <h3 class="font-bold text-sm md:text-lg line-clamp-1">{{ listing.title }}</h3>
-                      <p class="text-xs md:text-sm text-gray-600 line-clamp-2">{{ listing.description }}</p>
+                      <p class="text-xs md:text-sm text-gray-600 line-clamp-2 md:line-clamp-1">{{ listing.description.length > 12 ? listing.description.substring(0, 12) + '...' : listing.description }}</p>
                     </div>
                     <div class="text-right">
                       <p class="font-bold text-sm md:text-base">{{ formatPrice(listing.price) }} FG</p>
@@ -556,6 +556,33 @@ onUnmounted(() => {
     width: 100%;
     padding-left: 0;
     padding-right: 0;
+  }
+}
+
+/* Desktop styles for smaller cards */
+@media (min-width: 769px) {
+  .product-card {
+    width: 220px; /* Reduced from 260px */
+  }
+  
+  .image-container {
+    height: 200px; /* Reduced from 260px */
+    padding: 12px; /* Reduced from 15px */
+  }
+  
+  .contact-button {
+    height: 38px; /* Reduced from 42px */
+    width: 218px; /* Reduced to match card width */
+    font-size: 13px; /* Smaller font */
+  }
+  
+  .contact-button-container {
+    margin: 12px 0; /* Reduced from 15px */
+  }
+  
+  /* Truncate description to 1 line on desktop for consistent height */
+  .product-info p {
+    -webkit-line-clamp: 1;
   }
 }
 </style> 
