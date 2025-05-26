@@ -46,20 +46,10 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                   </svg>
                 <!-- User avatar with fallback to initials -->
-                <div class="relative w-10 h-10 rounded-full overflow-hidden">
-                  <img 
-                    v-if="hasProfilePicture" 
-                    :src="profilePictureUrl" 
-                    alt="Profile" 
-                    class="w-full h-full object-cover"
-                  />
-                  <div 
-                    v-else 
-                    class="w-full h-full bg-gray-200 text-teal-600 flex items-center justify-center font-bold text-lg"
-                  >
-                    {{ userInitials }}
-                  </div>
-                </div>
+                <UserAvatar 
+                  :user="user" 
+                  size="md"
+                />
                 <div class="user-info flex items-center">
                   <!-- User name and badge in vertical stack -->
                   <div class="flex flex-col mr-2">
@@ -199,20 +189,10 @@
           <!-- User info section at the top in mobile menu for authenticated users -->
           <div v-if="isAuthenticated" class="flex items-center space-x-2 justify-center mb-1">
             <!-- User avatar with fallback to initials -->
-            <div class="w-8 h-8 rounded-full overflow-hidden">
-              <img 
-                v-if="hasProfilePicture" 
-                :src="profilePictureUrl" 
-                alt="Profile" 
-                class="w-full h-full object-cover"
-              />
-              <div 
-                v-else 
-                class="w-full h-full bg-gray-200 text-teal-600 flex items-center justify-center font-bold text-md"
-              >
-                {{ userInitials }}
-              </div>
-            </div>
+            <UserAvatar 
+              :user="user" 
+              size="sm"
+            />
             <div>
               <div class="text-sm font-medium" style="color: #568991;">{{ displayUserName }}</div>
               <div class="flex items-center">
@@ -289,6 +269,7 @@ import { useRoute } from 'vue-router';
 import { useAuthStore } from '~/store/auth';
 import { useChatStore } from '~/store/chat';
 import { storeToRefs } from 'pinia';
+import UserAvatar from '~/components/UserAvatar.vue';
 
 // Mobile menu state
 const mobileMenuOpen = ref(false);
@@ -310,38 +291,6 @@ const { unreadCount } = storeToRefs(chatStore);
 // User dropdown state
 const userDropdownOpen = ref(false);
 const profileDropdownRef = ref(null);
-
-// Generate initials from user name
-const userInitials = computed(() => {
-  if (!hasUserName.value) return 'U';
-  
-  return displayUserName.value
-    .split(' ')
-    .map(word => word.charAt(0))
-    .join('')
-    .toUpperCase();
-});
-
-// Computed property specifically for profile picture visibility
-const hasProfilePicture = computed(() => {
-  if (!user.value) return false;
-  
-  const profilePicture = user.value.profilePicture;
-  
-  // Strict validation: must be a non-empty string after trimming
-  return !!(
-    profilePicture && 
-    typeof profilePicture === 'string' && 
-    profilePicture.trim() !== '' &&
-    profilePicture.trim().length > 0
-  );
-});
-
-// Computed property for the clean profile picture URL
-const profilePictureUrl = computed(() => {
-  if (!hasProfilePicture.value) return null;
-  return user.value.profilePicture.trim();
-});
 
 // Computed property for user name validation
 const hasUserName = computed(() => {

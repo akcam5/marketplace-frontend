@@ -57,11 +57,10 @@
           <!-- User Info -->
           <div class="flex items-center justify-between mb-3">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-v2-teal/20 flex items-center justify-center">
-                <span class="text-v2-teal font-medium">
-                  {{ getInitials(getOtherParticipant(conv)?.name) }}
-                </span>
-              </div>
+              <UserAvatar 
+                :user="getOtherParticipant(conv)" 
+                size="md"
+              />
               
               <div class="flex-1 min-w-0">
                 <h3 class="font-medium text-gray-900 truncate">
@@ -170,17 +169,6 @@ const {
 } = storeToRefs(chatStore)
 
 const { setCurrentConversation } = chatStore
-
-// Get user initials for avatar
-const getInitials = (name) => {
-  if (!name) return '?'
-  return name
-    .split(' ')
-    .map(word => word[0])
-    .join('')
-    .toUpperCase()
-    .slice(0, 2)
-}
 
 const getOtherParticipant = (conversation) => {
   if (!authStore.user || !conversation?.participants) return {}

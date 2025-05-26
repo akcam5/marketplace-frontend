@@ -20,11 +20,10 @@
       <!-- Chat Header -->
       <div class="border-b border-gray-200 px-4 py-3 flex-shrink-0">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-v2-teal/20 flex items-center justify-center flex-shrink-0">
-            <span class="font-medium text-v2-teal">
-              {{ getInitials(otherParticipant?.name) }}
-            </span>
-          </div>
+          <UserAvatar 
+            :user="otherParticipant" 
+            size="md"
+          />
           <div class="flex-1 min-w-0">
             <h3 class="font-medium text-gray-900 truncate">
               {{ otherParticipant?.name || 'Utilisateur inconnu' }}
@@ -91,14 +90,11 @@
             }"
           >
             <!-- Sender Avatar (only for received messages) -->
-            <div 
+            <UserAvatar 
               v-if="!isOwnMessage(message)" 
-              class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
-            >
-              <span class="text-sm font-medium text-v2-teal">
-                {{ getInitials(message.sender?.name) }}
-              </span>
-            </div>
+              :user="message.sender"
+              size="sm"
+            />
 
             <!-- Message Content -->
             <div
@@ -167,6 +163,7 @@ import { ref, computed, watch, nextTick } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useChatStore } from '~/store/chat'
 import { useAuthStore } from '~/store/auth'
+import UserAvatar from '~/components/UserAvatar.vue'
 
 const chatStore = useChatStore()
 const authStore = useAuthStore()
@@ -193,16 +190,6 @@ const otherParticipant = computed(() => {
 })
 
 // Helper Functions
-const getInitials = (name) => {
-  if (!name) return '?'
-  return name
-    .split(' ')
-    .map(word => word[0])
-    .join('')
-    .toUpperCase()
-    .slice(0, 2)
-}
-
 const formatPrice = (price) => {
   return new Intl.NumberFormat('en-US', {
     minimumFractionDigits: 0,
