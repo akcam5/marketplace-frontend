@@ -1,7 +1,7 @@
 # KADEEL Marketplace Frontend - Documentation Technique
 
 ## Vue d'ensemble du projet
-KADEEL est une application marketplace moderne construite avec Vue.js qui sert de plateforme complète de commerce électronique en Guinée. L'application propose une marketplace générale avec authentification utilisateur, chat en temps réel, gestion des annonces, et inclut également un service de placement professionnel.
+KADEEL est une application marketplace moderne construite avec Vue.js qui sert de plateforme complète pour les services de placement professionnel et les fonctionnalités de marketplace générale en Guinée. L'application propose un service de placement professionnel, une authentification utilisateur, un chat en temps réel, et une gestion des annonces.
 
 ## Stack Technique & Architecture
 
@@ -56,13 +56,12 @@ KADEEL est une application marketplace moderne construite avec Vue.js qui sert d
 
 ### Implémentation des Fonctionnalités Clés
 
-#### 1. Fonctionnalité Marketplace Principale
-- Création et gestion d'annonces
-- Carrousel d'images pour les produits
-- Capacités de recherche et filtrage avancées
-- Organisation basée sur les catégories
-- Modales de contact vendeur
-- Système de notation et avis
+#### 1. Service de Placement Professionnel (`pages/jobs.vue`)
+- Informations complètes sur le placement professionnel
+- Explication du processus en plusieurs étapes
+- Segmentation du public cible
+- Intégration de contact (email, WhatsApp)
+- Intégration de formulaire externe (Tally.so)
 
 #### 2. Système d'Authentification Utilisateur
 - Fonctionnalité de connexion/inscription
@@ -77,11 +76,15 @@ KADEEL est une application marketplace moderne construite avec Vue.js qui sert d
 - Avatars et profils utilisateur
 - Interface de communication en temps réel
 
-#### 4. Service de Placement Professionnel
-- Page dédiée au placement professionnel avec informations complètes, processus en plusieurs étapes, et intégration de contact (email, WhatsApp) via formulaire externe (Tally.so).
+#### 4. Fonctionnalité Marketplace
+- Création et gestion d'annonces
+- Carrousel d'images pour les produits
+- Capacités de recherche et filtrage
+- Organisation basée sur les catégories
+- Modales de contact vendeur
 
 #### 5. Layouts Responsives
-- **Layout V2** - Design moderne et épuré
+- **Layout V2** - Design moderne et épuré pour le placement professionnel
 - **Layout Par Défaut** - Layout marketplace standard
 - Composants optimisés mobile
 
