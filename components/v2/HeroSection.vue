@@ -125,30 +125,31 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 
 const slides = [
-  {
-    title: "Votre Marketplace de Confiance",
-    description: "Découvrez une plateforme sécurisée pour acheter et vendre tout ce que vous aimez.",
-    image: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80"
+{
+    title: "Bienvenue dans votre nouvel espace d'échange",
+    description: "KADEEL rassemble vendeurs et acheteurs pour des échanges faciles, rapides et accessibles à tous.",
+    image: "/images/homePageHeroSection/panierordi.JPG"
   },
   {
-    title: "Des Produits Uniques et Locaux",
-    description: "Connectez-vous avec des vendeurs locaux et découvrez des produits authentiques près de chez vous.",
-    image: "https://images.unsplash.com/photo-1534723452862-4c874018d66d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80"
+    title: "KADEEL, c'est simple comme ça",
+    description: "Inscrivez-vous, publiez une annonce et commencez à vendre ou acheter. Tout se passe depuis votre téléphone.",
+    // image: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80"
+    image: "/images/homePageHeroSection/femmesouriretelephone.JPG"
   },
   {
-    title: "Mode, Maison, High-Tech et Plus",
-    description: "Explorez une large gamme de catégories et trouvez exactement ce que vous cherchez.",
-    image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80"
+    title: "Publiez en quelques clics",
+    description: "Mettez en avant vos produits, gagnez en visibilité et trouvez vos prochains clients sur KADEEL.",
+    image: "/images/homePageHeroSection/femmeordigenou.JPG"
   },
   {
-    title: "Vendez Facilement vos Produits",
-    description: "Créez votre boutique en ligne en quelques clics et atteignez des milliers d'acheteurs.",
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80"
+    title: "Publiez, c'est en ligne",
+    description: "Ajoutez votre annonce sur KADEEL et soyez visible par des centaines d'acheteurs, sans complication.",
+    image: "/images/homePageHeroSection/femmeordimain.JPG"
   },
   {
-    title: "Rencontrez et Échangez",
-    description: "Rejoignez une communauté dynamique d'acheteurs et vendeurs, et créez des connexions enrichissantes.",
-    image: "https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80"
+    title: "Connectez acheteurs et vendeurs",
+    description: "Un clic, une commande, une remise en main propre. KADEEL connecte vendeurs et acheteurs, simplement.",
+    image: "/images/homePageHeroSection/femmevendeur.JPG"
   }
 ]
 
@@ -191,7 +192,7 @@ const startInterval = () => {
   // Progress animation (updates every 100ms for smooth animation)
   progressInterval = setInterval(() => {
     if (isPlaying.value) {
-      progress.value += (100 / (5000 / 100)) // 5000ms total, update every 100ms
+      progress.value += (100 / (8000 / 100)) // 8000ms total, update every 100ms
       if (progress.value >= 100) {
         progress.value = 0
       }
@@ -204,7 +205,7 @@ const startInterval = () => {
       currentSlideIndex.value = (currentSlideIndex.value + 1) % slides.length
       progress.value = 0
     }
-  }, 5000)
+  }, 8000)
 }
 
 const toggleAutoAdvance = () => {
