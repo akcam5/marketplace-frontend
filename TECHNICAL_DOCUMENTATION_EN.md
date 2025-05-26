@@ -1,7 +1,7 @@
 # KADEEL Marketplace Frontend - Technical Documentation
 
 ## Project Overview
-KADEEL is a modern marketplace application built as a Vue.js frontend that serves as a comprehensive platform for professional job placement services and general marketplace functionality in Guinea. The application features a professional job placement service, user authentication, real-time chat, and listing management.
+KADEEL is a modern marketplace application built as a Vue.js frontend that serves as a comprehensive e-commerce platform in Guinea. The application features a general marketplace with user authentication, real-time chat, listing management, and also includes a professional job placement service.
 
 ## Tech Stack & Architecture
 
@@ -56,12 +56,13 @@ KADEEL is a modern marketplace application built as a Vue.js frontend that serve
 
 ### Key Features Implementation
 
-#### 1. Job Placement Service (`pages/jobs.vue`)
-- Comprehensive job placement information
-- Multi-step process explanation
-- Target audience segmentation
-- Contact integration (email, WhatsApp)
-- External form integration (Tally.so)
+#### 1. Core Marketplace Functionality
+- Listing creation and management
+- Image carousel for products
+- Advanced search and filtering capabilities
+- Category-based organization
+- Contact seller modals
+- Rating and review system
 
 #### 2. User Authentication System
 - Login/Register functionality
@@ -76,15 +77,11 @@ KADEEL is a modern marketplace application built as a Vue.js frontend that serve
 - User avatars and profiles
 - Real-time communication interface
 
-#### 4. Marketplace Functionality
-- Listing creation and management
-- Image carousel for products
-- Search and filtering capabilities
-- Category-based organization
-- Contact seller modals
+#### 4. Job Placement Service
+- Dedicated job placement page with comprehensive information, multi-step process explanation, and contact integration (email, WhatsApp) via external form (Tally.so).
 
 #### 5. Responsive Layouts
-- **V2 Layout** - Modern, clean design for job placement
+- **V2 Layout** - Modern, clean design
 - **Default Layout** - Standard marketplace layout
 - Mobile-optimized components
 

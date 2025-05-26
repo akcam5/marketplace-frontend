@@ -1,45 +1,37 @@
-# Nuxt 3 Minimal Starter
+# KADEEL Marketplace Frontend
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+A modern e-commerce marketplace platform built with Nuxt.js 3 and Vue.js, serving the Guinean market.
 
-## TODO
-Set up env vars for production
-set up env vars for runtime config and github secrets
+## Features
+
+- 🛒 **Marketplace** - Product listings, search, and categories
+- 💬 **Real-time Chat** - Communication between buyers and sellers
+- 🔐 **Authentication** - User registration, login, and profile management
+- 📱 **Responsive Design** - Mobile-first approach with Tailwind CSS
+- 💼 **Job Placement** - Professional placement services
+
+## Tech Stack
+
+- **Framework**: Nuxt.js 3.12.4
+- **Frontend**: Vue.js with TypeScript
+- **Styling**: Tailwind CSS
+- **State Management**: Pinia
+- **Icons**: Heroicons, Tabler Icons, Lucide
 
 ## Setup
 
-Make sure to install the dependencies:
+Install dependencies:
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
 ```
 
-## Development Server
+## Development
 
 Start the development server on `http://localhost:3000`:
 
 ```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm run dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
 ## Production
@@ -47,33 +39,45 @@ bun run dev
 Build the application for production:
 
 ```bash
-# npm
 npm run build
-
-# pnpm
-pnpm run build
-
-# yarn
-yarn build
-
-# bun
-bun run build
 ```
 
-Locally preview production build:
+Preview production build:
 
 ```bash
-# npm
 npm run preview
-
-# pnpm
-pnpm run preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Generate static site:
+
+```bash
+npm run generate
+```
+
+## Environment Variables
+
+Create a `.env` file in the root directory:
+
+```env
+API_BASE=http://localhost:3000
+```
+
+## Project Structure
+
+```
+├── components/     # Reusable Vue components
+├── pages/         # File-based routing
+├── layouts/       # Layout components
+├── store/         # Pinia state management
+├── composables/   # Composition functions
+├── assets/        # Static assets
+└── public/        # Public files
+```
+
+## Contributing
+
+1. Fork the repository
+2. Create your feature branch
+3. Commit your changes
+4. Push to the branch
+5. Open a Pull Request
