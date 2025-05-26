@@ -91,7 +91,10 @@
                 :src="slide.image"
                 :alt="slide.title"
                 v-show="currentSlideIndex === index"
-                class="absolute inset-0 w-full h-full object-cover rounded-lg"
+                :class="[
+                  'absolute inset-0 w-full h-full rounded-lg',
+                  slide.image.includes('panierordi_bg.png') ? 'object-contain' : 'object-cover'
+                ]"
                 style="box-shadow: 10px 0px 30px 0px #0000004D;"
               />
             </TransitionGroup>
@@ -110,8 +113,10 @@
                 :src="slide.image"
                 :alt="slide.title"
                 v-show="currentSlideIndex === index"
-                class="w-full h-[135px] object-cover rounded-lg"
-                style="box-shadow: 10px 0px 30px 0px #0000004D;"
+                :class="[
+                  'w-full h-[135px] rounded-lg',
+                  slide.image.includes('panierordi_bg.png') ? 'object-contain' : 'object-cover'
+                ]"
               />
             </TransitionGroup>
           </div>
@@ -128,28 +133,28 @@ const slides = [
 {
     title: "Bienvenue dans votre nouvel espace d'échange",
     description: "KADEEL rassemble vendeurs et acheteurs pour des échanges faciles, rapides et accessibles à tous.",
-    image: "/images/homePageHeroSection/panierordi.JPG"
+    image: "/images/homePageHeroSection/panierordi_bg.png"
   },
   {
     title: "KADEEL, c'est simple comme ça",
     description: "Inscrivez-vous, publiez une annonce et commencez à vendre ou acheter. Tout se passe depuis votre téléphone.",
     // image: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80"
-    image: "/images/homePageHeroSection/femmesouriretelephone.JPG"
+    image: "/images/homePageHeroSection/femmesouriretelephone_bg.png"
   },
   {
     title: "Publiez en quelques clics",
     description: "Mettez en avant vos produits, gagnez en visibilité et trouvez vos prochains clients sur KADEEL.",
-    image: "/images/homePageHeroSection/femmeordigenou.JPG"
+    image: "/images/homePageHeroSection/femmeordigenou_bg.png"
   },
   {
     title: "Publiez, c'est en ligne",
     description: "Ajoutez votre annonce sur KADEEL et soyez visible par des centaines d'acheteurs, sans complication.",
-    image: "/images/homePageHeroSection/femmeordimain.JPG"
+    image: "/images/homePageHeroSection/femmeordimain_bg.png"
   },
   {
     title: "Connectez acheteurs et vendeurs",
     description: "Un clic, une commande, une remise en main propre. KADEEL connecte vendeurs et acheteurs, simplement.",
-    image: "/images/homePageHeroSection/femmevendeur.JPG"
+    image: "/images/homePageHeroSection/femmevendeur_bg.png"
   }
 ]
 
