@@ -20,14 +20,36 @@
       <!-- Chat Header -->
       <div class="border-b border-gray-200 px-4 py-3 flex-shrink-0">
         <div class="flex items-center gap-3">
+          <!-- Clickable User Avatar -->
+          <NuxtLink 
+            v-if="otherParticipant?._id"
+            :to="`/seller/${otherParticipant._id}`"
+            class="flex-shrink-0"
+          >
+            <UserAvatar 
+              :user="otherParticipant" 
+              size="md"
+            />
+          </NuxtLink>
           <UserAvatar 
+            v-else
             :user="otherParticipant" 
             size="md"
           />
+          
           <div class="flex-1 min-w-0">
-            <h3 class="font-medium text-gray-900 truncate">
+            <!-- Clickable User Name -->
+            <NuxtLink 
+              v-if="otherParticipant?._id"
+              :to="`/seller/${otherParticipant._id}`"
+              class="font-medium text-gray-900 hover:text-v2-teal transition-colors truncate block"
+            >
+              {{ otherParticipant?.name || 'Utilisateur inconnu' }}
+            </NuxtLink>
+            <h3 v-else class="font-medium text-gray-900 truncate">
               {{ otherParticipant?.name || 'Utilisateur inconnu' }}
             </h3>
+            
             <!-- Clickable listing info -->
             <NuxtLink 
               v-if="currentConversation.listing?._id"
@@ -120,8 +142,18 @@
             }"
           >
             <!-- Sender Avatar (only for received messages) -->
+            <NuxtLink 
+              v-if="!isOwnMessage(message) && message.sender?._id" 
+              :to="`/seller/${message.sender._id}`"
+              class="flex-shrink-0"
+            >
+              <UserAvatar 
+                :user="message.sender"
+                size="sm"
+              />
+            </NuxtLink>
             <UserAvatar 
-              v-if="!isOwnMessage(message)" 
+              v-else-if="!isOwnMessage(message)"
               :user="message.sender"
               size="sm"
             />
