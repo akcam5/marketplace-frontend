@@ -10,6 +10,7 @@
           :profileImage="sellerInfo?.profilePicture || ''"
           :sellerSince="sellerInfo?.createdAt ? new Date(sellerInfo.createdAt).getFullYear() : ''"
           :totalListings="listings.length.toString()"
+          :isCurrentUser="isOwner"
         />
       </div>
       
@@ -74,6 +75,7 @@
               :profileImage="sellerInfo?.profilePicture || ''"
               :sellerSince="sellerInfo?.createdAt ? new Date(sellerInfo.createdAt).getFullYear() : ''"
               :totalListings="listings.length.toString()"
+              :isCurrentUser="isOwner"
             />
           </div>
           

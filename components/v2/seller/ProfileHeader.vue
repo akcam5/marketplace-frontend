@@ -29,8 +29,9 @@
           <span class="md:inline block max-w-full md:max-w-none truncate">{{ location }}</span>
         </div>
         
-        <!-- Desktop button with text -->
+        <!-- Desktop button with text - only show for current user -->
         <NuxtLink 
+          v-if="isCurrentUser"
           to="/create-listing"
           style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
           class="hidden md:flex text-white py-2 px-4 rounded-[10px] items-center gap-2 transition-colors">
@@ -40,8 +41,9 @@
           Créer une annonce
         </NuxtLink>
         
-        <!-- Mobile button with + icon only -->
+        <!-- Mobile button with + icon only - only show for current user -->
         <NuxtLink 
+          v-if="isCurrentUser"
           to="/create-listing"
           style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
           class="md:hidden flex text-white p-1.5 rounded-full items-center justify-center transition-colors">
@@ -113,6 +115,10 @@ const props = defineProps({
   totalListings: {
     type: [String, Number],
     default: '30'
+  },
+  isCurrentUser: {
+    type: Boolean,
+    default: false
   }
 })
 
