@@ -28,21 +28,51 @@
             <h3 class="font-medium text-gray-900 truncate">
               {{ otherParticipant?.name || 'Utilisateur inconnu' }}
             </h3>
-            <p class="text-sm text-gray-500 truncate">
+            <!-- Clickable listing info -->
+            <NuxtLink 
+              v-if="currentConversation.listing?._id"
+              :to="`/listings/${currentConversation.listing._id}`"
+              class="text-sm text-gray-500 hover:text-v2-teal transition-colors truncate block"
+            >
               {{ currentConversation.listing?.title || 'Annonce introuvable' }} - 
               {{ formatPrice(currentConversation.listing?.price || 0) }} FG
+            </NuxtLink>
+            <p v-else class="text-sm text-gray-500 truncate">
+              Annonce introuvable
             </p>
           </div>
-          <!-- Listing Status Badge -->
-          <div 
-            v-if="currentConversation.listing?.state && currentConversation.listing.state !== 'active'"
-            class="px-2 py-1 rounded-full text-sm font-medium"
-            :class="{
-              'bg-yellow-100 text-yellow-800': currentConversation.listing.state === 'onhold',
-              'bg-red-100 text-red-800': currentConversation.listing.state === 'sold'
-            }"
-          >
-            {{ currentConversation.listing.state === 'onhold' ? 'En attente' : 'Vendu' }}
+          
+          <!-- Action buttons -->
+          <div class="flex items-center gap-2">
+            <!-- Listing Status Badge -->
+            <div 
+              v-if="currentConversation.listing?.state && currentConversation.listing.state !== 'active'"
+              class="px-2 py-1 rounded-full text-sm font-medium"
+              :class="{
+                'bg-yellow-100 text-yellow-800': currentConversation.listing.state === 'onhold',
+                'bg-red-100 text-red-800': currentConversation.listing.state === 'sold'
+              }"
+            >
+              {{ currentConversation.listing.state === 'onhold' ? 'En attente' : 'Vendu' }}
+            </div>
+            
+            <!-- View Listing Button -->
+            <NuxtLink 
+              v-if="currentConversation.listing?._id"
+              :to="`/listings/${currentConversation.listing._id}`"
+              class="p-2 rounded-full hover:bg-gray-100 transition-colors group/listing relative"
+            >
+              <svg class="w-5 h-5 text-gray-500 group-hover/listing:text-v2-teal transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+              
+              <!-- Tooltip -->
+              <div class="absolute right-0 -bottom-8 hidden group-hover/listing:block">
+                <div class="bg-gray-900 text-white text-xs rounded px-2 py-1 whitespace-nowrap">
+                  Voir l'annonce
+                </div>
+              </div>
+            </NuxtLink>
           </div>
         </div>
       </div>
@@ -392,5 +422,21 @@ onNuxtReady(async () => {
 
 .message-enter-active {
   animation: slideIn 0.3s ease-out;
+}
+
+/* Smooth tooltip transition */
+.group-hover\/listing\:block {
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 </style>
