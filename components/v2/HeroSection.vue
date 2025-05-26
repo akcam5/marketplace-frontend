@@ -79,7 +79,7 @@
           </div>
 
           <!-- Image Slider - Desktop -->
-          <div class="relative hidden md:block h-full max-h-[320px] overflow-hidden">
+          <div class="absolute bottom-0 right-0 hidden md:block z-10 w-[420px] h-[315px] overflow-hidden">
             <TransitionGroup 
               name="slide" 
               tag="div"
@@ -91,14 +91,14 @@
                 :src="slide.image"
                 :alt="slide.title"
                 v-show="currentSlideIndex === index"
-                class="absolute inset-0 w-full h-full object-cover"
+                class="absolute inset-0 w-full h-full object-cover rounded-lg"
                 style="box-shadow: 10px 0px 30px 0px #0000004D;"
               />
             </TransitionGroup>
           </div>
           
           <!-- Image for Mobile -->
-          <div class="md:hidden absolute bottom-2 right-2 z-10 w-[100px]">
+          <div class="md:hidden absolute bottom-0 right-0 z-10 w-[180px]">
             <TransitionGroup 
               name="slide" 
               tag="div"
@@ -110,7 +110,7 @@
                 :src="slide.image"
                 :alt="slide.title"
                 v-show="currentSlideIndex === index"
-                class="w-full h-[75px] object-cover rounded-lg"
+                class="w-full h-[135px] object-cover rounded-lg"
                 style="box-shadow: 10px 0px 30px 0px #0000004D;"
               />
             </TransitionGroup>
