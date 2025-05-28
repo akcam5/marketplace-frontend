@@ -120,19 +120,19 @@
       <!-- Desktop Navigation -->
       <nav class="hidden md:flex space-x-8 items-center justify-between">
         <div class="flex space-x-10">
-          <NuxtLink to="/" class="text-base font-medium text-gray-700 hover:text-v2-teal">
+          <NuxtLink to="/" class="text-base font-medium transition-colors" :class="route.path === '/' ? 'text-v2-teal' : 'text-gray-700 hover:text-v2-teal'">
             Accueil
           </NuxtLink>
-          <NuxtLink to="/listings" class="text-base font-medium text-gray-700 hover:text-v2-teal">
+          <NuxtLink to="/listings" class="text-base font-medium transition-colors" :class="route.path === '/listings' || route.path.startsWith('/listings') ? 'text-v2-teal' : 'text-gray-700 hover:text-v2-teal'">
             Produits & Services
           </NuxtLink>
-          <NuxtLink to="/create-listing" class="text-base font-medium text-gray-700 hover:text-v2-teal">
+          <NuxtLink to="/create-listing" class="text-base font-medium transition-colors" :class="route.path === '/create-listing' || route.path.startsWith('/create-listing') ? 'text-v2-teal' : 'text-gray-700 hover:text-v2-teal'">
             Vendre un produit
           </NuxtLink>
-          <NuxtLink to="/about" class="text-base font-medium text-gray-700 hover:text-v2-teal">
+          <NuxtLink to="/about" class="text-base font-medium transition-colors" :class="route.path === '/about' || route.path.startsWith('/about') ? 'text-v2-teal' : 'text-gray-700 hover:text-v2-teal'">
             À propos
           </NuxtLink>
-          <NuxtLink to="/jobs" class="text-base font-medium text-gray-700 hover:text-v2-teal">
+          <NuxtLink to="/jobs" class="text-base font-medium transition-colors" :class="route.path === '/jobs' || route.path.startsWith('/jobs') ? 'text-v2-teal' : 'text-gray-700 hover:text-v2-teal'">
             Kadeel Jobs
           </NuxtLink>
         </div>
@@ -192,19 +192,19 @@
             </div>
           </div>
 
-          <NuxtLink to="/" class="text-center text-sm font-medium text-gray-700 hover:text-v2-teal py-1" @click="closeMobileMenu">
+          <NuxtLink to="/" class="text-center text-sm font-medium transition-colors py-1" :class="route.path === '/' ? 'text-v2-teal' : 'text-gray-700 hover:text-v2-teal'" @click="closeMobileMenu">
             Accueil
           </NuxtLink>
-          <NuxtLink to="/listings" class="text-center text-sm font-medium text-gray-700 hover:text-v2-teal py-1" @click="closeMobileMenu">
+          <NuxtLink to="/listings" class="text-center text-sm font-medium transition-colors py-1" :class="route.path === '/listings' || route.path.startsWith('/listings') ? 'text-v2-teal' : 'text-gray-700 hover:text-v2-teal'" @click="closeMobileMenu">
             Produits & Services
           </NuxtLink>
-          <NuxtLink to="/create-listing" class="text-center text-sm font-medium text-gray-700 hover:text-v2-teal py-1" @click="closeMobileMenu">
+          <NuxtLink to="/create-listing" class="text-center text-sm font-medium transition-colors py-1" :class="route.path === '/create-listing' || route.path.startsWith('/create-listing') ? 'text-v2-teal' : 'text-gray-700 hover:text-v2-teal'" @click="closeMobileMenu">
             Vendre un produit
           </NuxtLink>
-          <NuxtLink to="/about" class="text-center text-sm font-medium text-gray-700 hover:text-v2-teal py-1" @click="closeMobileMenu">
+          <NuxtLink to="/about" class="text-center text-sm font-medium transition-colors py-1" :class="route.path === '/about' || route.path.startsWith('/about') ? 'text-v2-teal' : 'text-gray-700 hover:text-v2-teal'" @click="closeMobileMenu">
             À propos
           </NuxtLink>
-          <NuxtLink to="/jobs" class="text-center text-sm font-medium text-gray-700 hover:text-v2-teal py-1" @click="closeMobileMenu">
+          <NuxtLink to="/jobs" class="text-center text-sm font-medium transition-colors py-1" :class="route.path === '/jobs' || route.path.startsWith('/jobs') ? 'text-v2-teal' : 'text-gray-700 hover:text-v2-teal'" @click="closeMobileMenu">
             Kadeel Jobs
           </NuxtLink>
           <!-- Mobile User Profile or Login/Signup Buttons -->
