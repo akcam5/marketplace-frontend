@@ -27,6 +27,12 @@ export const useAuthStore = defineStore('auth', {
 
     setError(error) {
       this.error = error
+      // Auto-clear error after 5 seconds
+      if (error) {
+        setTimeout(() => {
+          this.error = null
+        }, 5000)
+      }
     },
 
     async login(credentials) {

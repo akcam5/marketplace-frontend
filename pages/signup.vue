@@ -56,10 +56,15 @@
                     @click="showPassword = !showPassword"
                     class="absolute inset-y-0 right-0 pr-3 flex items-center"
                   >
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path v-if="showPassword" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7A9.97 9.97 0 714.02 8.971m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
-                      <path v-else stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                      <path v-else stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    <!-- Eye slash icon (when password is visible) -->
+                    <svg v-if="showPassword" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3l18 18" />
+                    </svg>
+                    <!-- Eye icon (when password is hidden) -->
+                    <svg v-else xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                     </svg>
                   </button>
                 </div>
@@ -124,26 +129,10 @@
                   type="tel"
                   v-model="phoneNumber"
                   placeholder="Votre numéro de téléphone"
+                  pattern="[0-9\s\-\(\)\+]*"
+                  @input="validatePhoneInput"
                   class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-v2-teal focus:border-v2-teal text-base"
                 />
-              </div>
-
-              <!-- Terms Agreement -->
-              <div class="flex items-start">
-                <div class="flex items-center h-5">
-                  <input
-                    id="terms"
-                    type="checkbox"
-                    v-model="termsAgreed"
-                    required
-                    class="h-4 w-4 text-v2-teal focus:ring-v2-teal border-gray-300 rounded"
-                  />
-                </div>
-                <div class="ml-3 text-sm">
-                  <label for="terms" class="text-gray-600">
-                    En vous inscrivant, vous acceptez nos <a href="#" class="text-v2-teal hover:text-v2-teal-dark">Conditions d'utilisation</a> et notre <a href="#" class="text-v2-teal hover:text-v2-teal-dark">Politique de confidentialité</a>.
-                  </label>
-                </div>
               </div>
 
               <!-- Required fields note -->
@@ -155,21 +144,29 @@
               <div>
                 <button
                   type="submit"
-                  class="w-full flex justify-center py-3 px-4 border-0 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-v2-teal relative overflow-hidden transition-all duration-200"
+                  class="w-full flex justify-center items-center py-3 px-4 border-0 rounded-md text-base font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-v2-teal relative overflow-hidden transition-all duration-200"
                   :class="[
-                    isFormValid && !authStore.isLoading 
+                    isFormValid
                       ? 'text-white bg-gradient-to-b from-[#71A1A4] to-[#568991] hover:shadow-lg shadow-md transform -translate-y-[2px] hover:-translate-y-[1px]' 
-                      : 'text-gray-400 bg-gradient-to-b from-gray-200 to-gray-300 shadow cursor-not-allowed'
+                      : 'text-gray-400 bg-gradient-to-b from-gray-200 to-gray-300 shadow cursor-not-allowed',
+                    (authStore.isLoading || isSubmitting) ? 'pointer-events-none' : ''
                   ]"
-                  :disabled="!isFormValid || authStore.isLoading"
+                  :disabled="!isFormValid || authStore.isLoading || isSubmitting"
                 >
+                  <!-- Spinning circle for loading states -->
+                  <svg v-if="authStore.isLoading || isSubmitting" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                  
                   <span v-if="authStore.isLoading">Inscription en cours...</span>
+                  <span v-else-if="isSubmitting">Veuillez patienter...</span>
                   <span v-else>S'inscrire</span>
                 </button>
                 
                 <!-- Form validation feedback -->
                 <div v-if="!isFormValid && (name || email || password || confirmPassword || town || neighborhood)" class="mt-3 text-sm text-amber-600 bg-amber-50 p-2 rounded">
-                  Veuillez remplir tous les champs obligatoires correctement et accepter les conditions d'utilisation.
+                  Veuillez remplir tous les champs obligatoires correctement.
                 </div>
               </div>
 
@@ -223,11 +220,11 @@ const confirmPassword = ref('')
 const town = ref('')
 const neighborhood = ref('')
 const phoneNumber = ref('')
-const termsAgreed = ref(false)
 const showPassword = ref(false)
+const isSubmitting = ref(false)
 
 const isPasswordValid = computed(() => {
-  const passwordRegex = /^(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/
+  const passwordRegex = /^(?=.*\d)(?=.*[^A-Za-z\d])[A-Za-z\d\W]{8,}$/
   return passwordRegex.test(password.value)
 })
 
@@ -245,12 +242,13 @@ const isFormValid = computed(() => {
          town.value && 
          neighborhood.value && 
          isPasswordValid.value && 
-         password.value === confirmPassword.value &&
-         termsAgreed.value
+         password.value === confirmPassword.value
 })
 
 const handleSignup = async () => {
-  if (!isFormValid.value) return
+  if (!isFormValid.value || isSubmitting.value) return
+
+  isSubmitting.value = true
 
   try {
     await authStore.register({
@@ -266,6 +264,23 @@ const handleSignup = async () => {
   } catch (error) {
     console.error('Signup failed', error)
     // Error message will be handled by the store and displayed in the UI
+  } finally {
+    // Keep button disabled for 5 seconds to prevent spam
+    setTimeout(() => {
+      isSubmitting.value = false
+    }, 5000)
+  }
+}
+
+const validatePhoneInput = (event) => {
+  // Only allow digits, spaces, hyphens, parentheses, and plus sign
+  const allowedChars = /[0-9\s\-\(\)\+]/
+  const value = event.target.value
+  const filteredValue = value.split('').filter(char => allowedChars.test(char)).join('')
+  
+  if (filteredValue !== value) {
+    phoneNumber.value = filteredValue
+    event.target.value = filteredValue
   }
 }
 
