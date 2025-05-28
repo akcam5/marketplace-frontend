@@ -150,11 +150,6 @@ const slides = [
     title: "Publiez, c'est en ligne",
     description: "Ajoutez votre annonce sur KADEEL et soyez visible par des centaines d'acheteurs, sans complication.",
     image: "/images/homePageHeroSection/femmeordimain_bg.png"
-  },
-  {
-    title: "Connectez acheteurs et vendeurs",
-    description: "Un clic, une commande, une remise en main propre. KADEEL connecte vendeurs et acheteurs, simplement.",
-    image: "/images/homePageHeroSection/femmevendeur_bg.png"
   }
 ]
 
