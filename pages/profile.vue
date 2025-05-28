@@ -12,7 +12,7 @@
         <div class="bg-gradient-to-r from-v2-teal to-transparent h-24 md:h-32"></div>
         <div class="px-4 md:px-6 pb-4 md:pb-6">
           <div class="relative -mt-14 md:-mt-16 mb-3 md:mb-4">
-            <div class="relative">
+            <div class="relative profile-image-container">
               <!-- Show default user icon if no picture -->
               <div v-if="!profileImageUrl || profileImageUrl === ''" 
                 class="w-28 h-28 md:w-32 md:h-32 rounded-full border-4 border-white shadow-lg bg-gray-200 mx-auto flex items-center justify-center">
@@ -31,11 +31,13 @@
               
               <!-- Image Actions Overlay -->
               <div 
-                class="absolute inset-0 w-28 h-28 md:w-32 md:h-32 mx-auto rounded-full bg-black bg-opacity-50 opacity-0 hover:opacity-100 flex items-center justify-center transition-opacity duration-200">
+                v-if="showImageActions || !isMobile"
+                @click.stop="(event) => toggleImageActions(event)"
+                :class="`absolute inset-0 w-28 h-28 md:w-32 md:h-32 mx-auto rounded-full bg-black bg-opacity-50 flex items-center justify-center transition-opacity duration-200 ${isMobile && showImageActions ? 'opacity-100' : 'opacity-0 hover:opacity-100'}`">
                 <div class="flex flex-col items-center space-y-2">
                   <!-- Upload button -->
                   <button 
-                    @click="$refs.profileImageInput.click()"
+                    @click.stop="$refs.profileImageInput.click()"
                     class="p-2 rounded-full hover:bg-white hover:bg-opacity-20 transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
@@ -45,13 +47,19 @@
                   <!-- Delete button - only show if there's an existing image or preview -->
                   <button 
                     v-if="profileImageUrl && profileImageUrl !== ''"
-                    @click="confirmDeletePicture"
+                    @click.stop="confirmDeletePicture"
                     class="p-2 rounded-full hover:bg-white hover:bg-opacity-20 transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                     </svg>
                   </button>
                 </div>
+              </div>
+              <!-- Mobile Click Target -->
+              <div 
+                v-if="!showImageActions && isMobile"
+                @click="(event) => toggleImageActions(event)"
+                class="absolute inset-0 w-28 h-28 md:w-32 md:h-32 mx-auto rounded-full cursor-pointer">
               </div>
             </div>
             <input
@@ -175,7 +183,7 @@
 </template>
   
 <script setup>
-import { ref, reactive, computed } from 'vue'
+import { ref, reactive, computed, onMounted, onUnmounted } from 'vue'
 import { useAuthStore } from '~/store/auth'
 
 definePageMeta({
@@ -189,6 +197,8 @@ const isUpdating = ref(false)
 const newProfileImage = ref(null)
 const newProfileImagePreview = ref(null)
 const showDeletePictureModal = ref(false)
+const showImageActions = ref(false)
+const isMobile = ref(false)
 
 const profileImageUrl = computed(() => {
   if (newProfileImagePreview.value) return newProfileImagePreview.value
@@ -366,6 +376,44 @@ const hasChanges = computed(() => {
   const dataChanged = JSON.stringify(user.value) !== JSON.stringify(editedUser.value)
   return profilePictureChanged || dataChanged
 })
+
+// Check if the device is mobile on component mount
+onMounted(() => {
+  checkIfMobile()
+  window.addEventListener('resize', checkIfMobile)
+  document.addEventListener('click', handleOutsideClick)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', checkIfMobile)
+  document.removeEventListener('click', handleOutsideClick)
+})
+
+const checkIfMobile = () => {
+  isMobile.value = window.innerWidth < 768
+}
+
+const handleOutsideClick = (event) => {
+  // Close image actions if clicked outside and on mobile
+  if (showImageActions.value && isMobile.value) {
+    // Check if the click was outside the profile image area
+    const profileImage = document.querySelector('.profile-image-container')
+    // First check if we have the element, then check if the click was outside it
+    if (profileImage && !profileImage.contains(event.target)) {
+      // If this is a click outside, close the actions
+      showImageActions.value = false
+    }
+  }
+}
+
+const toggleImageActions = (event) => {
+  if (isMobile.value) {
+    // Stop propagation to prevent the click event from bubbling up
+    // This prevents the document click handler from immediately closing the overlay
+    event.stopPropagation()
+    showImageActions.value = !showImageActions.value
+  }
+}
 
 useHead({
   title: 'Profil - Kadeel',
