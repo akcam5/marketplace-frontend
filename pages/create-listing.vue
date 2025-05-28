@@ -96,14 +96,84 @@
 
     <!-- Step 3: Images -->
     <div v-if="currentStep === 3" class="bg-white shadow-md rounded-lg px-8 pt-6 pb-8 mb-4">
+      <!-- Success Message Display -->
+      <div v-if="isSuccess" class="mb-6 p-4 rounded-lg border-l-4 border-green-500 bg-green-50">
+        <div class="flex items-center">
+          <div class="flex-shrink-0">
+            <svg class="h-5 w-5 text-green-400" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <div class="ml-3">
+            <p class="text-sm text-green-700 font-medium">Annonce créée avec succès ! Redirection en cours...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Error Message Display -->
+      <div v-if="error" class="mb-6 p-4 rounded-lg border-l-4 border-red-500 bg-red-50">
+        <div class="flex items-start">
+          <div class="flex-shrink-0">
+            <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <div class="ml-3 flex-1">
+            <p class="text-sm text-red-700">{{ error }}</p>
+            <div v-if="showRetry" class="mt-3">
+              <button @click="retryCreateListing" 
+                      :disabled="isCreating"
+                      class="text-sm bg-red-100 hover:bg-red-200 text-red-800 px-3 py-1 rounded-md transition-colors duration-200 disabled:opacity-50">
+                <span v-if="isCreating">Tentative en cours...</span>
+                <span v-else>Réessayer</span>
+              </button>
+            </div>
+          </div>
+          <div class="flex-shrink-0 ml-3">
+            <button @click="error = ''; showRetry = false" class="text-red-400 hover:text-red-600">
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
       <div class="mb-4">
-        <label class="block text-gray-700 text-sm font-bold mb-2">Images (maximum 10)</label>
-        <div class="border-dashed border-2 border-gray-300 rounded-lg p-4 text-center cursor-pointer hover:bg-gray-50"
-             @click="$refs.fileInput.click()"
-             @dragover.prevent
-             @drop.prevent="handleFileDrop">
-          <p>Glissez et déposez vos images ici ou cliquez pour sélectionner</p>
-          <input ref="fileInput" type="file" multiple accept="image/*" class="hidden" @change="handleImageUpload">
+        <label class="block text-gray-700 text-sm font-bold mb-2">
+          Images ({{ imageCount }}/{{ maxImages }}) *
+          <span v-if="isImageLimitReached" class="text-red-500 font-normal"> - Limite atteinte</span>
+          <span class="text-gray-500 font-normal text-xs block mt-1">Au moins 1 image requise, maximum {{ maxImages }}</span>
+        </label>
+        <div 
+          :class="[
+            'border-dashed border-2 rounded-lg p-4 text-center transition-all duration-200',
+            isImageLimitReached 
+              ? 'border-gray-200 bg-gray-100 cursor-not-allowed text-gray-400' 
+              : 'border-gray-300 cursor-pointer hover:bg-gray-50 hover:border-gray-400'
+          ]"
+          @click="canAddMoreImages ? $refs.fileInput.click() : null"
+          @dragover.prevent="canAddMoreImages ? null : $event.preventDefault()"
+          @drop.prevent="canAddMoreImages ? handleFileDrop($event) : null">
+          <div v-if="isImageLimitReached">
+            <svg class="mx-auto h-8 w-8 text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+            <p>Limite de {{ maxImages }} images atteinte</p>
+            <p class="text-sm">Supprimez des images pour en ajouter de nouvelles</p>
+          </div>
+          <div v-else>
+            <svg class="mx-auto h-8 w-8 text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+            </svg>
+            <p v-if="imageCount === 0">Ajoutez au moins une image pour votre annonce</p>
+            <p v-else>Glissez et déposez vos images ici ou cliquez pour sélectionner</p>
+            <p class="text-sm text-gray-500 mt-1">
+              <span v-if="imageCount === 0">Formats supportés: JPG, PNG, GIF, WebP, AVIF</span>
+              <span v-else>Vous pouvez ajouter {{ remainingImageSlots }} image(s) supplémentaire(s)</span>
+            </p>
+          </div>
+          <input ref="fileInput" type="file" multiple accept="image/*" class="hidden" @change="handleImageUpload" :disabled="!canAddMoreImages">
         </div>
       </div>
       <div v-if="listing.images.length > 0" class="grid grid-cols-3 gap-4 mt-4">
@@ -112,16 +182,24 @@
           <button @click="removeImage(index)" type="button" class="absolute top-0 right-0 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center">×</button>
         </div>
       </div>
-      <p v-if="listing.images.length >= 10" class="text-red-500 mt-2">Vous avez atteint la limite de 10 images.</p>
       <div class="flex justify-between mt-6">
         <button @click="previousStep" type="button"
-                class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                :disabled="isCreating"
+                class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline disabled:opacity-50">
           Précédent
         </button>
         <button @click="createListing" type="button"
+                :disabled="isCreating || listing.images.length === 0"
                 style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
-                class="text-white py-2 px-4 rounded font-bold flex items-center gap-2 hover:shadow-md hover:translate-y-[-2px]">
-          Créer l'annonce
+                class="text-white py-2 px-4 rounded font-bold flex items-center gap-2 hover:shadow-md hover:translate-y-[-2px] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none">
+          <span v-if="isCreating" class="flex items-center gap-2">
+            <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Création en cours...
+          </span>
+          <span v-else>Créer l'annonce</span>
         </button>
       </div>
     </div>
@@ -129,7 +207,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed } from 'vue'
+import { ref, reactive, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useApi } from '~/composables/useApi'
 import { useCategories } from '~/composables/useCategories'
@@ -157,9 +235,22 @@ const listing = reactive({
   images: []
 })
 
+// Add error handling state
+const error = ref('')
+const isCreating = ref(false)
+const showRetry = ref(false)
+const isSuccess = ref(false)
+
 const mainCategories = computed(() => getMainCategories())
 const subCategories = ref([])
 const subSubCategories = ref([])
+
+// Image limit computed properties
+const maxImages = 10
+const imageCount = computed(() => listing.images.length)
+const isImageLimitReached = computed(() => imageCount.value >= maxImages)
+const remainingImageSlots = computed(() => Math.max(0, maxImages - imageCount.value))
+const canAddMoreImages = computed(() => imageCount.value < maxImages)
 
 const updateSubCategories = () => {
   subCategories.value = getSubCategories(listing.mainCategory)
@@ -204,18 +295,56 @@ const handleFileDrop = (event) => {
 }
 
 const addImages = (files) => {
-  for (let i = 0; i < files.length && listing.images.length < 10; i++) {
+  const currentImageCount = imageCount.value
+  const availableSlots = remainingImageSlots.value
+  
+  if (availableSlots <= 0) {
+    error.value = `Vous avez atteint la limite de ${maxImages} images. Supprimez des images existantes si vous souhaitez en ajouter de nouvelles.`
+    return
+  }
+  
+  let addedCount = 0
+  let rejectedCount = 0
+  let invalidFormatCount = 0
+  
+  for (let i = 0; i < files.length; i++) {
     const file = files[i]
-    if (file.type.startsWith('image/')) {
-      const reader = new FileReader()
-      reader.onload = (e) => {
+    
+    // Check if we've reached the limit
+    if (listing.images.length >= maxImages) {
+      rejectedCount += (files.length - i)
+      break
+    }
+    
+    // Check file type
+    if (!file.type.startsWith('image/')) {
+      invalidFormatCount++
+      continue
+    }
+    
+    // Add the image
+    const reader = new FileReader()
+    reader.onload = (e) => {
+      // Double-check the limit before adding (in case of async issues)
+      if (listing.images.length < maxImages) {
         listing.images.push({
           file: file,
           preview: e.target.result
         })
       }
-      reader.readAsDataURL(file)
     }
+    reader.readAsDataURL(file)
+    addedCount++
+  }
+  
+  // Provide user feedback
+  if (rejectedCount > 0) {
+    error.value = `${rejectedCount} image(s) non ajoutée(s) : limite de ${maxImages} images atteinte.`
+  } else if (invalidFormatCount > 0) {
+    error.value = `${invalidFormatCount} fichier(s) ignoré(s) : format non supporté. Utilisez des images (JPG, PNG, GIF, WebP, AVIF).`
+  } else if (addedCount > 0) {
+    // Clear any previous errors if images were successfully added
+    error.value = ''
   }
 }
 
@@ -231,24 +360,48 @@ const uploadImages = async () => {
 
   try {
     const { data, error } = await post('/listings/upload-images', formData)
-    if (error?.value) throw new Error(error.value)
+    if (error?.value) {
+      // Handle different types of upload errors
+      if (error.value.message?.includes('size') || error.value.message?.includes('large')) {
+        throw new Error('Une ou plusieurs images sont trop volumineuses. Veuillez utiliser des images plus petites.')
+      } else if (error.value.message?.includes('format') || error.value.message?.includes('type')) {
+        throw new Error('Format d\'image non supporté. Veuillez utiliser des fichiers JPG, PNG, GIF, WebP ou AVIF.')
+      } else if (error.value.message?.includes('network') || error.value.message?.includes('timeout')) {
+        throw new Error('Problème de connexion lors de l\'upload. Vérifiez votre connexion internet.')
+      } else {
+        throw new Error('Erreur lors de l\'upload des images. Veuillez réessayer.')
+      }
+    }
     return data?.value?.imageUrls
   } catch (error) {
-    console.error('Erreur lors de l\'upload des images:', error)
+    // Re-throw with more context if it's a network error
+    if (error.message?.includes('fetch') || !navigator.onLine) {
+      throw new Error('Problème de connexion réseau. Vérifiez votre connexion internet et réessayez.')
+    }
     throw error
   }
 }
 
 const createListing = async () => {
   if (!Array.isArray(listing.images) || listing.images.length === 0) {
-    alert('Veuillez ajouter au moins une image.')
+    error.value = 'Veuillez ajouter au moins une image pour votre annonce.'
     return
   }
+
+  if (listing.images.length > maxImages) {
+    error.value = `Vous ne pouvez pas avoir plus de ${maxImages} images. Supprimez quelques images et réessayez.`
+    return
+  }
+
+  isCreating.value = true
+  error.value = ''
+  showRetry.value = false
+  isSuccess.value = false
 
   try {
     // Étape 1 : Upload des images
     const imageUrls = await uploadImages()
-
+    
     if (!imageUrls || imageUrls.length === 0) {
       throw new Error("Erreur: Aucune URL d'image reçue après l'upload.")
     }
@@ -270,14 +423,45 @@ const createListing = async () => {
       throw new Error(`Erreur lors de la création de l'annonce: ${listingError.value}`)
     }
 
-    console.log('Annonce créée:', listingResponse?.value)
-    navigateTo('/') // Redirection vers la page d'accueil après la création
+    // Success - show success message briefly before redirect
+    isSuccess.value = true
+    setTimeout(() => {
+      navigateTo('/') // Redirection vers la page d'accueil après la création
+    }, 1500)
 
-  } catch (error) {
-    console.error('Erreur lors de la création de l\'annonce:', error)
-    alert(`Une erreur est survenue: ${error.message}`)
+  } catch (err) {
+    // Graceful error handling
+    if (err.message?.includes('fetch') || err.message?.includes('network') || err.message?.includes('timeout')) {
+      error.value = 'Problème de connexion. Le serveur pourrait être en veille. Veuillez réessayer dans quelques instants.'
+    } else if (err.message?.includes('upload')) {
+      error.value = 'Erreur lors de l\'upload des images. Vérifiez votre connexion et réessayez.'
+    } else {
+      error.value = err.message || 'Une erreur inattendue s\'est produite. Veuillez réessayer.'
+    }
+    showRetry.value = true
+  } finally {
+    isCreating.value = false
   }
 }
+
+// Add retry function
+const retryCreateListing = () => {
+  error.value = ''
+  showRetry.value = false
+  isSuccess.value = false
+  createListing()
+}
+
+// Auto-clear error after 10 seconds
+watch(error, (newError) => {
+  if (newError) {
+    setTimeout(() => {
+      error.value = ''
+      showRetry.value = false
+      isSuccess.value = false
+    }, 10000)
+  }
+})
 
 useHead({
   title: 'Créer une annonce - Kadeel',
