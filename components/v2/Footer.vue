@@ -1,34 +1,34 @@
 <template>
   <footer class="bg-v2-footer-bg border-t border-gray-200 mt-auto">
     <!-- Contact Info Band (Top) - Modified for mobile -->
-    <div class="text-white py-3 md:py-4 relative" 
+    <div class="text-white py-1 md:py-2 relative" 
       style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);">
       <div class="container mx-auto px-3 md:px-6 lg:px-8">
         <!-- Mobile design -->
         <div class="md:hidden">
           <div class="flex items-center">
             <div class="w-2/5 pr-2">
-              <p class="text-base md:text-lg font-normal leading-tight">Nous serons heureux de vous aider !</p>
+              <p class="text-sm md:text-base font-normal leading-tight">Nous serons heureux de vous aider !</p>
             </div>
             <div class="w-3/5">
-              <div class="flex items-center mb-1.5">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <div class="flex items-center mb-1">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
-                <span class="text-sm">Conakry, Guinée</span>
+                <span class="text-xs">Conakry, Guinée</span>
               </div>
-              <div class="flex items-center mb-1.5">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <div class="flex items-center mb-1">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
-                <span class="text-sm whitespace-nowrap">+224 627 82 65 43</span>
+                <span class="text-xs whitespace-nowrap">+224 627 82 65 43</span>
               </div>
               <div class="flex items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
-                <span class="text-sm">contact@kadeel.com</span>
+                <span class="text-xs">contact@kadeel.com</span>
               </div>
             </div>
           </div>
@@ -36,27 +36,27 @@
         
         <!-- Desktop design (unchanged) -->
         <div class="hidden md:grid md:grid-cols-4 gap-4 items-center">
-          <div class="flex md:col-span-1 items-center justify-center md:justify-start mb-3 md:mb-0">
-            <p class="text-base md:text-lg font-medium">Nous serons heureux de<br>vous aider !</p>
+          <div class="flex md:col-span-1 items-center justify-center md:justify-start mb-0">
+            <p class="text-sm md:text-base font-medium">Nous serons heureux de<br>vous aider !</p>
           </div>
-          <div class="flex md:col-span-1 items-center justify-center md:justify-start mb-3 md:mb-0">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <div class="flex md:col-span-1 items-center justify-center md:justify-start mb-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
-            <span class="text-base md:text-lg">Conakry, Guinée</span>
+            <span class="text-sm md:text-base">Conakry, Guinée</span>
           </div>
-          <div class="flex md:col-span-1 items-center justify-center md:justify-start mb-3 md:mb-0">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <div class="flex md:col-span-1 items-center justify-center md:justify-start mb-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
             </svg>
-            <span class="text-base md:text-lg whitespace-nowrap">+224 627 82 65 43</span>
+            <span class="text-sm md:text-base whitespace-nowrap">+224 627 82 65 43</span>
           </div>
           <div class="flex md:col-span-1 items-center justify-center md:justify-start">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
-            <span class="text-base md:text-lg">contact@kadeel.com</span>
+            <span class="text-sm md:text-base">contact@kadeel.com</span>
           </div>
         </div>
       </div>
@@ -130,7 +130,7 @@
       </div>
 
       <!-- Desktop design (unchanged) -->
-      <div class="hidden md:grid md:grid-cols-4 gap-8 py-8">
+      <div class="hidden md:grid md:grid-cols-4 gap-8 py-4 md:pt-4 md:pb-8">
         <!-- Company Info -->
         <div class="md:col-span-1">
           <div class="mb-4">
