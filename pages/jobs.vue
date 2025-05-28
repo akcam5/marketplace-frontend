@@ -3,7 +3,7 @@
     <div class="w-[85%] mx-auto py-8 md:py-12">
       <!-- Header Section -->
       <div class="text-center mb-12">
-        <h1 class="text-2xl md:text-4xl font-bold text-gray-900 mb-4">Solution de <span class="text-v2-teal">Placement Professionnel</span> 💼</h1>
+        <h1 class="text-2xl md:text-4xl font-bold text-gray-900 mb-4">KADEEL <span class="text-v2-teal">Jobs</span> 💼</h1>
         <p class="text-base md:text-lg text-gray-600 my-2 italic">Connectons les talents aux opportunités</p>
       </div>
 
@@ -12,283 +12,202 @@
         <div class="space-y-8">
           <!-- Introduction -->
           <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-            <h2 class="text-lg md:text-xl font-semibold text-v2-teal mb-3">Qu'est-ce que notre solution de placement ?</h2>
+            <h2 class="text-lg md:text-xl font-semibold text-v2-teal mb-3">Une solution de placement humaine et accessible</h2>
+            <p class="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
+              Chez KADEEL, nous croyons que <strong>chaque talent mérite d'être vu et valorisé</strong>. C'est pourquoi nous avons lancé <strong>KADEEL Jobs</strong> : une solution de placement professionnelle conçue pour connecter <strong>les jeunes diplômés, les travailleurs expérimentés, les profils en reconversion ou les personnes sans diplôme</strong> avec des entreprises sérieuses à la recherche de profils variés.
+            </p>
+            <p class="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
+              Contrairement aux plateformes classiques, KADEEL Jobs fonctionne de manière <strong>personnalisée et humaine</strong> : chaque candidature est lue, chaque profil est valorisé, et chaque recruteur reçoit des propositions ciblées selon ses besoins.
+            </p>
             <p class="text-sm md:text-base text-gray-700 leading-relaxed">
-              KADEEL ne se contente pas d'être une marketplace. Nous proposons également un service de placement professionnel personnalisé pour connecter les talents guinéens aux meilleures opportunités d'emploi. Que vous soyez jeune diplômé, professionnel expérimenté ou en reconversion, nous vous accompagnons dans votre recherche d'emploi.
+              Que vous soyez <strong>à la recherche d'un emploi</strong> ou une <strong>entreprise souhaitant recruter</strong>, KADEEL Jobs vous accompagne, tout simplement.
             </p>
           </div>
 
-          <!-- How it works -->
+          <!-- Who are you section -->
           <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-            <h2 class="text-lg md:text-xl font-semibold text-v2-teal mb-4">Comment ça marche ?</h2>
-            <div class="space-y-6">
-              <!-- Step 1 -->
-              <div class="flex items-start space-x-4">
-                <div class="flex-shrink-0">
-                  <div class="w-10 h-10 bg-v2-teal text-white rounded-full flex items-center justify-center font-bold text-lg">
-                    1
-                  </div>
-                </div>
-                <div class="flex-1">
-                  <h3 class="font-semibold text-gray-900 mb-2">Évaluation de profil</h3>
-                  <p class="text-sm md:text-base text-gray-700">
-                    Nous analysons votre parcours, vos compétences et vos aspirations professionnelles pour identifier les opportunités qui vous correspondent.
-                  </p>
-                </div>
-              </div>
-
-              <!-- Step 2 -->
-              <div class="flex items-start space-x-4">
-                <div class="flex-shrink-0">
-                  <div class="w-10 h-10 bg-v2-teal text-white rounded-full flex items-center justify-center font-bold text-lg">
-                    2
-                  </div>
-                </div>
-                <div class="flex-1">
-                  <h3 class="font-semibold text-gray-900 mb-2">Mise en relation ciblée</h3>
-                  <p class="text-sm md:text-base text-gray-700">
-                    Grâce à notre réseau d'entreprises partenaires, nous vous présentons des offres d'emploi qui correspondent à votre profil et à vos attentes.
-                  </p>
-                </div>
-              </div>
-
-              <!-- Step 3 -->
-              <div class="flex items-start space-x-4">
-                <div class="flex-shrink-0">
-                  <div class="w-10 h-10 bg-v2-teal text-white rounded-full flex items-center justify-center font-bold text-lg">
-                    3
-                  </div>
-                </div>
-                <div class="flex-1">
-                  <h3 class="font-semibold text-gray-900 mb-2">Accompagnement personnalisé</h3>
-                  <p class="text-sm md:text-base text-gray-700">
-                    Nous vous accompagnons tout au long du processus : préparation aux entretiens, négociation salariale, et suivi post-embauche.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Target Profiles -->
-          <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-            <h2 class="text-lg md:text-xl font-semibold text-v2-teal mb-3">Pour qui ?</h2>
-            <div class="grid md:grid-cols-2 gap-4">
-              <div class="space-y-3">
-                <div class="flex items-start space-x-2">
-                  <span class="text-v2-teal font-medium">•</span>
-                  <span class="text-sm md:text-base text-gray-700">Jeunes diplômés en recherche de premier emploi</span>
-                </div>
-                <div class="flex items-start space-x-2">
-                  <span class="text-v2-teal font-medium">•</span>
-                  <span class="text-sm md:text-base text-gray-700">Professionnels expérimentés souhaitant évoluer</span>
-                </div>
-                <div class="flex items-start space-x-2">
-                  <span class="text-v2-teal font-medium">•</span>
-                  <span class="text-sm md:text-base text-gray-700">Cadres en reconversion professionnelle</span>
-                </div>
-                <div class="flex items-start space-x-2">
-                  <span class="text-v2-teal font-medium">•</span>
-                  <span class="text-sm md:text-base text-gray-700">Artisans et professionnels des métiers manuels (coiffure, couture, mécanique...)</span>
-                </div>
-              </div>
-              <div class="space-y-3">
-                <div class="flex items-start space-x-2">
-                  <span class="text-v2-teal font-medium">•</span>
-                  <span class="text-sm md:text-base text-gray-700">Spécialistes techniques et experts</span>
-                </div>
-                <div class="flex items-start space-x-2">
-                  <span class="text-v2-teal font-medium">•</span>
-                  <span class="text-sm md:text-base text-gray-700">Professionnels de retour en Guinée</span>
-                </div>
-                <div class="flex items-start space-x-2">
-                  <span class="text-v2-teal font-medium">•</span>
-                  <span class="text-sm md:text-base text-gray-700">Entrepreneurs cherchant de nouvelles opportunités</span>
-                </div>
-                <div class="flex items-start space-x-2">
-                  <span class="text-v2-teal font-medium">•</span>
-                  <span class="text-sm md:text-base text-gray-700">Personnes avec ou sans diplôme ayant des compétences pratiques</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- For Recruiters Section -->
-          <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-            <h2 class="text-lg md:text-xl font-semibold text-v2-teal mb-3">Pour les recruteurs 🧑🏾‍💼</h2>
-            <p class="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
-              Que vous soyez une entreprise, un salon, une boutique ou un particulier à la recherche d'une aide ponctuelle ou d'un collaborateur régulier, KADEEL Jobs vous simplifie la tâche.
-            </p>
+            <h2 class="text-lg md:text-xl font-semibold text-v2-teal mb-6">Qui êtes-vous ?</h2>
             
-            <div class="space-y-3 text-sm md:text-base text-gray-700 leading-relaxed mb-6">
-              <div class="flex items-start space-x-2">
-                <span class="text-v2-teal font-medium">•</span>
-                <span>Envoyez-nous votre besoin par email ou WhatsApp</span>
-              </div>
-              <div class="flex items-start space-x-2">
-                <span class="text-v2-teal font-medium">•</span>
-                <span>Nous vous proposerons des profils fiables et adaptés</span>
-              </div>
-              <div class="flex items-start space-x-2">
-                <span class="text-v2-teal font-medium">•</span>
-                <span>Vous gagnez du temps, sans publier d'annonce</span>
-              </div>
-            </div>
-
-            <div class="bg-gray-50 rounded-lg p-4 mb-4">
-              <h3 class="font-semibold text-gray-900 mb-3">Contactez-nous :</h3>
-              <div class="space-y-2">
-                <div class="flex items-center space-x-2">
-                  <span class="text-v2-teal font-medium">📧</span>
-                  <span class="text-sm md:text-base text-gray-700">Mail :</span>
-                  <a href="mailto:contact@kadeel.com" class="text-v2-teal hover:underline font-medium">contact@kadeel.com</a>
-                </div>
-                <div class="flex items-center space-x-2">
-                  <span class="text-v2-teal font-medium">📱</span>
-                  <span class="text-sm md:text-base text-gray-700">WhatsApp :</span>
-                  <a href="https://wa.me/224627826543" target="_blank" class="text-v2-teal hover:underline font-medium">+224 627 82 65 43</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="bg-v2-teal bg-opacity-10 border border-v2-teal border-opacity-20 rounded-lg p-4">
-              <p class="text-sm md:text-base text-gray-700 font-medium text-center">
-                ✅ Tous les profils sont vérifiés manuellement avant recommandation.
-              </p>
-            </div>
-          </div>
-
-          <!-- Benefits -->
-          <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-            <h2 class="text-lg md:text-xl font-semibold text-v2-teal mb-3">Pourquoi choisir notre service ?</h2>
-            <div class="space-y-3 text-sm md:text-base text-gray-700 leading-relaxed">
-              <div class="flex items-start space-x-2">
-                <span class="text-v2-teal font-medium">✓</span>
-                <span><strong>Réseau étendu :</strong> Accès à des opportunités exclusives dans diverses entreprises guinéennes et internationales</span>
-              </div>
-              <div class="flex items-start space-x-2">
-                <span class="text-v2-teal font-medium">✓</span>
-                <span><strong>Approche personnalisée :</strong> Chaque candidat bénéficie d'un accompagnement sur mesure</span>
-              </div>
-              <div class="flex items-start space-x-2">
-                <span class="text-v2-teal font-medium">✓</span>
-                <span><strong>Expertise locale :</strong> Connaissance approfondie du marché de l'emploi guinéen</span>
-              </div>
-              <div class="flex items-start space-x-2">
-                <span class="text-v2-teal font-medium">✓</span>
-                <span><strong>Suivi continu :</strong> Accompagnement même après votre embauche pour assurer votre réussite</span>
-              </div>
-              <div class="flex items-start space-x-2">
-                <span class="text-v2-teal font-medium">✓</span>
-                <span><strong>Confidentialité :</strong> Recherche discrète respectant votre situation actuelle</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Sectors -->
-          <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-            <h2 class="text-lg md:text-xl font-semibold text-v2-teal mb-3">Secteurs d'activité</h2>
-            <p class="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
-              Nous travaillons avec des entreprises dans de nombreux secteurs :
-            </p>
-            <div class="grid md:grid-cols-3 gap-3 text-sm md:text-base text-gray-700">
-              <div class="flex items-center space-x-2">
-                <span class="w-2 h-2 bg-v2-teal rounded-full"></span>
-                <span>Banque & Finance</span>
-              </div>
-              <div class="flex items-center space-x-2">
-                <span class="w-2 h-2 bg-v2-teal rounded-full"></span>
-                <span>Technologies & IT</span>
-              </div>
-              <div class="flex items-center space-x-2">
-                <span class="w-2 h-2 bg-v2-teal rounded-full"></span>
-                <span>Télécommunications</span>
-              </div>
-              <div class="flex items-center space-x-2">
-                <span class="w-2 h-2 bg-v2-teal rounded-full"></span>
-                <span>Mines & Énergie</span>
-              </div>
-              <div class="flex items-center space-x-2">
-                <span class="w-2 h-2 bg-v2-teal rounded-full"></span>
-                <span>Commerce & Distribution</span>
-              </div>
-              <div class="flex items-center space-x-2">
-                <span class="w-2 h-2 bg-v2-teal rounded-full"></span>
-                <span>Santé & Pharmaceutique</span>
-              </div>
-              <div class="flex items-center space-x-2">
-                <span class="w-2 h-2 bg-v2-teal rounded-full"></span>
-                <span>Éducation & Formation</span>
-              </div>
-              <div class="flex items-center space-x-2">
-                <span class="w-2 h-2 bg-v2-teal rounded-full"></span>
-                <span>ONG & Développement</span>
-              </div>
-              <div class="flex items-center space-x-2">
-                <span class="w-2 h-2 bg-v2-teal rounded-full"></span>
-                <span>Hôtellerie & Tourisme</span>
-              </div>
-              <div class="flex items-center space-x-2">
-                <span class="w-2 h-2 bg-v2-teal rounded-full"></span>
-                <span>Autres</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Success Stories hidden for the moment-->
-          <!-- <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-            <h2 class="text-lg md:text-xl font-semibold text-v2-teal mb-3">Nos réussites</h2>
-            <div class="grid md:grid-cols-3 gap-6 text-center">
-              <div class="space-y-2">
-                <div class="text-2xl md:text-3xl font-bold text-v2-teal">150+</div>
-                <div class="text-sm md:text-base text-gray-700">Placements réussis</div>
-              </div>
-              <div class="space-y-2">
-                <div class="text-2xl md:text-3xl font-bold text-v2-teal">95%</div>
-                <div class="text-sm md:text-base text-gray-700">Taux de satisfaction</div>
-              </div>
-              <div class="space-y-2">
-                <div class="text-2xl md:text-3xl font-bold text-v2-teal">50+</div>
-                <div class="text-sm md:text-base text-gray-700">Entreprises partenaires</div>
-              </div>
-            </div>
-          </div> -->
-
-          <!-- Call to Action -->
-          <div class="bg-v2-teal rounded-lg p-8 text-white">
-            <div class="text-center space-y-6">
-              <h2 class="text-xl md:text-2xl font-semibold">Prêt(e) à donner un nouvel élan à votre carrière ?</h2>
-              <p class="text-base md:text-lg leading-relaxed">
-                Rejoignez les centaines de professionnels qui ont fait confiance à KADEEL pour leur placement professionnel.
-              </p>
-              <p class="text-sm md:text-base leading-relaxed">
-                Remplissez notre formulaire de candidature et notre équipe vous contactera dans les 48h pour discuter de vos objectifs professionnels.
-              </p>
-              
-              <div class="pt-4">
-                <a 
-                  href="https://tally.so/r/n0l759" 
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center px-8 py-4 bg-white text-v2-teal font-medium rounded-lg hover:bg-gray-50 transition-colors duration-200 shadow-lg"
+            <!-- Job Seeker Section -->
+            <div class="mb-6">
+              <button 
+                @click="toggleJobSeeker" 
+                class="w-full flex items-center justify-between p-4 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors duration-200"
+              >
+                <span class="text-base md:text-lg font-medium text-gray-900">Demandeur d'emploi</span>
+                <svg 
+                  :class="{ 'rotate-180': showJobSeeker }" 
+                  class="w-5 h-5 text-gray-500 transition-transform duration-200" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  viewBox="0 0 24 24"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                  </svg>
-                  Postuler maintenant
-                </a>
-              </div>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
               
-              <p class="text-xs md:text-sm opacity-90">
-                Service gratuit • Confidentialité garantie • Réponse sous 48h
+              <div v-show="showJobSeeker" class="mt-4 p-4 border-l-4 border-v2-teal bg-gray-50">
+                <p class="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
+                  Vous êtes à la recherche d'un emploi, d'un stage ou d'un petit boulot ? Vous avez des compétences à proposer ou vous souhaitez débuter dans un domaine précis ?
+                </p>
+                
+                <h4 class="font-semibold text-gray-900 mb-3">Voici comment faire :</h4>
+                
+                <div class="space-y-4 mb-6">
+                  <div class="flex items-start space-x-3">
+                    <div class="flex-shrink-0">
+                      <div class="w-8 h-8 bg-v2-teal text-white rounded-full flex items-center justify-center font-bold text-sm">
+                        1
+                      </div>
+                    </div>
+                    <div class="flex-1">
+                      <p class="text-sm md:text-base text-gray-700">
+                        <strong>Remplissez le formulaire de candidature</strong> via le lien ci-dessous. <br> ➤ Indiquez vos études (si applicable), vos expériences, le type de travail recherché, vos coordonnées, et joignez votre CV.
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div class="flex items-start space-x-3">
+                    <div class="flex-shrink-0">
+                      <div class="w-8 h-8 bg-v2-teal text-white rounded-full flex items-center justify-center font-bold text-sm">
+                        2
+                      </div>
+                    </div>
+                    <div class="flex-1">
+                      <p class="text-sm md:text-base text-gray-700">
+                        <strong>Nous analysons votre profil</strong> avec attention.
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div class="flex items-start space-x-3">
+                    <div class="flex-shrink-0">
+                      <div class="w-8 h-8 bg-v2-teal text-white rounded-full flex items-center justify-center font-bold text-sm">
+                        3
+                      </div>
+                    </div>
+                    <div class="flex-1">
+                      <p class="text-sm md:text-base text-gray-700">
+                      <strong>Dès qu'une opportunité correspondante se présente</strong>, nous vous contactons directement.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="text-center">
+                  <a 
+                    href="https://tally.so/r/n0l759" 
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center px-6 py-3 bg-v2-teal text-white font-medium rounded-lg hover:bg-v2-teal-dark transition-colors duration-200"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    Remplir le formulaire de demande d'emploi
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recruiter Section -->
+            <div>
+              <button 
+                @click="toggleRecruiter" 
+                class="w-full flex items-center justify-between p-4 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors duration-200"
+              >
+                <span class="text-base md:text-lg font-medium text-gray-900">Recruteur</span>
+                <svg 
+                  :class="{ 'rotate-180': showRecruiter }" 
+                  class="w-5 h-5 text-gray-500 transition-transform duration-200" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  viewBox="0 0 24 24"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              
+              <div v-show="showRecruiter" class="mt-4 p-4 border-l-4 border-v2-teal bg-gray-50">
+                <p class="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
+                  Vous êtes une entreprise, une boutique, un salon, un atelier ou un particulier à la recherche d'un(e) employé(e) ? Vous cherchez une personne sérieuse, compétente et motivée ?
+                </p>
+                
+                <h4 class="font-semibold text-gray-900 mb-3">Voici comment nous transmettre votre offre :</h4>
+                
+                <div class="space-y-4 mb-6">
+                  <div class="flex items-start space-x-3">
+                    <div class="flex-shrink-0">
+                      <div class="w-8 h-8 bg-v2-teal text-white rounded-full flex items-center justify-center font-bold text-sm">
+                        1
+                      </div>
+                    </div>
+                    <div class="flex-1">
+                      <p class="text-sm md:text-base text-gray-700 mb-2">
+                        <strong>Envoyez-nous un message</strong> avec les détails du poste (intitulé, missions, durée, exigences) à :
+                      </p>
+                      <div class="space-y-2 ml-2">
+                        <div class="flex items-center space-x-2">
+                          <span class="text-v2-teal font-medium">📧</span>
+                          <a href="mailto:contact@kadeel.com" class="text-v2-teal hover:underline font-medium">contact@kadeel.com</a>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                          <span class="text-v2-teal font-medium">📱</span>
+                          <span class="text-xs text-gray-600">WhatsApp</span>
+                          <a href="https://wa.me/224627826543" target="_blank" class="text-xs text-v2-teal hover:underline font-medium">+224 627 82 65 43</a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="flex items-start space-x-3">
+                    <div class="flex-shrink-0">
+                      <div class="w-8 h-8 bg-v2-teal text-white rounded-full flex items-center justify-center font-bold text-sm">
+                        2
+                      </div>
+                    </div>
+                    <div class="flex-1">
+                      <p class="text-sm md:text-base text-gray-700">
+                        <strong>Nous sélectionnons pour vous</strong> des profils adaptés à vos critères.
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div class="flex items-start space-x-3">
+                    <div class="flex-shrink-0">
+                      <div class="w-8 h-8 bg-v2-teal text-white rounded-full flex items-center justify-center font-bold text-sm">
+                        3
+                      </div>
+                    </div>
+                    <div class="flex-1">
+                      <p class="text-sm md:text-base text-gray-700">
+                        <strong>Vous recevez une ou plusieurs candidatures ciblées</strong>, sans avoir à trier des dizaines de CV.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pricing Section -->
+          <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+            <h2 class="text-lg md:text-xl font-semibold text-v2-teal mb-3">💰 Tarifs et conditions</h2>
+            <p class="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
+              Le service de placement proposé par KADEEL est <strong>payant pour les recruteurs</strong>. Une fois votre besoin analysé, nous vous proposerons un <strong>forfait adapté</strong> selon le type de poste et le nombre de candidatures souhaitées.
+            </p>
+            <div class="bg-v2-teal bg-opacity-10 border border-v2-teal border-opacity-20 rounded-lg p-4">
+              <p class="text-sm md:text-base text-gray-700 font-medium text-center italic">
+                Un gain de temps pour les recruteurs, une chance de plus pour nos talents.
               </p>
             </div>
           </div>
 
           <!-- Contact Info -->
           <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-            <h2 class="text-lg md:text-xl font-semibold text-v2-teal mb-3">Questions sur notre service de placement ?</h2>
+            <h2 class="text-lg md:text-xl font-semibold text-v2-teal mb-3">Des questions ?</h2>
             <p class="text-sm md:text-base text-gray-700 leading-relaxed mb-4">
-              Notre équipe de placement est disponible pour répondre à toutes vos questions et vous accompagner dans votre démarche.
+              Notre équipe est disponible pour répondre à toutes vos questions et vous accompagner dans votre démarche.
             </p>
             <div class="flex flex-col sm:flex-row gap-4">
               <a 
@@ -318,6 +237,8 @@
 </template>
 
 <script setup>
+import { ref } from 'vue'
+
 // Define that this page should use the v2 layout
 definePageMeta({
   layout: 'v2'
@@ -325,9 +246,22 @@ definePageMeta({
 
 // Set page title and meta
 useHead({
-  title: 'Solution de Placement Professionnel - Kadeel',
+  title: 'KADEEL Jobs - Connectons les talents aux opportunités',
   meta: [
-    { name: 'description', content: 'Service de placement professionnel personnalisé par KADEEL - Connectons les talents aux meilleures opportunités d\'emploi en Guinée' }
+    { name: 'description', content: 'KADEEL Jobs - Une solution de placement humaine et accessible pour connecter les talents aux opportunités d\'emploi en Guinée' }
   ]
 })
+
+// Reactive data for expandable sections
+const showJobSeeker = ref(false)
+const showRecruiter = ref(false)
+
+// Methods to toggle sections
+const toggleJobSeeker = () => {
+  showJobSeeker.value = !showJobSeeker.value
+}
+
+const toggleRecruiter = () => {
+  showRecruiter.value = !showRecruiter.value
+}
 </script>
