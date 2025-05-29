@@ -294,8 +294,8 @@
           </div>
 
           <!-- Listings Grid -->
-          <div v-else-if="listings.length" class="space-y-6">
-            <div class="grid gap-3 grid-cols-2 sm:gap-4 lg:grid-cols-3 px-2 sm:px-0">
+          <div v-else-if="listings.length" class="space-y-6 mx-auto">
+            <div class="grid gap-3 grid-cols-2 sm:gap-4 lg:grid-cols-3 px-2 sm:px-0 mx-auto">
               <div 
                 v-for="listing in listings" 
                 :key="listing._id" 
