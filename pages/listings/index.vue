@@ -300,19 +300,17 @@
                 v-for="listing in listings" 
                 :key="listing._id" 
                 @click="handleListingSelect(listing._id)"
-                class="bg-white shadow-sm rounded-xl overflow-hidden cursor-pointer transition-shadow duration-300 group"
+                class="bg-white shadow-sm rounded-xl overflow-hidden cursor-pointer transition-shadow duration-300 group relative"
               >
-                <div class="relative flex items-center justify-center overflow-hidden" style="background: #F0EDE9; border-radius: 12px 12px 0 0; height: 160px; padding: 12px;">
-                  <img 
-                    :src="listing.images && listing.images.length > 0 ? listing.images[0] : '/listings/placeholder-image.jpg'" 
-                    :alt="listing.title" 
-                    class="max-w-[85%] max-h-[85%] object-contain rounded-lg transition-transform duration-300 group-hover:scale-110"
-                  >
-                  <div class="absolute top-2 right-2">
-                    <span class="text-black px-2 py-0.5 rounded-full text-xs font-medium" style="background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(10px);">
-                      {{ listing.mainCategory || 'Général' }}
-                    </span>
-                  </div>
+                <img 
+                  :src="listing.images && listing.images.length > 0 ? listing.images[0] : '/listings/placeholder-image.jpg'" 
+                  :alt="listing.title" 
+                  class="w-full h-40 object-cover rounded-t-xl transition-transform duration-300 group-hover:scale-110"
+                >
+                <div class="absolute top-2 right-2">
+                  <span class="text-black px-2 py-0.5 rounded-full text-xs font-medium" style="background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(10px);">
+                    {{ listing.mainCategory || 'Général' }}
+                  </span>
                 </div>
                 <div class="p-3">
                   <h3 class="text-base font-semibold mb-1 line-clamp-1 text-gray-800">{{ listing.title }}</h3>

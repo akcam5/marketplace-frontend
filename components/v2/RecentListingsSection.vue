@@ -34,13 +34,11 @@
                 @mousedown="handleCardMouseDown"
                 @touchstart="handleCardTouchStart"
               >
-                <div class="image-container">
-                  <img 
-                    :src="listing.images && listing.images.length > 0 ? listing.images[0] : '/listings/placeholder-image.jpg'" 
-                    :alt="listing.title" 
-                    class="product-image"
-                  />
-                </div>
+                <img 
+                  :src="listing.images && listing.images.length > 0 ? listing.images[0] : '/listings/placeholder-image.jpg'" 
+                  :alt="listing.title" 
+                  class="product-image"
+                />
                 
                 <div class="contact-button-container">
                   <div 
@@ -381,30 +379,11 @@ onUnmounted(() => {
   transform: translateY(-3px) scale(1.02);
 }
 
-.image-container {
+.product-image {
   width: 100%;
   height: 330px;
-  background: #F0EDE9;
+  object-fit: cover;
   border-radius: 20px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  transition: background-color 0.2s ease;
-}
-
-.product-card:hover .image-container {
-  background: #EDE9E5;
-}
-
-.product-image {
-  max-width: 80%;
-  max-height: 80%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  border-radius: 12px;
   transition: transform 0.3s ease;
 }
 
@@ -468,14 +447,13 @@ onUnmounted(() => {
     transform: scale(0.98); /* Add touch feedback */
   }
   
-  .image-container {
+  .product-image {
     height: 170px;
     border-radius: 15px;
-    padding: 8px;
   }
   
-  .product-card:hover .image-container {
-    background: #F0EDE9; /* Keep original background on mobile */
+  .product-card:hover .product-image {
+    transform: translateY(-3px) scale(1.02);
   }
   
   .contact-button-container {
@@ -516,11 +494,6 @@ onUnmounted(() => {
   .product-info p {
     font-size: 0.65rem;
     line-height: 1.2;
-  }
-  
-  .product-image {
-    max-width: 85%;
-    max-height: 85%;
   }
   
   .section-title, .section-title-highlight {
@@ -565,9 +538,8 @@ onUnmounted(() => {
     width: 220px; /* Reduced from 260px */
   }
   
-  .image-container {
+  .product-image {
     height: 200px; /* Reduced from 260px */
-    padding: 12px; /* Reduced from 15px */
   }
   
   .contact-button {
