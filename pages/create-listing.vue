@@ -9,7 +9,7 @@
         <div class="absolute top-0 w-full">
           <div class="relative h-6">
             <div v-for="(step, index) in steps" :key="index" 
-                class="absolute transform text-xs md:text-sm"
+                class="absolute transform text-sm md:text-sm"
                 :class="[
                   {'text-v2-teal font-semibold': currentStep >= index + 1, 'text-gray-400': currentStep < index + 1},
                   // Special positioning for first and last items on mobile
@@ -21,7 +21,10 @@
                 ]"
                 :style="index === 0 ? {} : (index === steps.length - 1 ? {} : { left: `${(index / (steps.length - 1)) * 100}%` })"
                 @click="currentStep > index + 1 ? goToStep(index + 1) : null">
-              {{ step }}
+              <!-- Mobile text -->
+              <span class="md:hidden">{{ mobileSteps[index] }}</span>
+              <!-- Desktop text -->
+              <span class="hidden md:inline">{{ step }}</span>
             </div>
           </div>
         </div>
@@ -253,6 +256,7 @@ const { getMainCategories, getSubCategories, getSubSubCategories } = useCategori
 const router = useRouter()
 
 const steps = ['Informations de base', 'Catégorie et prix', 'Images']
+const mobileSteps = ['Infos', 'Catégorie et prix', 'Images']
 const currentStep = ref(1)
 
 const listing = reactive({
