@@ -258,6 +258,7 @@ import { useAuthStore } from '~/store/auth';
 import { useChatStore } from '~/store/chat';
 import { storeToRefs } from 'pinia';
 import UserAvatar from '~/components/UserAvatar.vue';
+import { useToast } from '~/composables/useToast';
 
 // Mobile menu state
 const mobileMenuOpen = ref(false);
@@ -279,6 +280,9 @@ const { unreadCount } = storeToRefs(chatStore);
 // User dropdown state
 const userDropdownOpen = ref(false);
 const profileDropdownRef = ref(null);
+
+// Toast notification
+const { success } = useToast();
 
 // Computed property for user name validation
 const hasUserName = computed(() => {
@@ -349,6 +353,7 @@ const logout = async () => {
   await authStore.logout();
   closeUserDropdown();
   closeMobileMenu();
+  success('Vous avez été déconnecté avec succès');
   navigateTo('/');
 };
 

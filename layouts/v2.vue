@@ -10,10 +10,14 @@
     
     <!-- Footer -->
     <FooterV2 />
+    
+    <!-- Toast Notifications -->
+    <Toast />
   </div>
 </template>
 
 <script setup>
 import HeaderV2 from '~/components/v2/Header.vue'
 import FooterV2 from '~/components/v2/Footer.vue'
+import Toast from '~/components/Toast.vue'
 </script> 
