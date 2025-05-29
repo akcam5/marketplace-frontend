@@ -73,26 +73,42 @@
       </div>
   
       <!-- Thumbnails -->
-      <div class="flex justify-center mt-3 md:mt-4 gap-1.5 md:gap-2 px-2 md:px-4">
-        <img 
-          v-for="(image, index) in images" 
-          :key="index" 
-          :src="image" 
-          @click.stop="currentSlide = index"
-          class="thumbnail-image object-cover rounded cursor-pointer transition-all duration-200"
-          :class="{ 
-            'ring-2 ring-v2-teal ring-offset-2': currentSlide === index,
-            'opacity-75 hover:opacity-100': currentSlide !== index,
-            'opacity-75': listingState !== 'active'
-          }"
-          draggable="false"
-        />
+      <div class="mt-3 md:mt-4 px-2 md:px-0">
+        <div 
+          class="flex gap-2 md:gap-3 justify-start overflow-x-auto scrollbar-hide max-w-[344px] md:max-w-[574px] mx-auto py-3 px-3"
+          style="scroll-behavior: smooth;"
+        >
+          <div
+            v-for="(image, index) in images" 
+            :key="index" 
+            @click.stop="scrollToThumbnail(index)"
+            class="thumbnail-image object-cover rounded-lg cursor-pointer transition-all duration-300 ease-out flex-shrink-0 relative overflow-hidden"
+            :class="{ 
+              'ring-2 ring-v2-teal ring-offset-2 scale-110 shadow-lg z-10': currentSlide === index,
+              'hover:scale-105 hover:shadow-md': currentSlide !== index,
+              'opacity-60': listingState !== 'active'
+            }"
+            :ref="el => { if (el) thumbnailRefs[index] = el }"
+          >
+            <img 
+              :src="image" 
+              :alt="`Thumbnail ${index + 1}`"
+              class="w-full h-full object-cover"
+              draggable="false"
+            />
+            <!-- Dark overlay for inactive thumbnails -->
+            <div 
+              v-if="currentSlide !== index"
+              class="absolute inset-0 bg-black bg-opacity-40 rounded-lg transition-all duration-300 ease-out hover:bg-opacity-20"
+            ></div>
+          </div>
+        </div>
       </div>
     </div>
   </template>
   
   <script setup>
-  import { ref } from 'vue'
+  import { ref, nextTick } from 'vue'
   
   const props = defineProps({
     images: {
@@ -110,9 +126,41 @@
   const currentSlide = ref(0)
   const touchStartX = ref(0)
   const touchEndX = ref(0)
+  const thumbnailRefs = ref([])
   let isDragging = false
   let startTranslate = 0
   const containerRef = ref(null)
+  
+  const scrollToThumbnail = async (index) => {
+    currentSlide.value = index
+    
+    // Wait for DOM update
+    await nextTick()
+    
+    // Scroll the thumbnail into view on all screen sizes
+    if (thumbnailRefs.value[index]) {
+      const thumbnail = thumbnailRefs.value[index]
+      const container = thumbnail.parentElement
+      
+      if (container) {
+        // Add a small delay to ensure the scale transition has started
+        setTimeout(() => {
+          const thumbnailRect = thumbnail.getBoundingClientRect()
+          const containerRect = container.getBoundingClientRect()
+          
+          // Calculate scroll position to center the active thumbnail
+          const thumbnailCenter = thumbnail.offsetLeft + (thumbnail.offsetWidth / 2)
+          const containerCenter = containerRect.width / 2
+          const scrollLeft = thumbnailCenter - containerCenter
+          
+          container.scrollTo({
+            left: Math.max(0, scrollLeft),
+            behavior: 'smooth'
+          })
+        }, 50)
+      }
+    }
+  }
   
   const handleTouchStart = (event) => {
     isDragging = true
@@ -147,13 +195,13 @@
   
   const nextSlide = () => {
     if (currentSlide.value < props.images.length - 1) {
-      currentSlide.value++
+      scrollToThumbnail(currentSlide.value + 1)
     }
   }
   
   const previousSlide = () => {
     if (currentSlide.value > 0) {
-      currentSlide.value--
+      scrollToThumbnail(currentSlide.value - 1)
     }
   }
   </script>
@@ -177,18 +225,44 @@
     }
   }
 
+  /* Hide scrollbar for webkit browsers */
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;  /* Chrome, Safari and Opera */
+  }
+
   /* Thumbnails */
   .thumbnail-image {
-    width: 22vw;
-    height: 22vw;
-    max-width: 90px;
-    max-height: 90px;
+    width: 18vw;
+    height: 18vw;
+    max-width: 60px;
+    max-height: 60px;
+    transform-origin: center;
   }
 
   @media (min-width: 768px) {
     .thumbnail-image {
-      width: 80px;
-      height: 80px;
+      width: 65px;
+      height: 65px;
+      min-width: 65px;
     }
+  }
+
+  /* All scaling is done via transform to prevent layout shifts */
+  .thumbnail-image:hover {
+    transform: scale(1.05);
+  }
+  
+  /* Active thumbnail gets larger scale */
+  .thumbnail-image.scale-110 {
+    transform: scale(1.1);
+  }
+  
+  .thumbnail-image.scale-110:hover {
+    transform: scale(1.15);
   }
   </style>
