@@ -4,14 +4,42 @@
     
     <!-- Progress bar -->
     <div class="mb-8">
-      <div class="flex justify-between mb-2">
-        <span v-for="(step, index) in steps" :key="index" 
-              :class="{'text-v2-accent font-semibold': currentStep >= index + 1, 'text-gray-400': currentStep < index + 1}">
-          {{ step }}
-        </span>
-      </div>
-      <div class="w-full bg-gray-200 rounded-full h-2.5">
-        <div class="bg-v2-accent h-2.5 rounded-full transition-all duration-500 ease-in-out" :style="{ width: `${(currentStep / steps.length) * 100}%` }"></div>
+      <div class="relative pt-10 md:pt-8 pb-4">
+        <!-- Step Labels -->
+        <div class="absolute top-0 w-full">
+          <div class="relative h-6">
+            <div v-for="(step, index) in steps" :key="index" 
+                class="absolute transform text-xs md:text-sm"
+                :class="[
+                  {'text-v2-teal font-semibold': currentStep >= index + 1, 'text-gray-400': currentStep < index + 1},
+                  // Special positioning for first and last items on mobile
+                  index === 0 ? 'left-0 text-left' : 
+                  index === steps.length - 1 ? 'right-0 text-right' : 
+                  'transform -translate-x-1/2',
+                  // Make completed steps appear clickable
+                  currentStep > index + 1 ? 'cursor-pointer hover:underline' : ''
+                ]"
+                :style="index === 0 ? {} : (index === steps.length - 1 ? {} : { left: `${(index / (steps.length - 1)) * 100}%` })"
+                @click="currentStep > index + 1 ? goToStep(index + 1) : null">
+              {{ step }}
+            </div>
+          </div>
+        </div>
+        
+        <!-- Progress Bar with single moving dot -->
+        <div class="relative w-full">
+          <!-- Background bar -->
+          <div class="w-full bg-gray-200 rounded-full h-2.5">
+            <div class="bg-v2-teal h-2.5 rounded-full transition-all duration-500 ease-in-out" 
+                :style="{ width: `${((currentStep - 1) / (steps.length - 1)) * 100}%` }">
+            </div>
+          </div>
+          
+          <!-- Single dot at progress head -->
+          <div class="absolute w-5 h-5 bg-v2-teal rounded-full border-2 border-white shadow-md transition-all duration-500 ease-in-out"
+               :style="{ left: `${((currentStep - 1) / (steps.length - 1)) * 100}%`, top: '50%', transform: 'translate(-50%, -50%)' }">
+          </div>
+        </div>
       </div>
     </div>
 
@@ -33,8 +61,9 @@
           Annuler
         </button>
         <button type="submit"
+                :disabled="!isStep1Valid"
                 style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
-                class="text-white py-2 px-4 rounded font-bold flex items-center gap-2 hover:shadow-md hover:translate-y-[-2px]">
+                class="text-white py-2 px-4 rounded font-bold flex items-center gap-2 hover:shadow-md hover:translate-y-[-2px] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none">
           Suivant
         </button>
       </div>
@@ -87,8 +116,9 @@
           Précédent
         </button>
         <button type="submit"
+                :disabled="!isStep2Valid"
                 style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
-                class="text-white py-2 px-4 rounded font-bold flex items-center gap-2 hover:shadow-md hover:translate-y-[-2px]">
+                class="text-white py-2 px-4 rounded font-bold flex items-center gap-2 hover:shadow-md hover:translate-y-[-2px] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none">
           Suivant
         </button>
       </div>
@@ -189,7 +219,7 @@
           Précédent
         </button>
         <button @click="createListing" type="button"
-                :disabled="isCreating || listing.images.length === 0"
+                :disabled="isCreating || !isCurrentStepValid"
                 style="background: linear-gradient(to bottom, #71A1A4, #568991); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transform: translateY(-1px); transition: transform 0.2s, box-shadow 0.2s;"
                 class="text-white py-2 px-4 rounded font-bold flex items-center gap-2 hover:shadow-md hover:translate-y-[-2px] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none">
           <span v-if="isCreating" class="flex items-center gap-2">
@@ -281,6 +311,12 @@ const nextStep = () => {
 const previousStep = () => {
   if (currentStep.value > 1) {
     currentStep.value--
+  }
+}
+
+const goToStep = (step) => {
+  if (step >= 1 && step <= currentStep.value) {
+    currentStep.value = step
   }
 }
 
@@ -460,6 +496,26 @@ watch(error, (newError) => {
       showRetry.value = false
       isSuccess.value = false
     }, 10000)
+  }
+})
+
+// Add computed properties for step validation
+const isStep1Valid = computed(() => {
+  return listing.title.trim() !== '' && listing.description.trim() !== ''
+})
+
+const isStep2Valid = computed(() => {
+  return listing.mainCategory !== '' && 
+         listing.subCategory !== '' && 
+         listing.subSubCategory !== ''
+})
+
+const isCurrentStepValid = computed(() => {
+  switch (currentStep.value) {
+    case 1: return isStep1Valid.value
+    case 2: return isStep2Valid.value
+    case 3: return listing.images.length > 0
+    default: return false
   }
 })
 
