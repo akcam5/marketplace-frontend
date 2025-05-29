@@ -128,6 +128,7 @@ const scrollLeft = ref(0)
 const cardClickStartTime = ref(0)
 const cardClickStartX = ref(0)
 const cardClickStartY = ref(0)
+const startY = ref(0)
 
 // Handle card mouse down to track potential drag vs click
 const handleCardMouseDown = (e) => {
@@ -181,6 +182,9 @@ const startDrag = (e) => {
   startX.value = pageX - sliderContainer.value.offsetLeft
   scrollLeft.value = sliderContainer.value.scrollLeft
   
+  // Also track Y position to detect vertical scrolling
+  startY.value = e.pageY || (e.touches && e.touches[0].pageY)
+  
   // Change cursor style
   sliderContainer.value.style.cursor = 'grabbing'
 }
@@ -189,11 +193,25 @@ const startDrag = (e) => {
 const onDrag = (e) => {
   if (!isDragging.value || !sliderContainer.value) return
   
+  // Get current mouse or touch position
+  const pageX = e.pageX || (e.touches && e.touches[0].pageX)
+  const pageY = e.pageY || (e.touches && e.touches[0].pageY)
+  
+  // Calculate horizontal and vertical distance moved
+  const deltaX = pageX - sliderContainer.value.offsetLeft - startX.value
+  const deltaY = Math.abs(pageY - startY.value)
+  
+  // If vertical movement is greater than horizontal, this might be a scroll attempt
+  // Use a threshold to determine if this is a horizontal drag or vertical scroll
+  if (deltaY > Math.abs(deltaX) * 0.8 && deltaY > 10) {
+    // Looks like user is trying to scroll vertically, abort the drag
+    stopDrag()
+    return
+  }
+  
   // Prevent default to avoid text selection during drag
   e.preventDefault?.()
   
-  // Get current mouse or touch position
-  const pageX = e.pageX || (e.touches && e.touches[0].pageX)
   const x = pageX - sliderContainer.value.offsetLeft
   const walk = (x - startX.value) * 1.5 // Multiply by 1.5 for faster scrolling
   
