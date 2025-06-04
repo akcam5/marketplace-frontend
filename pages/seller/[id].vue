@@ -11,6 +11,7 @@
           :sellerSince="sellerInfo?.createdAt ? new Date(sellerInfo.createdAt).getFullYear() : ''"
           :totalListings="listings.length.toString()"
           :isCurrentUser="isOwner"
+          :isAuthenticated="authStore.isAuthenticated"
         />
       </div>
       
@@ -76,6 +77,8 @@
               :sellerSince="sellerInfo?.createdAt ? new Date(sellerInfo.createdAt).getFullYear() : ''"
               :totalListings="listings.length.toString()"
               :isCurrentUser="isOwner"
+              :phoneNumber="sellerInfo?.phoneNumber"
+              :isAuthenticated="authStore.isAuthenticated"
             />
           </div>
           
