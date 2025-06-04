@@ -4,7 +4,7 @@
     <div class="flex justify-between items-center md:mb-6 mb-1">
       <div class="flex items-center gap-4 md:gap-4 gap-2">
         <!-- Avatar placeholder instead of image -->
-        <img v-if="profileImage" :src="profileImage" alt="Profile Image" class="md:w-16 md:h-16 w-10 h-10 rounded-full">
+        <img v-if="profileImage" :src="profileImage" alt="Profile Image" class="md:w-16 md:h-16 w-10 h-10 rounded-full object-cover">
         <div v-else class="md:w-16 md:h-16 w-10 h-10 rounded-full bg-gray-200 text-teal-600 flex items-center justify-center font-bold md:text-xl text-lg">
           {{ sellerInitials }}
         </div>
