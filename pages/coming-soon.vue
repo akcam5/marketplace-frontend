@@ -80,11 +80,11 @@
           </a>
         </div>
       </div>
-    </div>
-    
-    <!-- Year at bottom -->
-    <div class="absolute bottom-4 sm:bottom-6 text-gray-600 text-sm sm:text-base">
-      &copy; {{ new Date().getFullYear() }} KADEEL. Tous droits réservés.
+      
+      <!-- Year at bottom -->
+      <div class="mt-8 text-gray-600 text-sm sm:text-base">
+        &copy; {{ new Date().getFullYear() }} KADEEL. Tous droits réservés.
+      </div>
     </div>
   </div>
 </template>
