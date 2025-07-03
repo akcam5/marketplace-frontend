@@ -32,6 +32,7 @@ export default defineNuxtConfig({
   plugins: [
     '~/plugins/auth.js'
   ],
+
   compatibilityDate: '2024-04-03',
   runtimeConfig: {
     public: {
