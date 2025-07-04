@@ -14,7 +14,7 @@
       <div class="space-y-6 md:space-y-8">
         <div class="bg-white bg-opacity-70 backdrop-blur-sm rounded-xl shadow-lg p-6 md:p-8">
           <div class="heading-container mb-6">
-            <p class="mt-4 text-lg sm:text-xl text-v2-teal-dark font-medium">Votre marketplace arrive bientôt !</p>
+            <p class="mt-4 text-lg sm:text-xl text-v2-teal-dark font-medium">KADEEL arrive bientôt !</p>
           </div>
           
           <div class="space-y-4 md:space-y-6 text-base sm:text-lg md:text-xl">
