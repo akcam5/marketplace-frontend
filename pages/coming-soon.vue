@@ -14,7 +14,7 @@
         <input 
           type="password" 
           v-model="password" 
-          placeholder="Enter password" 
+          placeholder="Entrez le mot de passe" 
           class="w-full border border-gray-300 rounded px-3 py-2 mb-4"
           @keyup.enter="checkPassword"
         />
