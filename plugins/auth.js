@@ -3,6 +3,11 @@ import { useAuthStore } from '~/store/auth'
 export default defineNuxtPlugin(async () => {
   const authStore = useAuthStore()
 
+  // Check if admin mode is active
+  if (import.meta.client) {
+    authStore.checkAdminMode()
+  }
+
   // Vérifier si un token est présent dans le localStorage
   if (import.meta.client) {
     const token = localStorage.getItem('authToken')

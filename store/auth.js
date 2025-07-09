@@ -6,7 +6,8 @@ export const useAuthStore = defineStore('auth', {
     user: null,
     token: null,
     isLoading: false,
-    error: null
+    error: null,
+    adminMode: false
   }),
 
   actions: {
@@ -32,6 +33,21 @@ export const useAuthStore = defineStore('auth', {
         setTimeout(() => {
           this.error = null
         }, 5000)
+      }
+    },
+
+    // Admin mode functions
+    checkAdminMode() {
+      if (import.meta.client) {
+        this.adminMode = localStorage.getItem('kadeel-admin-access') === 'granted'
+      }
+    },
+
+    exitAdminMode() {
+      this.adminMode = false
+      if (import.meta.client) {
+        localStorage.removeItem('kadeel-admin-access')
+        navigateTo('/coming-soon')
       }
     },
 
@@ -173,6 +189,7 @@ export const useAuthStore = defineStore('auth', {
     isAuthenticated: (state) => !!state.token,
     getCurrentUser: (state) => state.user,
     isAuthLoading: (state) => state.isLoading,
-    getAuthError: (state) => state.error
+    getAuthError: (state) => state.error,
+    isAdminMode: (state) => state.adminMode
   }
 })

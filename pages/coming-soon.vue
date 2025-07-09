@@ -4,9 +4,40 @@
     <div class="absolute top-0 right-0 w-64 h-64 md:w-96 md:h-96 bg-v2-teal rounded-full opacity-10 -translate-y-1/2 translate-x-1/3"></div>
     <div class="absolute bottom-0 left-0 w-80 h-80 md:w-[30rem] md:h-[30rem] bg-v2-teal-shadow rounded-full opacity-10 translate-y-1/2 -translate-x-1/3"></div>
     
+    <!-- Hidden access button (small dot in corner) -->
+    <div class="absolute top-2 left-2 w-3 h-3 bg-transparent cursor-pointer" @click="showPasswordModal = true"></div>
+    
+    <!-- Password Modal -->
+    <div v-if="showPasswordModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+      <div class="bg-white rounded-lg p-6 max-w-sm w-full">
+        <h3 class="text-lg font-medium mb-4">Accès administrateur</h3>
+        <input 
+          type="password" 
+          v-model="password" 
+          placeholder="Enter password" 
+          class="w-full border border-gray-300 rounded px-3 py-2 mb-4"
+          @keyup.enter="checkPassword"
+        />
+        <div class="flex justify-end space-x-3">
+          <button 
+            @click="showPasswordModal = false" 
+            class="px-4 py-2 text-gray-600 hover:text-gray-800"
+          >
+            Annuler
+          </button>
+          <button 
+            @click="checkPassword" 
+            class="px-4 py-2 bg-v2-teal text-white rounded hover:bg-v2-teal-shadow"
+          >
+            Accéder
+          </button>
+        </div>
+      </div>
+    </div>
+    
     <div class="relative z-10 max-w-md w-full space-y-8 md:space-y-10 text-center">
       <!-- Logo -->
-      <div class="flex justify-center">
+      <div class="flex justify-center pt-6 sm:pt-8 md:pt-10">
         <img class="h-20 sm:h-24 md:h-28 w-auto" src="/logos/kadeel_logo.svg" alt="KADEEL Logo" />
       </div>
       
@@ -104,6 +135,31 @@ useHead({
     { name: 'description', content: 'KADEEL - Votre nouvel espace d\'échanges sera disponible à partir du 15 juillet 2025.' },
     { name: 'viewport', content: 'width=device-width, initial-scale=1' }
   ]
+})
+
+// Admin access functionality
+const showPasswordModal = ref(false)
+const password = ref('')
+const router = useRouter()
+
+const checkPassword = () => {
+  // Simple password check - you can change this to any password you want
+  if (password.value === 'kadeel2025') {
+    // Store access token in localStorage to maintain access after refresh
+    localStorage.setItem('kadeel-admin-access', 'granted')
+    // Redirect to main site
+    router.push('/')
+  } else {
+    alert('Incorrect password')
+    password.value = ''
+  }
+}
+
+// Check if already has access on page load
+onMounted(() => {
+  if (localStorage.getItem('kadeel-admin-access') === 'granted') {
+    router.push('/')
+  }
 })
 
 // Countdown timer data

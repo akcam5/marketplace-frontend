@@ -135,6 +135,14 @@
           <NuxtLink to="/jobs" class="text-base font-medium transition-colors" :class="route.path === '/jobs' || route.path.startsWith('/jobs') ? 'text-v2-teal' : 'text-gray-700 hover:text-v2-teal'">
             Kadeel Jobs
           </NuxtLink>
+          
+          <!-- Admin Mode Exit Button -->
+          <button v-if="isAdminMode" @click="exitAdminMode" class="text-base font-medium text-red-500 hover:text-red-700 flex items-center">
+            <span class="mr-1">Mode Admin</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+          </button>
         </div>
         
         <!-- Chat Icon (Desktop) -->
@@ -207,6 +215,19 @@
           <NuxtLink to="/jobs" class="text-center text-sm font-medium transition-colors py-1" :class="route.path === '/jobs' || route.path.startsWith('/jobs') ? 'text-v2-teal' : 'text-gray-700 hover:text-v2-teal'" @click="closeMobileMenu">
             Kadeel Jobs
           </NuxtLink>
+          
+          <!-- Admin Mode Exit Button (Mobile) -->
+          <button 
+            v-if="isAdminMode" 
+            @click="exitAdminMode" 
+            class="text-center text-sm font-medium text-red-500 hover:text-red-700 py-1 flex items-center justify-center"
+          >
+            <span class="mr-1">Quitter Mode Admin</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+          </button>
+          
           <!-- Mobile User Profile or Login/Signup Buttons -->
           <div v-if="isAuthenticated" class="flex flex-col space-y-1.5 pt-1.5">
             <NuxtLink to="/profile" 
@@ -272,6 +293,7 @@ const mobileSearchQuery = ref('');
 const authStore = useAuthStore();
 const { user } = storeToRefs(authStore);
 const isAuthenticated = computed(() => authStore.isAuthenticated);
+const isAdminMode = computed(() => authStore.isAdminMode);
 
 // Chat notification state
 const chatStore = useChatStore();
@@ -355,6 +377,12 @@ const logout = async () => {
   closeMobileMenu();
   success('Vous avez été déconnecté avec succès');
   navigateTo('/');
+};
+
+// Exit admin mode function
+const exitAdminMode = () => {
+  authStore.exitAdminMode();
+  success('Mode admin désactivé');
 };
 
 // Search functions
