@@ -22,7 +22,8 @@ export default defineNuxtConfig({
           href: '/logos/Kadeel_K_logo.svg'
         }
       ]
-    }
+    },
+    pageTransition: { name: 'page', mode: 'out-in' }
   },
   css: ['~/assets/css/main.css'],
   modules: [
@@ -30,7 +31,8 @@ export default defineNuxtConfig({
     '@pinia/nuxt',
   ],
   plugins: [
-    '~/plugins/auth.js'
+    '~/plugins/auth.js',
+    '~/plugins/scroll-reset.js'
   ],
 
   compatibilityDate: '2024-04-03',
