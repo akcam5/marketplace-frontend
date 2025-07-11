@@ -2,6 +2,19 @@
   <div class="max-w-7xl mx-auto px-4 md:px-4 px-2">
     <!-- Mobile layout - only visible on small screens -->
     <div class="md:hidden py-1 w-full">
+      <!-- Back Arrow for Mobile -->
+      <div class="flex items-center gap-3 mb-3">
+        <button 
+          @click="goBack"
+          class="p-1 -ml-1 rounded-full hover:bg-gray-100 transition-colors flex-shrink-0"
+        >
+          <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <h1 class="text-lg font-semibold text-gray-900">Profil vendeur</h1>
+      </div>
+      
       <!-- ProfileHeader takes full width on mobile -->
       <div class="w-full mb-2" v-if="!isLoading">
         <SellerProfileHeader 
@@ -114,6 +127,15 @@ const user = ref(authStore.getCurrentUser)
 const isOwner = computed(() => {
   return authStore.isAuthenticated && sellerInfo?.value?._id === user.value?._id
 })
+
+// Navigation functions
+const goBack = () => {
+  if (window.history.length > 2) {
+    window.history.back()
+  } else {
+    navigateTo('/')
+  }
+}
 
 // Logout function
 const logout = async () => {

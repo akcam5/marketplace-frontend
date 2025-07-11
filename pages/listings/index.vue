@@ -3,9 +3,21 @@
     <div class="w-[95%] md:w-[85%] mx-auto py-4 md:py-8">
       <!-- Page Header -->
       <div class="mb-6 md:mb-8">
-        <h1 class="text-2xl md:text-4xl font-bold text-gray-800 mb-2">
-          Toutes les <span class="text-v2-teal">annonces</span>
-        </h1>
+        <div class="flex items-center gap-3 mb-2">
+          <!-- Back Arrow for Mobile -->
+          <button 
+            @click="goBackToHome"
+            class="md:hidden p-1 -ml-1 rounded-full hover:bg-gray-100 transition-colors"
+          >
+            <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          
+          <h1 class="text-2xl md:text-4xl font-bold text-gray-800">
+            Toutes les <span class="text-v2-teal">annonces</span>
+          </h1>
+        </div>
         <p class="text-gray-600 text-sm md:text-base">
           Découvrez tous les produits et services disponibles sur notre plateforme
         </p>
@@ -454,6 +466,10 @@ const hasActiveFilters = computed(() => {
 })
 
 // Methods
+const goBackToHome = async () => {
+  await navigateTo('/', { external: true })
+}
+
 const formatPrice = (price) => {
   return price.toLocaleString()
 }

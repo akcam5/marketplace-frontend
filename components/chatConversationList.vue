@@ -2,7 +2,20 @@
   <div class="flex flex-col h-full">
     <!-- Header -->
     <div class="p-4 border-b border-gray-200 flex items-center justify-between flex-shrink-0">
-      <h2 class="text-lg font-semibold text-gray-900">Messages</h2>
+      <div class="flex items-center gap-3">
+        <!-- Back Arrow for Mobile -->
+        <button 
+          @click="goBackToHome"
+          class="md:hidden p-1 -ml-1 rounded-full hover:bg-gray-100 transition-colors"
+        >
+          <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        
+        <h2 class="text-lg font-semibold text-gray-900">Messages</h2>
+      </div>
+      
       <span 
         v-if="conversations.length > 0"
         class="text-sm text-gray-500"
@@ -186,6 +199,10 @@ const formatPrice = (price) => {
     minimumFractionDigits: 0,
     maximumFractionDigits: 0
   }).format(price)
+}
+
+const goBackToHome = async () => {
+  await navigateTo('/', { external: true })
 }
 
 const formatLastActivity = (date) => {

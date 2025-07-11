@@ -7,6 +7,18 @@
     </div>
 
     <div class="max-w-2xl mx-auto">
+      <!-- Back Arrow for Mobile -->
+      <div class="flex items-center gap-3 mb-4 md:hidden">
+        <button 
+          @click="goBack"
+          class="p-1 -ml-1 rounded-full hover:bg-gray-100 transition-colors flex-shrink-0"
+        >
+          <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <h1 class="text-lg font-semibold text-gray-900">Mon profil</h1>
+      </div>
       <!-- Profile Header -->
       <div class="bg-[#DDCDBA33] shadow-md rounded-lg overflow-hidden mb-4 md:mb-6">
         <div class="bg-gradient-to-r from-v2-teal to-transparent h-24 md:h-32"></div>
@@ -376,6 +388,15 @@ const hasChanges = computed(() => {
   const dataChanged = JSON.stringify(user.value) !== JSON.stringify(editedUser.value)
   return profilePictureChanged || dataChanged
 })
+
+// Navigation functions
+const goBack = () => {
+  if (window.history.length > 2) {
+    window.history.back()
+  } else {
+    navigateTo('/')
+  }
+}
 
 // Check if the device is mobile on component mount
 onMounted(() => {

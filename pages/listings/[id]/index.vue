@@ -4,10 +4,22 @@
   </div>
   <div v-else-if="listing" class="container mx-auto px-3 md:px-4 py-5 md:py-8">
       <div class="max-w-[552px] mb-4 md:mb-6">
-          <p class="font-['Plus_Jakarta_Sans'] font-medium text-[13px] md:text-[18px] leading-none">
-              <span class="md:inline text-[#6C6C6C]">{{ listing.mainCategory }} / {{ listing.subCategory }} /</span>
-              <span class="block md:inline md:ml-1 text-black">{{ listing.title }}</span>
-          </p>
+          <div class="flex items-center gap-3">
+              <!-- Back Arrow for Mobile -->
+              <button 
+                  @click="goBack"
+                  class="md:hidden p-1 -ml-1 rounded-full hover:bg-gray-100 transition-colors flex-shrink-0"
+              >
+                  <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                  </svg>
+              </button>
+              
+              <p class="font-['Plus_Jakarta_Sans'] font-medium text-[13px] md:text-[18px] leading-none flex-1">
+                  <span class="md:inline text-[#6C6C6C]">{{ listing.mainCategory }} / {{ listing.subCategory }} /</span>
+                  <span class="block md:inline md:ml-1 text-black">{{ listing.title }}</span>
+              </p>
+          </div>
       </div>
       <div class="flex flex-wrap -mx-2 md:-mx-4">
           <!-- Image Section -->
