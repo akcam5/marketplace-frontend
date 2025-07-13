@@ -202,8 +202,8 @@
             <p v-if="imageCount === 0">Ajoutez au moins une image pour votre annonce</p>
             <p v-else>Glissez et déposez vos images ici ou cliquez pour sélectionner</p>
             <p class="text-sm text-gray-500 mt-1">
-              <span v-if="imageCount === 0">Formats supportés: JPG, PNG, GIF, WebP, AVIF</span>
-              <span v-else>Vous pouvez ajouter {{ remainingImageSlots }} image(s) supplémentaire(s)</span>
+              <span v-if="imageCount === 0">Formats supportés: JPG, PNG, GIF, WebP, AVIF • Max 15MB par image</span>
+              <span v-else>Vous pouvez ajouter {{ remainingImageSlots }} image(s) supplémentaire(s) • Max 15MB par image</span>
             </p>
           </div>
           <input ref="fileInput" type="file" multiple accept="image/*" class="hidden" @change="handleImageUpload" :disabled="!canAddMoreImages">
@@ -346,6 +346,8 @@ const addImages = (files) => {
   let addedCount = 0
   let rejectedCount = 0
   let invalidFormatCount = 0
+  let oversizedCount = 0
+  let oversizedFiles = []
   
   for (let i = 0; i < files.length; i++) {
     const file = files[i]
@@ -359,6 +361,13 @@ const addImages = (files) => {
     // Check file type
     if (!file.type.startsWith('image/')) {
       invalidFormatCount++
+      continue
+    }
+    
+    // Check file size (15MB limit)
+    if (file.size > 15 * 1024 * 1024) {
+      oversizedCount++
+      oversizedFiles.push(file.name)
       continue
     }
     
@@ -378,7 +387,12 @@ const addImages = (files) => {
   }
   
   // Provide user feedback
-  if (rejectedCount > 0) {
+  if (oversizedCount > 0) {
+    const fileList = oversizedFiles.length > 3 ? 
+      `${oversizedFiles.slice(0, 3).join(', ')} et ${oversizedFiles.length - 3} autre(s)` : 
+      oversizedFiles.join(', ')
+    error.value = `${oversizedCount} image(s) trop volumineuse(s) : ${fileList}. Chaque image doit faire moins de 15MB. Pour réduire la taille de vos images, vous pouvez utiliser des outils de compression en ligne ou réduire la résolution de vos photos.`
+  } else if (rejectedCount > 0) {
     error.value = `${rejectedCount} image(s) non ajoutée(s) : limite de ${maxImages} images atteinte.`
   } else if (invalidFormatCount > 0) {
     error.value = `${invalidFormatCount} fichier(s) ignoré(s) : format non supporté. Utilisez des images (JPG, PNG, GIF, WebP, AVIF).`

@@ -259,8 +259,8 @@ const handleProfileImageUpload = (event) => {
     return
   }
 
-  if (file.size > 5 * 1024 * 1024) { // 5MB limit
-    showAlert('error', 'L\'image ne doit pas dépasser 5MB')
+  if (file.size > 15 * 1024 * 1024) { // 15MB limit
+    showAlert('error', 'L\'image ne doit pas dépasser 15MB')
     return
   }
 

@@ -178,8 +178,8 @@
               <p v-if="totalImagesCount === 0" class="text-v2-teal">Ajoutez au moins une image pour votre annonce</p>
               <p v-else class="text-v2-teal">Glissez et déposez vos images ici ou cliquez pour sélectionner</p>
               <p class="text-sm text-gray-500 mt-1">
-                <span v-if="totalImagesCount === 0">Formats supportés: JPG, PNG, GIF, WebP, AVIF</span>
-                <span v-else>Vous pouvez ajouter {{ remainingImageSlots }} image(s) supplémentaire(s)</span>
+                <span v-if="totalImagesCount === 0">Formats supportés: JPG, PNG, GIF, WebP, AVIF • Taille maximale: 15MB par image</span>
+                <span v-else>Vous pouvez ajouter {{ remainingImageSlots }} image(s) supplémentaire(s) • Taille maximale: 15MB par image</span>
               </p>
             </div>
             <input 
@@ -392,6 +392,7 @@
     let rejectedCount = 0
     let invalidFormatCount = 0
     let oversizedCount = 0
+    let oversizedFiles = []
     
     for (let i = 0; i < files.length; i++) {
       const file = files[i]
@@ -408,9 +409,10 @@
         continue
       }
       
-      // Check file size (5MB limit)
-      if (file.size > 5 * 1024 * 1024) {
+      // Check file size (15MB limit) - STRICT ENFORCEMENT
+      if (file.size > 15 * 1024 * 1024) {
         oversizedCount++
+        oversizedFiles.push(file.name)
         continue
       }
       
@@ -428,12 +430,15 @@
     }
     
     // Provide user feedback
-    if (rejectedCount > 0) {
+    if (oversizedCount > 0) {
+      const fileList = oversizedFiles.length > 3 ? 
+        `${oversizedFiles.slice(0, 3).join(', ')} et ${oversizedFiles.length - 3} autre(s)` : 
+        oversizedFiles.join(', ')
+      error.value = `${oversizedCount} image(s) non ajoutée(s) : ${fileList}. La taille maximale autorisée est de 15MB par image. Pour réduire la taille de vos images, vous pouvez utiliser des outils de compression en ligne ou ajuster la résolution.`
+    } else if (rejectedCount > 0) {
       error.value = `${rejectedCount} image(s) non ajoutée(s) : limite de ${maxImages} images atteinte.`
     } else if (invalidFormatCount > 0) {
       error.value = `${invalidFormatCount} fichier(s) ignoré(s) : format non supporté. Utilisez des images (JPG, PNG, GIF, WebP, AVIF).`
-    } else if (oversizedCount > 0) {
-      error.value = `${oversizedCount} image(s) ignorée(s) : taille trop importante. Taille maximum: 5MB.`
     } else if (addedCount > 0) {
       // Clear any previous errors if images were successfully added
       error.value = ''
