@@ -82,7 +82,7 @@
           <option v-for="category in mainCategories" :key="category" :value="category">{{ category }}</option>
         </select>
       </div>
-      <div class="mb-4" v-if="listing.mainCategory">
+      <div class="mb-4" v-if="listing.mainCategory && listing.mainCategory !== 'Autres'">
         <label for="subCategory" class="block text-gray-700 text-sm font-bold mb-2">Sous-catégorie</label>
         <select id="subCategory" v-model="listing.subCategory" required @change="updateSubSubCategories"
                 class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
@@ -90,7 +90,7 @@
           <option v-for="category in subCategories" :key="category" :value="category">{{ category }}</option>
         </select>
       </div>
-      <div class="mb-4" v-if="listing.subCategory">
+      <div class="mb-4" v-if="listing.subCategory && listing.subCategory !== 'Autres' && listing.mainCategory !== 'Autres'">
         <label for="subSubCategory" class="block text-gray-700 text-sm font-bold mb-2">Sous-sous-catégorie</label>
         <select id="subSubCategory" v-model="listing.subSubCategory" required
                 class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
@@ -287,15 +287,29 @@ const remainingImageSlots = computed(() => Math.max(0, maxImages - imageCount.va
 const canAddMoreImages = computed(() => imageCount.value < maxImages)
 
 const updateSubCategories = () => {
-  subCategories.value = getSubCategories(listing.mainCategory)
-  listing.subCategory = ''
-  listing.subSubCategory = ''
-  subSubCategories.value = []
+  if (listing.mainCategory === 'Autres') {
+    // Automatically set sub and subsub categories to "Autres" when main category is "Autres"
+    listing.subCategory = 'Autres'
+    listing.subSubCategory = 'Autres'
+    subCategories.value = []
+    subSubCategories.value = []
+  } else {
+    subCategories.value = getSubCategories(listing.mainCategory)
+    listing.subCategory = ''
+    listing.subSubCategory = ''
+    subSubCategories.value = []
+  }
 }
 
 const updateSubSubCategories = () => {
-  subSubCategories.value = getSubSubCategories(listing.mainCategory, listing.subCategory)
-  listing.subSubCategory = ''
+  if (listing.subCategory === 'Autres') {
+    // Automatically set subsub category to "Autres" when sub category is "Autres"
+    listing.subSubCategory = 'Autres'
+    subSubCategories.value = []
+  } else {
+    subSubCategories.value = getSubSubCategories(listing.mainCategory, listing.subCategory)
+    listing.subSubCategory = ''
+  }
 }
 
 const goBack = () => {
@@ -523,6 +537,17 @@ const isStep1Valid = computed(() => {
 })
 
 const isStep2Valid = computed(() => {
+  // If main category is "Autres", we don't need to check sub and subsub categories
+  if (listing.mainCategory === 'Autres') {
+    return true
+  }
+  
+  // If sub category is "Autres", we don't need to check subsub category
+  if (listing.subCategory === 'Autres') {
+    return listing.mainCategory !== ''
+  }
+  
+  // Otherwise, check all three categories
   return listing.mainCategory !== '' && 
          listing.subCategory !== '' && 
          listing.subSubCategory !== ''

@@ -10,7 +10,8 @@
             "subsubcategories": [
               "Téléphones",
               "Téléphones fixes",
-              "Accessoires (coques, chargeurs, écouteurs)"
+              "Accessoires (coques, chargeurs, écouteurs)",
+              "Autres"
             ]
           },
           {
@@ -18,7 +19,8 @@
             "subsubcategories": [
               "Ordinateurs portables",
               "Ordinateurs de bureau",
-              "Périphériques (claviers, souris, écrans)"
+              "Périphériques (claviers, souris, écrans)",
+              "Autres"
             ]
           },
           {
@@ -26,7 +28,8 @@
             "subsubcategories": [
               "Casques audio",
               "Enceintes",
-              "Batteries externes"
+              "Batteries externes",
+              "Autres"
             ]
           },
           {
@@ -34,7 +37,14 @@
             "subsubcategories": [
               "Réparation de téléphones",
               "Réparation d'ordinateurs",
-              "Réparation d'accessoires électroniques"
+              "Réparation d'accessoires électroniques",
+              "Autres"
+            ]
+          },
+          {
+            "name": "Autres",
+            "subsubcategories": [
+              "Autres"
             ]
           }
         ]
@@ -48,7 +58,8 @@
             "subsubcategories": [
               "Machines-outils",
               "Outils manuels",
-              "Outils électriques"
+              "Outils électriques",
+              "Autres"
             ]
           },
           {
@@ -56,7 +67,8 @@
             "subsubcategories": [
               "Casques de sécurité",
               "Gants de protection",
-              "Vêtements de sécurité"
+              "Vêtements de sécurité",
+              "Autres"
             ]
           },
           {
@@ -64,7 +76,8 @@
             "subsubcategories": [
               "Matériaux de soudage",
               "Produits chimiques industriels",
-              "Équipements de manutention"
+              "Équipements de manutention",
+              "Autres"
             ]
           },
           {
@@ -72,7 +85,14 @@
             "subsubcategories": [
               "Bois",
               "Métaux",
-              "Matériaux composites"
+              "Matériaux composites",
+              "Autres"
+            ]
+          },
+          {
+            "name": "Autres",
+            "subsubcategories": [
+              "Autres"
             ]
           }
         ]
@@ -86,7 +106,8 @@
             "subsubcategories": [
               "Vêtements pour hommes",
               "Vêtements pour femmes",
-              "Vêtements pour enfants"
+              "Vêtements pour enfants",
+              "Autres"
             ]
           },
           {
@@ -94,7 +115,8 @@
             "subsubcategories": [
               "Chaussures de sport",
               "Chaussures de ville",
-              "Sandales"
+              "Sandales",
+              "Autres"
             ]
           },
           {
@@ -102,7 +124,8 @@
             "subsubcategories": [
               "Sacs à main",
               "Bijoux",
-              "Ceintures"
+              "Ceintures",
+              "Autres"
             ]
           },
           {
@@ -110,7 +133,8 @@
             "subsubcategories": [
               "Tenues de sport",
               "Chaussures de sport",
-              "Accessoires de sport"
+              "Accessoires de sport",
+              "Autres"
             ]
           },
           {
@@ -118,7 +142,14 @@
             "subsubcategories": [
               "Soutiens-gorge",
               "Culottes",
-              "Pyjamas"
+              "Pyjamas",
+              "Autres"
+            ]
+          },
+          {
+            "name": "Autres",
+            "subsubcategories": [
+              "Autres"
             ]
           }
         ]
@@ -132,7 +163,8 @@
             "subsubcategories": [
               "Nettoyage résidentiel",
               "Nettoyage commercial",
-              "Nettoyage spécialisé (vitres, tapis)"
+              "Nettoyage spécialisé (vitres, tapis)",
+              "Autres"
             ]
           },
           {
@@ -140,7 +172,8 @@
             "subsubcategories": [
               "Plomberie",
               "Électricité",
-              "Menuiserie"
+              "Menuiserie",
+              "Autres"
             ]
           },
           {
@@ -148,7 +181,8 @@
             "subsubcategories": [
               "Cours de langues",
               "Cours de musique",
-              "Soutien scolaire"
+              "Soutien scolaire",
+              "Autres"
             ]
           },
           {
@@ -156,7 +190,8 @@
             "subsubcategories": [
               "Livraison de repas",
               "Livraison de colis",
-              "Livraison de courses"
+              "Livraison de courses",
+              "Autres"
             ]
           },
           {
@@ -164,7 +199,14 @@
             "subsubcategories": [
               "Services de conseil",
               "Services de marketing",
-              "Services informatiques"
+              "Services informatiques",
+              "Autres"
+            ]
+          },
+          {
+            "name": "Autres",
+            "subsubcategories": [
+              "Autres"
             ]
           }
         ]
@@ -178,7 +220,8 @@
             "subsubcategories": [
               "Romans",
               "Manuels scolaires",
-              "Livres pour enfants"
+              "Livres pour enfants",
+              "Autres"
             ]
           },
           {
@@ -186,7 +229,8 @@
             "subsubcategories": [
               "DVD",
               "Blu-ray",
-              "Streaming"
+              "Streaming",
+              "Autres"
             ]
           },
           {
@@ -194,7 +238,8 @@
             "subsubcategories": [
               "CD",
               "Vinyles",
-              "Téléchargements numériques"
+              "Téléchargements numériques",
+              "Autres"
             ]
           },
           {
@@ -202,7 +247,14 @@
             "subsubcategories": [
               "Consoles",
               "Jeux pour PC",
-              "Accessoires de jeux"
+              "Accessoires de jeux",
+              "Autres"
+            ]
+          },
+          {
+            "name": "Autres",
+            "subsubcategories": [
+              "Autres"
             ]
           }
         ]
@@ -216,7 +268,8 @@
             "subsubcategories": [
               "Concerts de musique classique",
               "Concerts de rock",
-              "Concerts de pop"
+              "Concerts de pop",
+              "Autres"
             ]
           },
           {
@@ -224,7 +277,8 @@
             "subsubcategories": [
               "Pièces de théâtre",
               "Comédies musicales",
-              "Spectacles de danse"
+              "Spectacles de danse",
+              "Autres"
             ]
           },
           {
@@ -232,7 +286,8 @@
             "subsubcategories": [
               "Matchs de football",
               "Matchs de basketball",
-              "Compétitions de tennis"
+              "Compétitions de tennis",
+              "Autres"
             ]
           },
           {
@@ -240,7 +295,14 @@
             "subsubcategories": [
               "Festivals de musique",
               "Foires artisanales",
-              "Festivals gastronomiques"
+              "Festivals gastronomiques",
+              "Autres"
+            ]
+          },
+          {
+            "name": "Autres",
+            "subsubcategories": [
+              "Autres"
             ]
           }
         ]
@@ -254,7 +316,8 @@
             "subsubcategories": [
               "Nourriture pour chiens",
               "Nourriture pour chats",
-              "Nourriture pour oiseaux"
+              "Nourriture pour oiseaux",
+              "Autres"
             ]
           },
           {
@@ -262,7 +325,8 @@
             "subsubcategories": [
               "Laisses",
               "Colliers",
-              "Jouets"
+              "Jouets",
+              "Autres"
             ]
           },
           {
@@ -270,7 +334,8 @@
             "subsubcategories": [
               "Shampoings",
               "Brosses",
-              "Produits antiparasitaires"
+              "Produits antiparasitaires",
+              "Autres"
             ]
           },
           {
@@ -278,7 +343,14 @@
             "subsubcategories": [
               "Manteaux",
               "Chaussures",
-              "Accessoires de mode"
+              "Accessoires de mode",
+              "Autres"
+            ]
+          },
+          {
+            "name": "Autres",
+            "subsubcategories": [
+              "Autres"
             ]
           }
         ]
@@ -292,7 +364,8 @@
             "subsubcategories": [
               "Bodies",
               "Pyjamas",
-              "Chaussons"
+              "Chaussons",
+              "Autres"
             ]
           },
           {
@@ -300,7 +373,8 @@
             "subsubcategories": [
               "Jouets en bois",
               "Jeux de société",
-              "Puzzles"
+              "Puzzles",
+              "Autres"
             ]
           },
           {
@@ -308,7 +382,14 @@
             "subsubcategories": [
               "Poussettes",
               "Sièges auto",
-              "Accessoires pour poussettes"
+              "Accessoires pour poussettes",
+              "Autres"
+            ]
+          },
+          {
+            "name": "Autres",
+            "subsubcategories": [
+              "Autres"
             ]
           }
         ]
@@ -322,7 +403,8 @@
             "subsubcategories": [
               "Crèmes hydratantes",
               "Sérums",
-              "Masques"
+              "Masques",
+              "Autres"
             ]
           },
           {
@@ -330,7 +412,8 @@
             "subsubcategories": [
               "Shampoings",
               "Après-shampoings",
-              "Huiles capillaires"
+              "Huiles capillaires",
+              "Autres"
             ]
           },
           {
@@ -338,7 +421,8 @@
             "subsubcategories": [
               "Fond de teint",
               "Rouge à lèvres",
-              "Mascara"
+              "Mascara",
+              "Autres"
             ]
           },
           {
@@ -346,7 +430,8 @@
             "subsubcategories": [
               "Parfums pour femmes",
               "Parfums pour hommes",
-              "Eaux de toilette"
+              "Eaux de toilette",
+              "Autres"
             ]
           },
           {
@@ -354,7 +439,14 @@
             "subsubcategories": [
               "Vernis à ongles",
               "Limes à ongles",
-              "Soins des cuticules"
+              "Soins des cuticules",
+              "Autres"
+            ]
+          },
+          {
+            "name": "Autres",
+            "subsubcategories": [
+              "Autres"
             ]
           }
         ]
@@ -368,7 +460,8 @@
             "subsubcategories": [
               "Voitures neuves",
               "Voitures d'occasion",
-              "Motos"
+              "Motos",
+              "Autres"
             ]
           },
           {
@@ -376,7 +469,8 @@
             "subsubcategories": [
               "Pièces de rechange",
               "Pneus",
-              "Accessoires de voiture"
+              "Accessoires de voiture",
+              "Autres"
             ]
           },
           {
@@ -384,7 +478,8 @@
             "subsubcategories": [
               "Outils de diagnostic",
               "Équipements de garage",
-              "Produits d'entretien"
+              "Produits d'entretien",
+              "Autres"
             ]
           },
           {
@@ -392,7 +487,8 @@
             "subsubcategories": [
               "Réparation automobile",
               "Entretien automobile",
-              "Services de dépannage"
+              "Services de dépannage",
+              "Autres"
             ]
           },
           {
@@ -400,7 +496,14 @@
             "subsubcategories": [
               "Peinture personnalisée",
               "Accessoires de tuning",
-              "Systèmes audio"
+              "Systèmes audio",
+              "Autres"
+            ]
+          },
+          {
+            "name": "Autres",
+            "subsubcategories": [
+              "Autres"
             ]
           }
         ]
@@ -414,7 +517,8 @@
             "subsubcategories": [
               "Fruits et légumes",
               "Viandes et poissons",
-              "Produits laitiers"
+              "Produits laitiers",
+              "Autres"
             ]
           },
           {
@@ -422,7 +526,14 @@
             "subsubcategories": [
               "Boissons non alcoolisées",
               "Vins",
-              "Spiritueux"
+              "Spiritueux",
+              "Autres"
+            ]
+          },
+          {
+            "name": "Autres",
+            "subsubcategories": [
+              "Autres"
             ]
           }
         ]
@@ -436,7 +547,8 @@
             "subsubcategories": [
               "Équipements de fitness",
               "Équipements de sport d'équipe",
-              "Équipements de plein air"
+              "Équipements de plein air",
+              "Autres"
             ]
           },
           {
@@ -444,7 +556,8 @@
             "subsubcategories": [
               "Coaching sportif",
               "Location d'équipements",
-              "Organisation d'événements sportifs"
+              "Organisation d'événements sportifs",
+              "Autres"
             ]
           },
           {
@@ -452,7 +565,8 @@
             "subsubcategories": [
               "Compétitions sportives",
               "Tournois",
-              "Rencontres amicales"
+              "Rencontres amicales",
+              "Autres"
             ]
           },
           {
@@ -460,7 +574,14 @@
             "subsubcategories": [
               "Voyages organisés",
               "Activités de plein air",
-              "Parcs d'attractions"
+              "Parcs d'attractions",
+              "Autres"
+            ]
+          },
+          {
+            "name": "Autres",
+            "subsubcategories": [
+              "Autres"
             ]
           }
         ]
@@ -474,7 +595,8 @@
             "subsubcategories": [
               "Meubles de salon",
               "Meubles de chambre",
-              "Meubles de jardin"
+              "Meubles de jardin",
+              "Autres"
             ]
           },
           {
@@ -482,7 +604,8 @@
             "subsubcategories": [
               "Objets décoratifs",
               "Luminaires",
-              "Textiles"
+              "Textiles",
+              "Autres"
             ]
           },
           {
@@ -490,7 +613,14 @@
             "subsubcategories": [
               "Tondeuses",
               "Outils à main",
-              "Systèmes d'irrigation"
+              "Systèmes d'irrigation",
+              "Autres"
+            ]
+          },
+          {
+            "name": "Autres",
+            "subsubcategories": [
+              "Autres"
             ]
           }
         ]
@@ -504,7 +634,8 @@
             "subsubcategories": [
               "Maisons",
               "Appartements",
-              "Terrains"
+              "Terrains",
+              "Autres"
             ]
           },
           {
@@ -512,7 +643,8 @@
             "subsubcategories": [
               "Locations résidentielles",
               "Locations commerciales",
-              "Locations saisonnières"
+              "Locations saisonnières",
+              "Autres"
             ]
           },
           {
@@ -520,7 +652,8 @@
             "subsubcategories": [
               "Agences immobilières",
               "Services de gestion",
-              "Services de courtage"
+              "Services de courtage",
+              "Autres"
             ]
           },
           {
@@ -528,7 +661,14 @@
             "subsubcategories": [
               "Prêts hypothécaires",
               "Assurances habitation",
-              "Conseils financiers"
+              "Conseils financiers",
+              "Autres"
+            ]
+          },
+          {
+            "name": "Autres",
+            "subsubcategories": [
+              "Autres"
             ]
           }
         ]
@@ -542,7 +682,26 @@
             "subsubcategories": [
               "Promotions saisonnières",
               "Offres spéciales",
-              "Coupons de réduction"
+              "Coupons de réduction",
+              "Autres"
+            ]
+          },
+          {
+            "name": "Autres",
+            "subsubcategories": [
+              "Autres"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Autres",
+        "icon": "MoreHorizontal",
+        "subcategories": [
+          {
+            "name": "Autres",
+            "subsubcategories": [
+              "Autres"
             ]
           }
         ]
