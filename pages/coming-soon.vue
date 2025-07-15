@@ -170,8 +170,8 @@ const countdown = ref({
   seconds: '00'
 })
 
-// Target date: July 15, 2025
-const targetDate = new Date('2025-07-15T00:00:00')
+// Target date: July 15, 2025 at 10:00 AM
+const targetDate = new Date('2025-07-15T10:00:00')
 
 // Update countdown function
 const updateCountdown = () => {
