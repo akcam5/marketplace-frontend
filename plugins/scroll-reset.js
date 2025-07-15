@@ -7,17 +7,33 @@ export default defineNuxtPlugin((nuxtApp) => {
       // Get the router instance
       const router = useRouter()
       
-      // Add navigation hook to reset scroll position
-      router.afterEach((to, from) => {
-        // Only reset scroll if the path has changed
+      // Function to scroll to top immediately
+      const scrollToTop = () => {
+        window.scrollTo(0, 0)
+        
+        // Also ensure document element and body are scrolled to top
+        if (document.documentElement) {
+          document.documentElement.scrollTop = 0
+        }
+        if (document.body) {
+          document.body.scrollTop = 0
+        }
+      }
+      
+      // Reset scroll position before each navigation
+      router.beforeEach((to, from) => {
+        // Only reset scroll if the path is actually changing
         if (to.path !== from.path) {
-          // Use nextTick to ensure the DOM has updated before scrolling
+          scrollToTop()
+        }
+      })
+      
+      // Also reset after navigation completes (as backup)
+      router.afterEach((to, from) => {
+        if (to.path !== from.path) {
+          // Use nextTick to ensure DOM is updated
           nextTick(() => {
-            window.scrollTo({
-              top: 0,
-              left: 0,
-              behavior: 'auto' // Using 'auto' for immediate scrolling
-            })
+            scrollToTop()
           })
         }
       })

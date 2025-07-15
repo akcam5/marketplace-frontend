@@ -23,7 +23,7 @@ export default defineNuxtConfig({
         }
       ]
     },
-    pageTransition: { name: 'page', mode: 'out-in' }
+    pageTransition: false
   },
   css: ['~/assets/css/main.css'],
   modules: [
