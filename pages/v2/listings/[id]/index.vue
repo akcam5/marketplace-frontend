@@ -5,7 +5,7 @@
     <div v-else-if="listing" class="container mx-auto px-4 py-8">
         <div class="max-w-[552px] mb-6">
             <p class="font-['Plus_Jakarta_Sans'] font-medium text-[14px] md:text-[18px] leading-none">
-                <span class="md:inline text-[#6C6C6C]">{{ listing.mainCategory }} / {{ listing.subCategory }} /</span>
+                <span class="md:inline text-[#6C6C6C]">{{ listing.mainCategory }} {{ listing.mainCategory === 'Autres' ? '/' : `/ ${listing.subCategory} /` }}</span>
                 <span class="block md:inline md:ml-1 text-black">{{ listing.title }}</span>
             </p>
         </div>

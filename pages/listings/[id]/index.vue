@@ -16,7 +16,7 @@
               </button>
               
               <p class="font-['Plus_Jakarta_Sans'] font-medium text-[13px] md:text-[18px] leading-none flex-1">
-                  <span class="md:inline text-[#6C6C6C]">{{ listing.mainCategory }} / {{ listing.subCategory }} /</span>
+                  <span class="md:inline text-[#6C6C6C]">{{ listing.mainCategory }} {{ listing.mainCategory === 'Autres' ? '/' : `/ ${listing.subCategory} /` }}</span>
                   <span class="block md:inline md:ml-1 text-black">{{ listing.title }}</span>
               </p>
           </div>
