@@ -159,25 +159,17 @@
         "icon": "Briefcase",
         "subcategories": [
           {
-            "name": "Services de ménage",
+            "name": "Services à domicile",
             "subsubcategories": [
-              "Nettoyage résidentiel",
-              "Nettoyage commercial",
+              "Ménage résidentiel",
+              "Ménage commercial",
               "Nettoyage spécialisé (vitres, tapis)",
+              "Réparation (plomberie, électricité, menuiserie)",
               "Autres"
             ]
           },
           {
-            "name": "Réparations à domicile",
-            "subsubcategories": [
-              "Plomberie",
-              "Électricité",
-              "Menuiserie",
-              "Autres"
-            ]
-          },
-          {
-            "name": "Cours particuliers",
+            "name": "Cours et formations",
             "subsubcategories": [
               "Cours de langues",
               "Cours de musique",
@@ -195,11 +187,13 @@
             ]
           },
           {
-            "name": "Prestation de services",
+            "name": "Services professionnels",
             "subsubcategories": [
-              "Services de conseil",
-              "Services de marketing",
-              "Services informatiques",
+              "Conseil (ex. : gestion, orientation)",
+              "Marketing",
+              "Informatique",
+              "Coiffure",
+              "Barbier",
               "Autres"
             ]
           },
