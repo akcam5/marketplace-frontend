@@ -35,7 +35,7 @@
                   <h1 class="font-['Plus_Jakarta_Sans'] font-bold text-[20px] md:text-[32px] leading-none mb-4 md:mb-6">{{
                       listing.title }}</h1>
                   <p
-                      class="font-['Plus_Jakarta_Sans'] font-normal text-[14px] md:text-[20px] leading-relaxed md:leading-normal text-justify text-[#717171] mb-4 md:mb-6">
+                      class="font-['Plus_Jakarta_Sans'] font-normal text-[14px] md:text-[20px] leading-relaxed md:leading-normal text-justify text-[#717171] mb-4 md:mb-6 whitespace-pre-line">
                       {{ listing.description }}</p>
                   <p
                       class="font-['Plus_Jakarta_Sans'] font-bold text-[20px] md:text-[32px] leading-none mb-3 md:mb-4 text-black md:mt-[5vh]">
