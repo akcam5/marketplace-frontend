@@ -1,4 +1,5 @@
 import { useAuthStore } from '~/store/auth'
+import { navigateTo } from '#app'
 
 export default defineNuxtPlugin(async () => {
   const authStore = useAuthStore()
@@ -18,6 +19,7 @@ export default defineNuxtPlugin(async () => {
       } catch (error) {
         console.error('Failed to fetch user data', error)
         authStore.logout()
+        navigateTo('/login')
       }
     }
   }

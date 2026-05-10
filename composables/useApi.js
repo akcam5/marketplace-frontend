@@ -1,4 +1,4 @@
-import { useFetch } from '#app'
+import { useFetch, navigateTo } from '#app'
 
 export const useApi = () => {
   const config = useRuntimeConfig();
@@ -9,8 +9,16 @@ export const useApi = () => {
       ...options,
       headers: {
         ...options.headers,
-        Authorization: `Bearer ${localStorage.getItem('authToken')}`,
+        Authorization: `Bearer ${process.client ? localStorage.getItem('authToken') : ''}`,
       },
+      onResponseError({ response }) {
+        if (response.status === 401) {
+          if (process.client) {
+            localStorage.removeItem('authToken');
+          }
+          navigateTo('/login');
+        }
+      }
     });
   };
 
